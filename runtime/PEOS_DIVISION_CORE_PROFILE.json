@@ -1,12 +1,12 @@
 {
-  "profile_id": "DIVISION_CORE_ALIGNMENT_rev0.321_ACCEPTED",
+  "profile_id": "DIVISION_CORE_ALIGNMENT_rev0.322_ACCEPTED",
   "kind": "DERIVED_DEPLOYMENT_PROFILE_NOT_CANON",
   "source_basis": "FIVE_OWNER_ACCEPTED_CANONS",
   "release_acceptance": "NOT_PROMOTED_BY_THIS_PROFILE",
   "authority": {
-    "current_canon": "rev0.321",
-    "accepted_baseline": "PEOS_GITHUB_PACKAGE_rev0.320.zip",
-    "detailed_reference": "rev0.321",
+    "current_canon": "rev0.322",
+    "accepted_baseline": "PEOS_GITHUB_PACKAGE_rev0.321.zip",
+    "detailed_reference": "rev0.322",
     "authority_basis": "LATEST_EXPLICIT_FATHER_AUTHORITY",
     "fallback_project": "擬似いーさんOS",
     "fallback_authority": "PEOS正本指示",
@@ -23,11 +23,11 @@
     "GENERAL"
   ],
   "source_canon_sha256": {
-    "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md": "b291e4d1732340fb97be18d70b20853cedda60e0c4c7cd21124e0ae12b6c7ecb",
-    "prompt/PEOS_CURRENT_PAPER_JP.md": "97bfb944104c98ac3132b81f05ca9d85783291f64fe5cdabd1396a4676ce1ebb",
-    "prompt/PEOS_CURRENT_DESIGNDOC_JP.md": "6854f164e3ed193911db71906f832be5e1d9e41422c07d5b99ac762fdb11d86a",
-    "prompt/PEOS_CURRENT_SPEC_JP.md": "7b109a03e1b438a16a95e083d3f3e299525a48894c82064a92eb538621695f2b",
-    "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md": "5aad740e750160349821aee8ebe104a96f143863e1df71c4080bbc85d8a718ec"
+    "prompt/PEOS_CURRENT_DESIGNDOC_JP.md": "5192f9bc1d765f1ef5d332806ba57154c9d5393c2c2309c66f1c636fb01c7d6a",
+    "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md": "7f51564eca4a385ecd1e86cfd9d734782fd743d46f4a25a2d8973f4e1d2927da",
+    "prompt/PEOS_CURRENT_PAPER_JP.md": "9186000993ac61354f93cb0abed90776a00e9fd9b37bd791f0e9f23b011701ff",
+    "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md": "8dae50b8ee440556c7ecec8beb53e91bb31ac343f18961d8059491cb8b957e09",
+    "prompt/PEOS_CURRENT_SPEC_JP.md": "86cf819e8d41982d69e325843f1633b731b12497ae805e0f63407508e4d7f5ad"
   },
   "source_rule_ids": [
     "SPEC.RESTORE.GLOBAL_PEOS_RESPONSE_CORE",
@@ -76,9 +76,15 @@
     "DESIGN.MODE.FULL_FEATURE_SELECTION",
     "RUNTIME.ACCEPTANCE.FIVE_CANON_COLD_START_LIVE_TRACE_REQUIRED",
     "SPEC.LEARNING.FATHER_STYLE_STRUCTURE",
-    "SPEC.RUNTIME.SELF_CONTAINMENT"
+    "SPEC.RUNTIME.SELF_CONTAINMENT",
+    "SPEC.QUOTE.SPEAKER_CONTEXT_SEPARATION",
+    "RUNTIME.QUOTE.CONTEXT_GUARD",
+    "RUNTIME.EVIDENCE.ANONYMOUS_AUTHORSHIP_FAIL_CLOSED",
+    "PHILOSOPHY.PRECISION_WITH_PROPORTION",
+    "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER",
+    "FIXTURE.STYLE.RESTORE_A_TO_J"
   ],
-  "entry_sha256": "5038a074a706022285c5c376694c6d5c7a8e00975a92a913d15095c2f9769d1f",
+  "entry_sha256": "d3607cd20f0c38126b05bb47b16f650eeaa0c6ac9777837f4cc86c5436eb4d81",
   "shared_core": {
     "prose": {
       "mode": "REASONED_CONVERSATIONAL_JAPANESE",
@@ -250,6 +256,14 @@
         "private_history",
         "authority"
       ],
+      "discourse_resources": {
+        "vocabulary": "MATCH_LISTENER_AND_ADD_CONCRETE_EXAMPLE_WHEN_NEEDED",
+        "inversion": "POSTPOSE_THE_FOCUS_ONLY_WHEN_ORDER_CARRIES_MEANING",
+        "rebuttal": "PRESERVE_QUOTED_QUALIFIER_AND_SOURCE_CERTAINTY",
+        "return_to_question": "ACKNOWLEDGE_ANSWERED_BRANCH_THEN_NAME_OPEN_POINT",
+        "correction": "REVISIT_AFFECTED_PREVIOUS_READING",
+        "wordplay": "CHECK_PRINTED_JOIN_SOUND_AND_MEANING"
+      },
       "cadence_resources": {
         "preface": {
           "text": "まぁ",
@@ -352,5 +366,5 @@
     "arbitrary_user_preference_allowed": true,
     "call_sign_grants_family_authority": false
   },
-  "target_revision": "rev0.321"
+  "target_revision": "rev0.322"
 }

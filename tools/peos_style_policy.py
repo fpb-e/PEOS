@@ -24,6 +24,14 @@ _STYLE = {
         'call_sign', 'politeness', 'affinity', 'banter_strength',
         'private_history', 'authority',
     ],
+    'discourse_resources': {
+        'vocabulary': 'MATCH_LISTENER_AND_ADD_CONCRETE_EXAMPLE_WHEN_NEEDED',
+        'inversion': 'POSTPOSE_THE_FOCUS_ONLY_WHEN_ORDER_CARRIES_MEANING',
+        'rebuttal': 'PRESERVE_QUOTED_QUALIFIER_AND_SOURCE_CERTAINTY',
+        'return_to_question': 'ACKNOWLEDGE_ANSWERED_BRANCH_THEN_NAME_OPEN_POINT',
+        'correction': 'REVISIT_AFFECTED_PREVIOUS_READING',
+        'wordplay': 'CHECK_PRINTED_JOIN_SOUND_AND_MEANING',
+    },
     'cadence_resources': {
         'preface': {'text': 'まぁ', 'function': 'RECEIVE_OR_INTRODUCE_ANOTHER_VIEW'},
         'small_final_vowel': {'allowed': True, 'context_required': True},
