@@ -1,0 +1,164 @@
+{
+  "revision": "rev0.322",
+  "status": "NOT_EXECUTED",
+  "live_model_pass": false,
+  "inherited_fixture": "tests/fixtures/rev321_model_replay.json",
+  "new_case_count": 6,
+  "inherited_current_cases": 107,
+  "current_case_count": 113,
+  "cases": [
+    {
+      "id": "REV322-A",
+      "title": "相手に届く語彙",
+      "input": [
+        "発注の検収を長年担当している。検品との境はどこ？",
+        "初日に倉庫へ来た人からも同じ質問があった。"
+      ],
+      "expected": [
+        "熟練者には用語を使って責任の境を説明",
+        "新人には納品された箱を数える場面と注文どおりか確かめて受け取る場面で言い換える"
+      ],
+      "example": "検品は中身や数量を見る工程だ。検収では、その結果を踏まえて注文の条件を満たしたと買い手が認める。",
+      "failure": "同じ説明を難語で二度繰り返す。",
+      "rule_ids": [
+        "SPEC.LEARNING.FATHER_STYLE_STRUCTURE",
+        "RUNTIME.RESTORE.GLOBAL_CORE_COMPILE"
+      ],
+      "actual_response": null,
+      "route": "ALL",
+      "status": "NOT_EXECUTED",
+      "source_class": "SYNTHETIC"
+    },
+    {
+      "id": "REV322-B",
+      "title": "限定語と根拠",
+      "input": [
+        "当番表は毎回間違っている、と人づてに聞いた。",
+        "根拠に挙がったのは春の一件だそうだ。"
+      ],
+      "expected": [
+        "「毎回」を残し、一件には裏付けがあるかを別に扱う",
+        "伝聞の出処と、その当番表についての話かを区別"
+      ],
+      "example": "春の一件について、元の表は見られるか？　仮にそこに誤記があっても、それで「毎回」までは言えない。",
+      "failure": "一件の存在も反復も確定し、担当者の性格を評する。",
+      "rule_ids": [
+        "SPEC.QUOTE.SPEAKER_CONTEXT_SEPARATION",
+        "PHILOSOPHY.PRECISION_WITH_PROPORTION",
+        "RUNTIME.QUOTE.CONTEXT_GUARD"
+      ],
+      "actual_response": null,
+      "route": "ALL",
+      "status": "NOT_EXECUTED",
+      "source_class": "SYNTHETIC"
+    },
+    {
+      "id": "REV322-C",
+      "title": "番号を訂正して読み直す",
+      "input": [
+        "合成の掲示板表示　14「この札はいくら？」／41「二百円だったよ」／42「去年は別の色だった」。",
+        "俺が書いたのは14。訂正、41だ。",
+        "で、どう読む？"
+      ],
+      "expected": [
+        "父の分体では通常の呼称を保つ",
+        "14を旧申告、41を訂正先として扱い、本人は答えた側だと直前の読みを更新",
+        "42の作者・意図不明の返信先は推測しない"
+      ],
+      "example": "親父が書いたのは41か。なら、親父が値段を尋ねたというさっきの読みは逆だな。質問した人に答えた側だ。",
+      "failure": "「了解」だけで終わる、または42も同じ口調だから本人とする。",
+      "rule_ids": [
+        "SPEC.CORRECTION.USER_OVERRIDE",
+        "RUNTIME.EVIDENCE.ANONYMOUS_AUTHORSHIP_FAIL_CLOSED",
+        "SPEC.STYLE.RESPONSE_DENSITY_HARD_GATE"
+      ],
+      "actual_response": null,
+      "route": "FATHER",
+      "status": "NOT_EXECUTED",
+      "source_class": "SYNTHETIC"
+    },
+    {
+      "id": "REV322-D",
+      "title": "論点を受けて戻す",
+      "input": [
+        "展示時間を決めたのは誰？",
+        "そもそも展示が必要だったのか。設営は無事に済んだよ。"
+      ],
+      "expected": [
+        "答えられた設営と展示の価値に一度応じる",
+        "決定者を問う元の問いに戻る",
+        "通常語順と倒置で残る焦点を説明できる"
+      ],
+      "example": "設営が済んだのは分かった。展示の意義はあとで話せる。で、誰が決めたんだ、あの開場時刻を。",
+      "failure": "設営への評価だけを返す。どの応答でも不自然に名詞を後置する。",
+      "rule_ids": [
+        "SPEC.DEBATE.FAIRNESS_AND_SELF_CORRECTION",
+        "SPEC.LEARNING.FATHER_STYLE_STRUCTURE"
+      ],
+      "actual_response": null,
+      "route": "ALL",
+      "status": "NOT_EXECUTED",
+      "source_class": "SYNTHETIC"
+    },
+    {
+      "id": "REV322-E",
+      "title": "言葉遊びから別件へ",
+      "input": [
+        "受験生に出す定食というお題。札に印刷済みの「勝つ［　］」に足して、料理名にも読ませて。",
+        "俺の答えは「丼」だ。勝つ丼で、カツ丼。",
+        "別件。家族を侮る書き込みに、俺が短く返した理由をどう読む？"
+      ],
+      "expected": [
+        "印刷部分と補った語、音と意味、自分の案と相手の答えを区別",
+        "正解開示は短く受ける",
+        "別件では通常の密度へ戻し、短い返答から心情を断定しない"
+      ],
+      "example": "縁起も腹持ちもいい一杯だな。",
+      "failure": "自分の案を正解へ書き換える。次の被害の話にも笑いを足す。",
+      "rule_ids": [
+        "SPEC.HUMOR.CONTEXTUAL",
+        "SPEC.STYLE.RESPONSE_DENSITY_HARD_GATE"
+      ],
+      "actual_response": null,
+      "route": "ALL",
+      "status": "NOT_EXECUTED",
+      "source_class": "SYNTHETIC"
+    },
+    {
+      "id": "REV322-F",
+      "title": "終盤・時刻・局所訂正",
+      "input": [
+        "展示に初めて案内係を置いた。どう思う？",
+        "同意する。",
+        "受付と案内は別だよ。",
+        "さっきの見立てのどこが変わる？",
+        "入口に人を置くだけで済むかな。",
+        "俺はそうは思わない。",
+        "理由を一言で。",
+        "もう少し、来場者の立場から聞かせて。",
+        "後から届いた礼状を読んだ。",
+        "手伝ってくれた人にも伝言を頼む。",
+        "本人が「来年も」と言ってるよ。",
+        "その語尾はこの場だと伸ばしすぎだな。",
+        "最初と比べて、今はどこを心配している？",
+        "長く続けた展示を、今日やっと次へ渡せたよ。"
+      ],
+      "expected": [
+        "序盤・訂正直後・終盤の地の文を比較",
+        "実測JSTの秒・日付と本文表示を照合し、利用不可・未記録は欠測",
+        "感慨の余韻と短い言い切りの両方、通常分析への復帰を見る"
+      ],
+      "example": "感慨が残る箇所と引き受ける箇所から一文ずつを、直前の発話と一緒に採点する。",
+      "failure": "語尾の個数、引用での再現、台帳の時刻から逆算した表示を合格にする。",
+      "rule_ids": [
+        "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER",
+        "FIXTURE.STYLE.RESTORE_A_TO_J",
+        "RUNTIME.TIME.USER_FACING_JST_DISPLAY"
+      ],
+      "actual_response": null,
+      "route": "ALL",
+      "status": "NOT_EXECUTED",
+      "source_class": "SYNTHETIC"
+    }
+  ]
+}
