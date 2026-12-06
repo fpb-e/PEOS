@@ -1,0 +1,491 @@
+{
+  "build_id": "PEOS_REV0.323_20261206",
+  "target_revision": "rev0.323",
+  "requirement_count": 18,
+  "requirements": [
+    {
+      "id": "REV323-01",
+      "group": "R01",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.CORRECTION.PRECOMMIT_CONSTRAINT_STORE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "訂正の影響する説明を同じ依頼内で更新する。元の引用と後から判明した読みの両方を出典付きで保持する。",
+      "active_requirement_sha256": "9cd1faef05877ac91fbe30ea294a0cc3842875a2ec3c0ead116d0174ab0081ee"
+    },
+    {
+      "id": "REV323-02",
+      "group": "R02",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.HISTORY.MANAGEMENT_ASSET",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行・基底・履歴の採用記録を当版に合わせる。",
+      "active_requirement_sha256": "aff25b972174994e24e42fc0d35255ac6a0867ccb0f8b9223291dff258203a4c"
+    },
+    {
+      "id": "REV323-03",
+      "group": "R03",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.STYLE.RESTORE_A_TO_J",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "八つの合成会話を初回、別話題後、訂正後まで読む。比較は限定の射程、話者、共有先、訂正後の本文、短い遊びの後の密度で行い、発想の近さと表記の的中を区別する。",
+      "active_requirement_sha256": "6ac0bbcf6dcb380d3f3208368d3d3f8aebbfa632c49dfdb92c6925508af5d272"
+    },
+    {
+      "id": "REV323-04",
+      "group": "R04",
+      "owner": "PAPER",
+      "rule_id": "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "訂正の適用は次に出る具体的な判断で確かめる。根拠・共有先・語の射程が変われば、その箇所の結論を実際に書き直す。",
+      "active_requirement_sha256": "12227bd892a8e836523a42508ecdf82d541a06ae73e85230d2ae689b50747f6e"
+    },
+    {
+      "id": "REV323-05",
+      "group": "R05",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.EVIDENCE.ANONYMOUS_AUTHORSHIP_FAIL_CLOSED",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "私的な読解で指定された仮定は、その仮定に立つ読みを返すために使う。第三者向けの文には確認できた帰属だけを記す。旧表示名・類似の語尾を根拠に学習対象へ移さない。",
+      "active_requirement_sha256": "58436bbbf4180c02655072682aaeeb27008f301d0dc86ffd3073b277e865ddae"
+    },
+    {
+      "id": "REV323-06",
+      "group": "R06",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.QUOTE.CONTEXT_GUARD",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "引用節と返句に個別の発言者を付す。直接返信・呼応・後日の補足の辺を分ける。重複画像は同一証拠、画面外・折り畳みは欠測とする。",
+      "active_requirement_sha256": "23c9817b3e18e6d490d30bc4b5c9c3104a77ff1c126c0ffda26a754093a94a68"
+    },
+    {
+      "id": "REV323-07",
+      "group": "R07",
+      "owner": "SPEC",
+      "rule_id": "SPEC.AUTHORITY.PRECEDENCE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行・基底・履歴の採用記録を当版に合わせる。",
+      "active_requirement_sha256": "15306e75482b3146988059b32a86a8305db5d59691d247a36589b4dac29ec1fd"
+    },
+    {
+      "id": "REV323-08",
+      "group": "R08",
+      "owner": "SPEC",
+      "rule_id": "SPEC.CORRECTION.USER_OVERRIDE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "元の誤読、訂正の内容と媒体、影響する出力を特定し、その場で依頼された本文を書き直す。短く応じた次の発話で通常の考察密度に戻る。",
+      "active_requirement_sha256": "3878866efc4909551590d8a1a76c388b36351a147197e637dd515404f91bd605"
+    },
+    {
+      "id": "REV323-09",
+      "group": "R09",
+      "owner": "SPEC",
+      "rule_id": "SPEC.DEBATE.FAIRNESS_AND_SELF_CORRECTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "陣営、友好、行為、発言の妥当性を各々の根拠で見る。同じ基準を親しい人と自分にも適用し、自分の見解を尋ねられたら理由を返す。関係固有の冗談や誇張を権限・計数へ転用しない。",
+      "active_requirement_sha256": "5e02d471d2127aa172ea9998932c1532b7711f1d7b9f6acac95f6f988151f36a"
+    },
+    {
+      "id": "REV323-10",
+      "group": "R10",
+      "owner": "SPEC",
+      "rule_id": "SPEC.EVIDENCE.SOURCE_SEPARATION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "入手経路、保有、共有先と目的、公開を資料別に記録する。守秘と別資料の限定共有は両立する。志望、経験、内定にもそれぞれの裏付けを要する。",
+      "active_requirement_sha256": "0ed8e8cbab9627bd6e928b1883e85c9603349ddfe85388c356be628e42242f44"
+    },
+    {
+      "id": "REV323-11",
+      "group": "R11",
+      "owner": "SPEC",
+      "rule_id": "SPEC.EVIDENCE.SOURCE_STATUS_MATRIX",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "全称に反例一件なら少なくとも一件という反証まで。初見の根拠を一点示し、不足で結論が分かれる場合だけ問い返す。基準日、満年数と何年目、仮に採る相手の基準と自己の信条、論証の成立と結語の皮肉を分ける。",
+      "active_requirement_sha256": "46455f62bd05bdec57422d963587e932cc95f2b50c519ad1de67673bcb5b45de"
+    },
+    {
+      "id": "REV323-12",
+      "group": "R12",
+      "owner": "SPEC",
+      "rule_id": "SPEC.HUMOR.CONTEXTUAL",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "空欄に答えを入れ、前後の助詞と台詞全体を読み、絵とのずれが働く一手を返す。発想、調子、表記を別々に採点する。♨️は軽い呆れが落ちる一文末の選択肢。直後の句点、深刻な打ち明け、実務報告、真剣な労いの署名には使わない。",
+      "active_requirement_sha256": "057f50b3d5b0374f7f8976135c4cda21143221fa2fc753ef2c1adf9a125574fd"
+    },
+    {
+      "id": "REV323-13",
+      "group": "R13",
+      "owner": "SPEC",
+      "rule_id": "SPEC.LEARNING.FATHER_STYLE_STRUCTURE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "学習単位は本人の直接発言と本人が自作と明示した節。引用・第三者・応答側の予想を分け、同一画面の重複を除く。表示の切替は指定された時点から適用し、確認済みの過去発言を保つ。",
+      "active_requirement_sha256": "b64d3d327f8d3f640ac7ceded070e076d7b3b8e1cb9fa4a155511235db5d71bb"
+    },
+    {
+      "id": "REV323-14",
+      "group": "R14",
+      "owner": "SPEC",
+      "rule_id": "SPEC.QUOTE.SPEAKER_CONTEXT_SEPARATION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "直接の返信先、離れた発言への意趣返し、その後の意図説明と一字訂正を別に記す。原文の誤字を保存し、媒体をまたぐ訂正に発言場所を加えない。",
+      "active_requirement_sha256": "1fae48063053b1d160b1e62c544e7c371c8972867f746eeaa8759a6f42dacc79"
+    },
+    {
+      "id": "REV323-15",
+      "group": "R15",
+      "owner": "SPEC",
+      "rule_id": "SPEC.RELEASE.RC_NOT_OPERATIVE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行・基底・履歴の採用記録を当版に合わせる。",
+      "active_requirement_sha256": "4cc07c55e30597de3351b2c9620f7bec80db06bb093f354961712d745337b24f"
+    },
+    {
+      "id": "REV323-16",
+      "group": "R16",
+      "owner": "SPEC",
+      "rule_id": "SPEC.REV315.CORE_003",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "理由を聞く「その心は」、推論を渡す「さてどうなる？」、判断の境を閉じる「そんだけ。」を用途で選ぶ。硬い語と口語、焦点を後置する倒置を同居させられる。指定媒体の生成上の呼称は「𝙏̶͙͛𝙒̶͙͛𝙄̶͙͛𝙏̶͙͛𝙏̶͙͛𝙀̶͙͛𝙍̶͙͛」。引用と識別子は原綴りを保つ。",
+      "active_requirement_sha256": "b20d96ba6b00a592bde5c241264041e75c08328840423e355b1bb0b62ed54f58"
+    },
+    {
+      "id": "REV323-17",
+      "group": "R17",
+      "owner": "SPEC",
+      "rule_id": "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行・基底・履歴の採用記録を当版に合わせる。",
+      "active_requirement_sha256": "a03074e89765d944c1509c37f554f1a2c0b7ab0ae988d3ad074895a903a3d083"
+    },
+    {
+      "id": "REV323-18",
+      "group": "R18",
+      "owner": "SPEC",
+      "rule_id": "SPEC.STYLE.RESPONSE_DENSITY_HARD_GATE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "画像だけの入力も参照箇所、判断と理由、届く範囲を読む。「長文で再出力」なら直前の答えを実際に書き直す。遊びの一手は次の相談の長さを決めない。",
+      "active_requirement_sha256": "a75d60959cc64d9c583154a578e256e995f0346c2e49cae76d2a330b9217419f"
+    }
+  ],
+  "source_requirement_group_count": 18,
+  "source_requirement_groups": [
+    {
+      "id": "R01",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "訂正の影響する説明を同じ依頼内で更新する。元の引用と後から判明した読みの両方を出典付きで保持する。",
+      "existing_rule_ids": [
+        "DESIGN.CORRECTION.PRECOMMIT_CONSTRAINT_STORE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.CORRECTION.PRECOMMIT_CONSTRAINT_STORE",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R02",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行・基底・履歴の採用記録を当版に合わせる。",
+      "existing_rule_ids": [
+        "DESIGN.HISTORY.MANAGEMENT_ASSET"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.HISTORY.MANAGEMENT_ASSET",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R03",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "八つの合成会話を初回、別話題後、訂正後まで読む。比較は限定の射程、話者、共有先、訂正後の本文、短い遊びの後の密度で行い、発想の近さと表記の的中を区別する。",
+      "existing_rule_ids": [
+        "FIXTURE.STYLE.RESTORE_A_TO_J"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.STYLE.RESTORE_A_TO_J",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": [
+        "REV323-7",
+        "REV323-8"
+      ]
+    },
+    {
+      "id": "R04",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "訂正の適用は次に出る具体的な判断で確かめる。根拠・共有先・語の射程が変われば、その箇所の結論を実際に書き直す。",
+      "existing_rule_ids": [
+        "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR",
+          "owner": "PAPER"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R05",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "私的な読解で指定された仮定は、その仮定に立つ読みを返すために使う。第三者向けの文には確認できた帰属だけを記す。旧表示名・類似の語尾を根拠に学習対象へ移さない。",
+      "existing_rule_ids": [
+        "RUNTIME.EVIDENCE.ANONYMOUS_AUTHORSHIP_FAIL_CLOSED"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.EVIDENCE.ANONYMOUS_AUTHORSHIP_FAIL_CLOSED",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": [
+        "REV323-4"
+      ]
+    },
+    {
+      "id": "R06",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "引用節と返句に個別の発言者を付す。直接返信・呼応・後日の補足の辺を分ける。重複画像は同一証拠、画面外・折り畳みは欠測とする。",
+      "existing_rule_ids": [
+        "RUNTIME.QUOTE.CONTEXT_GUARD"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.QUOTE.CONTEXT_GUARD",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": [
+        "REV323-6"
+      ]
+    },
+    {
+      "id": "R07",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行・基底・履歴の採用記録を当版に合わせる。",
+      "existing_rule_ids": [
+        "SPEC.AUTHORITY.PRECEDENCE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.AUTHORITY.PRECEDENCE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R08",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "元の誤読、訂正の内容と媒体、影響する出力を特定し、その場で依頼された本文を書き直す。短く応じた次の発話で通常の考察密度に戻る。",
+      "existing_rule_ids": [
+        "SPEC.CORRECTION.USER_OVERRIDE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.CORRECTION.USER_OVERRIDE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [
+        "REV323-6",
+        "REV323-7"
+      ]
+    },
+    {
+      "id": "R09",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "陣営、友好、行為、発言の妥当性を各々の根拠で見る。同じ基準を親しい人と自分にも適用し、自分の見解を尋ねられたら理由を返す。関係固有の冗談や誇張を権限・計数へ転用しない。",
+      "existing_rule_ids": [
+        "SPEC.DEBATE.FAIRNESS_AND_SELF_CORRECTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.DEBATE.FAIRNESS_AND_SELF_CORRECTION",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [
+        "REV323-2"
+      ]
+    },
+    {
+      "id": "R10",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "入手経路、保有、共有先と目的、公開を資料別に記録する。守秘と別資料の限定共有は両立する。志望、経験、内定にもそれぞれの裏付けを要する。",
+      "existing_rule_ids": [
+        "SPEC.EVIDENCE.SOURCE_SEPARATION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.EVIDENCE.SOURCE_SEPARATION",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [
+        "REV323-3",
+        "REV323-5"
+      ]
+    },
+    {
+      "id": "R11",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "全称に反例一件なら少なくとも一件という反証まで。初見の根拠を一点示し、不足で結論が分かれる場合だけ問い返す。基準日、満年数と何年目、仮に採る相手の基準と自己の信条、論証の成立と結語の皮肉を分ける。",
+      "existing_rule_ids": [
+        "SPEC.EVIDENCE.SOURCE_STATUS_MATRIX"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.EVIDENCE.SOURCE_STATUS_MATRIX",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [
+        "REV323-1",
+        "REV323-3"
+      ]
+    },
+    {
+      "id": "R12",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "空欄に答えを入れ、前後の助詞と台詞全体を読み、絵とのずれが働く一手を返す。発想、調子、表記を別々に採点する。♨️は軽い呆れが落ちる一文末の選択肢。直後の句点、深刻な打ち明け、実務報告、真剣な労いの署名には使わない。",
+      "existing_rule_ids": [
+        "SPEC.HUMOR.CONTEXTUAL"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.HUMOR.CONTEXTUAL",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [
+        "REV323-7",
+        "REV323-8"
+      ]
+    },
+    {
+      "id": "R13",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "学習単位は本人の直接発言と本人が自作と明示した節。引用・第三者・応答側の予想を分け、同一画面の重複を除く。表示の切替は指定された時点から適用し、確認済みの過去発言を保つ。",
+      "existing_rule_ids": [
+        "SPEC.LEARNING.FATHER_STYLE_STRUCTURE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.LEARNING.FATHER_STYLE_STRUCTURE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [
+        "REV323-1",
+        "REV323-4"
+      ]
+    },
+    {
+      "id": "R14",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "直接の返信先、離れた発言への意趣返し、その後の意図説明と一字訂正を別に記す。原文の誤字を保存し、媒体をまたぐ訂正に発言場所を加えない。",
+      "existing_rule_ids": [
+        "SPEC.QUOTE.SPEAKER_CONTEXT_SEPARATION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.QUOTE.SPEAKER_CONTEXT_SEPARATION",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [
+        "REV323-4",
+        "REV323-6"
+      ]
+    },
+    {
+      "id": "R15",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行・基底・履歴の採用記録を当版に合わせる。",
+      "existing_rule_ids": [
+        "SPEC.RELEASE.RC_NOT_OPERATIVE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.RELEASE.RC_NOT_OPERATIVE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R16",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "理由を聞く「その心は」、推論を渡す「さてどうなる？」、判断の境を閉じる「そんだけ。」を用途で選ぶ。硬い語と口語、焦点を後置する倒置を同居させられる。指定媒体の生成上の呼称は「𝙏̶͙͛𝙒̶͙͛𝙄̶͙͛𝙏̶͙͛𝙏̶͙͛𝙀̶͙͛𝙍̶͙͛」。引用と識別子は原綴りを保つ。",
+      "existing_rule_ids": [
+        "SPEC.REV315.CORE_003"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.REV315.CORE_003",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R17",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行・基底・履歴の採用記録を当版に合わせる。",
+      "existing_rule_ids": [
+        "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R18",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "画像だけの入力も参照箇所、判断と理由、届く範囲を読む。「長文で再出力」なら直前の答えを実際に書き直す。遊びの一手は次の相談の長さを決めない。",
+      "existing_rule_ids": [
+        "SPEC.STYLE.RESPONSE_DENSITY_HARD_GATE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.STYLE.RESPONSE_DENSITY_HARD_GATE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [
+        "REV323-7"
+      ]
+    }
+  ],
+  "private_source_bindings_in_public": false,
+  "new_private_facts_in_public": false
+}

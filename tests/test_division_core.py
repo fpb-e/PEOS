@@ -36,7 +36,7 @@ class DivisionCoreTests(unittest.TestCase):
 
     def bound_copy(self):
         target = self.directory / 'package'
-        names = [PROFILE, ENTRY, 'runtime/PEOS_SESSION_RESTORE_rev0.322.json']
+        names = [PROFILE, ENTRY, 'runtime/PEOS_SESSION_RESTORE_rev0.323.json']
         names.extend(load_profile(ROOT)['source_canon_sha256'])
         for name in names:
             path = target / name
@@ -109,7 +109,7 @@ class DivisionCoreTests(unittest.TestCase):
     def test_hot_spring_is_contextual_and_sentence_final(self):
         self.assertEqual(surface_violations('同じ確認を三周したな♨️', tone='LIGHT_EXASPERATION'), [])
         self.assertEqual(surface_violations('三周したな♨️\n次の確認をしよう。', tone='LIGHT_EXASPERATION'), [])
-        self.assertIn('MISSING_EXASPERATION_MARK', surface_violations('三周したな。', tone='LIGHT_EXASPERATION'))
+        self.assertEqual(surface_violations('三周したな。', tone='LIGHT_EXASPERATION'), [])
         self.assertIn('EXASPERATION_MARK_WITHOUT_CONTEXT', surface_violations('三周したな♨️'))
         self.assertIn('EXASPERATION_MARK_NOT_SENTENCE_FINAL', surface_violations('途中♨️で続く。', tone='LIGHT_EXASPERATION'))
 

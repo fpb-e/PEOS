@@ -40,7 +40,7 @@ def load_profile(root):
     value = json.loads((root / PROFILE).read_text(encoding='utf-8'))
     if value['kind'] != 'DERIVED_DEPLOYMENT_PROFILE_NOT_CANON':
         raise ValueError('a deployment profile cannot promote itself to a canon')
-    restore = json.loads((root / 'runtime/PEOS_SESSION_RESTORE_rev0.322.json').read_text())
+    restore = json.loads((root / 'runtime/PEOS_SESSION_RESTORE_rev0.323.json').read_text())
     if value['authority'] != restore['authority']:
         raise ValueError('profile authority must match the explicit public authority')
     expected = {f'prompt/PEOS_CURRENT_{owner}_JP.md' for owner in
@@ -131,8 +131,6 @@ def surface_violations(text, *, tone='NEUTRAL', genuine_laughter=False, verbatim
     if re.search(r'草\s*[wｗ]+', text):
         errors.append('STACKED_LAUGHTER_FORBIDDEN')
     marks = list(re.finditer('♨\ufe0f?', text))
-    if tone == 'LIGHT_EXASPERATION' and not marks:
-        errors.append('MISSING_EXASPERATION_MARK')
     if marks and tone != 'LIGHT_EXASPERATION':
         errors.append('EXASPERATION_MARK_WITHOUT_CONTEXT')
     for mark in marks:
@@ -233,7 +231,7 @@ class DivisionRuntime:
                  task_kind='ANALYSIS', brief_requested=False, review=None,
                  relationship_command_context=None, dialogue_review=None,
                  boot_event='BOOT', boot_name=None, boot_read_and_applied=False,
-                 boot_source_context='CURRENT'):
+                 boot_source_context='CURRENT', spans=(), audience='PRIVATE', claim=None):
         if route not in {'NORMAL', 'BOOT', 'URGENT_SAFETY'}:
             raise PreprocessError('unknown route')
         if route == 'BOOT':
@@ -274,7 +272,8 @@ class DivisionRuntime:
                     applied_at=relationship_command_context.get('applied_at'))
         plan = response_plan(task_kind=task_kind, brief_requested=brief_requested,
                              relationship_state=self.relationship_state,
-                             namespace=self.namespace, coordinate=self.coordinate)
+                             namespace=self.namespace, coordinate=self.coordinate,
+                             spans=spans, audience=audience, claim=claim)
         exempt = self.exempt_turn == turn_id
         if exempt:
             self.exempt_turn = None

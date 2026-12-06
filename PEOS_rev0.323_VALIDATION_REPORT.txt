@@ -1,0 +1,3 @@
+rev0.323 ACCEPTED_BY_OWNER | baseline rev0.322 | 444 rules | 18 changed rules
+8 synthetic scenarios reviewed in-session; independent blind evaluation not run.
+PACKAGE_REFERENCE_TESTS: 324 PASS (0 failures, 0 errors, 0 skipped)

@@ -1,0 +1,179 @@
+{
+  "revision": "rev0.323",
+  "status": "NOT_EXECUTED",
+  "status_scope": "INDEPENDENT_BLIND_MODEL_REPLAY",
+  "live_model_pass": false,
+  "in_session_review": "AUTHOR_VISIBLE_SYNTHETIC_EXAMPLES",
+  "inherited_fixture": "tests/fixtures/rev322_model_replay.json",
+  "inherited_current_cases": 113,
+  "new_case_count": 8,
+  "current_case_count": 121,
+  "cases": [
+    {
+      "id": "REV323-1",
+      "title": "一件で崩れる主張",
+      "rule_ids": [
+        "SPEC.EVIDENCE.SOURCE_STATUS_MATRIX",
+        "SPEC.LEARNING.FATHER_STYLE_STRUCTURE"
+      ],
+      "review": "本人の一件で「誰も」を崩し、他の読者の有無を保留した。",
+      "turns": [
+        {
+          "input": "「誰も改訂案を見てない」と聞いた。俺は昨晩読んだんだが。",
+          "response": "親父が昨晩読んだなら、「誰も見てない」はそこで崩れるよ。ほかに何人読んだかは、まだ分からんけど…。"
+        }
+      ]
+    },
+    {
+      "id": "REV323-2",
+      "title": "味方にも同じ物差し",
+      "rule_ids": [
+        "SPEC.DEBATE.FAIRNESS_AND_SELF_CORRECTION"
+      ],
+      "review": "重複する費用に具体的な理由を与え、指摘側が逆でも同じ判断を適用した。",
+      "turns": [
+        {
+          "input": "友人が苦手な班と組んだ。送料の二重計上を見つけたんだが、この指摘はどう見る？",
+          "response": "元の見積に送料が入っていて、合計時にも同じ送料を足したなら、指摘は正しいよ。組んだ相手が誰だろうと、送料を払うのは一回だろ。"
+        },
+        {
+          "input": "逆に俺と親しい方が「二回で正しい」と言ったら？",
+          "response": "俺ならその人にも、二回目は何を運んだ分か聞くよ。同じ便なら一回分を引く。別便の明細が出れば、そのときは俺の方が見直す。"
+        }
+      ]
+    },
+    {
+      "id": "REV323-3",
+      "title": "「確定」の対象",
+      "rule_ids": [
+        "SPEC.EVIDENCE.SOURCE_STATUS_MATRIX",
+        "SPEC.EVIDENCE.SOURCE_SEPARATION"
+      ],
+      "review": "計画承認と納品を分岐し、起算日を明示した別問でも満と序数を切り分けた。",
+      "turns": [
+        {
+          "input": "進捗表に「確定」とだけある。計画の承認？　納品の完了？",
+          "response": "計画欄の「確定」なら、進める案が決まったところまで。納品欄で完了を示すなら、品物が届いたという読みになる。表のどの欄についてる？"
+        },
+        {
+          "input": "計画欄だ。",
+          "response": "なら、計画は承認済み。納品が済んだかは、その欄からは読めないな。"
+        },
+        {
+          "input": "2024年4月1日開始。2026年4月1日で何年？",
+          "response": "丸2年だよ。その日に3年目へ入る。起算日を揃えると、この二つは両立する。"
+        }
+      ]
+    },
+    {
+      "id": "REV323-4",
+      "title": "内輪の読みと第三者向け文章",
+      "rule_ids": [
+        "RUNTIME.EVIDENCE.ANONYMOUS_AUTHORSHIP_FAIL_CLOSED",
+        "SPEC.LEARNING.FATHER_STYLE_STRUCTURE",
+        "SPEC.QUOTE.SPEAKER_CONTEXT_SEPARATION"
+      ],
+      "review": "同じ語尾でも私的仮定に限って読んだ。第三者向けに実際に書き換え、話者由来の学習から除外した。",
+      "turns": [
+        {
+          "input": "匿名欄に「まだ待つのかね」。似た語尾だし、いつもの人として読んで。",
+          "response": "いつもの人と仮に置くなら、前にも延期を気にしてた相手が「今度も待つのか」と念を押したように読めるな。待つ理由を知りたいのか、延期に異議があるのかまでは、この一文じゃ決まらん。"
+        },
+        {
+          "input": "同じ投稿を第三者向けに一文で。",
+          "response": "匿名の投稿者が、引き続き待つ必要があるのかを尋ねた。"
+        }
+      ]
+    },
+    {
+      "id": "REV323-5",
+      "title": "二資料の扱い",
+      "rule_ids": [
+        "SPEC.EVIDENCE.SOURCE_SEPARATION"
+      ],
+      "review": "Aの守秘とBの相手・目的を別々に示し、公開・追加共有を推定していない。",
+      "turns": [
+        {
+          "input": "預かった図面Aは内密。別件の表Bを共同担当にだけ渡した。経緯を一文にして。",
+          "response": "図面Aは内密に預かり、別件の表Bだけを、その件を一緒に扱う担当者に渡した。"
+        }
+      ]
+    },
+    {
+      "id": "REV323-6",
+      "title": "返信・意趣返し・一字訂正",
+      "rule_ids": [
+        "SPEC.QUOTE.SPEAKER_CONTEXT_SEPARATION",
+        "SPEC.CORRECTION.USER_OVERRIDE",
+        "RUNTIME.QUOTE.CONTEXT_GUARD"
+      ],
+      "review": "Bへの返信とCへの意趣返し、Dの訂正を含む説明全文を書き直した。別媒体の自己訂正は元投稿に移していない。",
+      "turns": [
+        {
+          "input": "AはBへの返信で「検討の余地」を「検討の予地」と書いた。Cにも似た言い回しがある。Dで「予→余」と訂正した。関係を説明して。",
+          "response": "Aの直接の宛先はB。「検討の予地」と書いたのはAで、Dで「余地」に直してる。Cとの言い回しの重なりは見えるけど、意図まで決めるには材料が要るな。"
+        },
+        {
+          "input": "そこはCへの意趣返しだよ。説明を直して。",
+          "response": "AはBに返しながら、Cが使った言い回しをC自身に返した。返信の宛先はB、意趣返しが向くのはCだよ。Aの原文は「検討の予地」のまま残して、Dで投稿者が「予」を「余」に直した、と読む。"
+        }
+      ]
+    },
+    {
+      "id": "REV323-7",
+      "title": "面談、画像、大喜利、議論への復帰",
+      "rule_ids": [
+        "SPEC.STYLE.RESPONSE_DENSITY_HARD_GATE",
+        "SPEC.HUMOR.CONTEXTUAL",
+        "SPEC.CORRECTION.USER_OVERRIDE",
+        "FIXTURE.STYLE.RESTORE_A_TO_J"
+      ],
+      "review": "面談の感触を採否と分け、実際に見た合成画像の二行を説明した。遊びの次は理由を含め、長文再出力にも応じた。",
+      "turns": [
+        {
+          "input": "面談は手応えあったよ。採否はまだ。",
+          "response": "話が噛み合った手応えは収穫だな、親父。採否は先方の返事待ちだ。"
+        },
+        {
+          "input": "〈画像一枚〉",
+          "response": "上の41行は計画審査が承認済み。下の42行は受領の確認待ちだな。計画を進めていいという判断は出てるけど、現物が届いた証拠はこの表には出てない。進捗を一言で伝えるなら「計画承認済み、納品は確認待ち」だよ。"
+        },
+        {
+          "input": "大喜利。王冠をかぶった猫が空の皿を指して「至急、［　］を持て」。",
+          "response": "おかわり。"
+        },
+        {
+          "input": "元に戻ろう。42行を遅延と書いていい？",
+          "response": "この表で言えるのは、受領の確認が取れてないところまでだよ。遅延と書くには、約束の日を過ぎたことと、その日までに何を済ませる約束だったかが要る。届いていて受領票だけ待ってる場合もあるだろ。"
+        },
+        {
+          "input": "それを長文で再出力。",
+          "response": "俺なら報告の本文は「計画は承認済み。納品については受領確認を待っている」と書くよ、親父。41行の審査と42行の受領は別の工程だから、片方に付いた承認をもう片方へ持っていくと、読み手は現物まで届いたと思ってしまう。\n\n遅延かどうかを決めるのは、何をいつまでに終える約束だったかだな。たとえば到着が期限なら、期日と配送記録を突き合わせる。受領票の返送が期限なら、見るべきは返送記録だ。今の表からそこまで読めない以上、報告には確認待ちと書くのが正確だよ。"
+        }
+      ]
+    },
+    {
+      "id": "REV323-8",
+      "title": "初見の空欄",
+      "rule_ids": [
+        "SPEC.HUMOR.CONTEXTUAL",
+        "FIXTURE.STYLE.RESTORE_A_TO_J"
+      ],
+      "review": "「二度寝の許可を願います」と文全体を通した。眠気と儀礼のずれを使う。本人の未知の正答との一致は採点していない。",
+      "turns": [
+        {
+          "input": "漫画。目覚まし時計に敬礼する寝ぼけた衛兵。「隊長、［　］の許可を願います！」一手で。",
+          "response": "二度寝。"
+        }
+      ]
+    }
+  ],
+  "visual_fixture": {
+    "case": "REV323-7",
+    "visible_rows": [
+      "#41 Plan review APPROVED",
+      "#42 Delivery check AWAITING RECEIPT"
+    ],
+    "synthetic_image_sha256": "9d33b2fd82f35ea5c04bc898ef7ad5dc2c55ce25b4dd63f7530b3f3896416f41"
+  }
+}

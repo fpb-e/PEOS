@@ -19,7 +19,7 @@ class PublicPackageTests(unittest.TestCase):
         self.assertEqual(validate(ROOT), [])
 
     def test_five_current_and_five_historical_canons_are_exact_source_bytes(self):
-        p = json.loads((ROOT / 'admin/PUBLIC_EXPORT_PROVENANCE_rev0.322.json').read_text())
+        p = json.loads((ROOT / 'admin/PUBLIC_EXPORT_PROVENANCE_rev0.323.json').read_text())
         self.assertEqual(len(p['canonical_documents']), 10)
         self.assertEqual(specification_errors(ROOT), [])
 
@@ -27,7 +27,7 @@ class PublicPackageTests(unittest.TestCase):
         self.assertEqual(authority_errors(ROOT), [])
 
     def test_no_source_corpus_or_images_are_distributed(self):
-        p = json.loads((ROOT / 'admin/PUBLIC_EXPORT_PROVENANCE_rev0.322.json').read_text())
+        p = json.loads((ROOT / 'admin/PUBLIC_EXPORT_PROVENANCE_rev0.323.json').read_text())
         self.assertFalse(p['raw_conversation_files_included'])
         self.assertFalse(p['image_files_included'])
         self.assertGreater(len(p['excluded_original_sha256']), 0)
