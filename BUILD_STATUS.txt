@@ -1,7 +1,4 @@
-rev0.322 ACCEPTED_BY_OWNER; baseline rev0.321
-LIVE_MODEL: NOT_EXECUTED
-GITHUB_ASSET: VERIFIED_AT_IMMUTABLE_COMMIT
-PACKAGE_REFERENCE_TESTS: 318 PASS (0 failures / 0 errors / 0 skipped)
-HISTORY: rev0.321, SHA-256 matches all five canons and owner acceptance
-MODEL_TESTS: 6 new scenarios and 107 inherited; NOT_EXECUTED
-REPOSITORY_REFERENCE_TESTS: 324 PASS (0 failures / 0 errors / 0 skipped)
+rev0.323 ACCEPTED_BY_OWNER | baseline rev0.322 | 444 rules | 18 changed rules
+8 synthetic scenarios reviewed in-session; independent blind evaluation not run.
+PACKAGE_REFERENCE_TESTS: 324 PASS (0 failures, 0 errors, 0 skipped)
+GITHUB_ASSET_VERIFIED: d67f3c5140406dd6c363170076fcabc7fd5ca330

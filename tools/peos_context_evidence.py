@@ -88,3 +88,44 @@ def clock_evidence(*, observed_at=None, persisted_at=None, capture_kind='MISSING
     if len(parsed) == 2 and parsed['persisted_at_jst'] < parsed['observed_at_jst']:
         raise ValueError('persistence cannot precede the supplied observation')
     return result
+
+# Input spans are supplied by the host after resolving visible text and source.
+# A stable key denotes one speech span, including across duplicate screenshots.
+def judgment_plan(spans, *, audience='PRIVATE'):
+    if audience not in {'PRIVATE', 'EXTERNAL'}:
+        raise ValueError('unknown audience')
+    seen = {}
+    selected = []
+    for span in spans:
+        key = span['key']
+        origin = span['origin']
+        if not isinstance(key, str) or not key or origin not in {
+            'OWNER_DIRECT', 'OWNER_ADMITTED', 'QUOTED', 'OTHER', 'MODEL', 'ANONYMOUS', 'HIDDEN'
+        }:
+            raise ValueError('invalid speech span')
+        if key in seen:
+            if span != seen[key]:
+                raise ValueError('conflicting span; preserve the correction under its own key')
+            continue
+        seen[key] = deepcopy(span)
+        if origin == 'HIDDEN':
+            continue
+        record = {'key': key, 'origin': origin, 'learn_owner_voice': origin in {'OWNER_DIRECT', 'OWNER_ADMITTED'}}
+        for edge in ('reply_to', 'echo_of', 'corrects', 'medium'):
+            if edge in span:
+                record[edge] = span[edge]
+        if origin == 'ANONYMOUS' and audience == 'PRIVATE' and span.get('assume_for_reading'):
+            record['working_reading'] = span['assume_for_reading']
+        selected.append(record)
+    return {'audience': audience, 'spans': selected, 'identity_inferred': False}
+
+
+def claim_scope(*, universal_negative=False, counterexamples=0, disposition='UNSPECIFIED'):
+    """Project the scope of explicit evidence. An absent example proves nothing."""
+    if (type(universal_negative) is not bool or type(counterexamples) is not int
+            or counterexamples < 0 or disposition not in {'UNSPECIFIED', 'PLAN_APPROVED', 'DELIVERY_CONFIRMED'}):
+        raise ValueError('typed claim and evidence required')
+    return {'universal_refuted': universal_negative and counterexamples > 0,
+            'minimum_observed': counterexamples, 'population_total': None,
+            'plan_approved': True if disposition == 'PLAN_APPROVED' else None,
+            'delivery_confirmed': True if disposition == 'DELIVERY_CONFIRMED' else None}

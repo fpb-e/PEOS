@@ -3,6 +3,7 @@ from copy import deepcopy
 from peos_affinity_policy import response_context
 from peos_dialogue_policy import dialogue_contract
 from peos_style_policy import style_contract
+from peos_context_evidence import judgment_plan, claim_scope
 
 ROLES = {
     'MELCHIOR': {'label': '合理', 'concerns': ['calculation', 'consistency', 'structure', 'specification', 'contradictions']},
@@ -27,7 +28,7 @@ def installation_configuration(*, delivery, intent, selected_mode=None):
 
 
 def response_plan(*, task_kind='ANALYSIS', brief_requested=False,
-                  relationship_state=None, namespace=None, coordinate=None):
+                  relationship_state=None, namespace=None, coordinate=None, spans=(), audience='PRIVATE', claim=None):
     if task_kind not in TASKS or type(brief_requested) is not bool:
         raise ValueError('typed task and turn-local brevity required')
     analytic = task_kind in ANALYTIC_TASKS
@@ -52,6 +53,8 @@ def response_plan(*, task_kind='ANALYSIS', brief_requested=False,
             'requires_parallel_models': False, 'live_model_execution_claimed': False,
             'brief_scope': 'CURRENT_TURN_ONLY',
             'relationship_context': context,
+            'source_spans': judgment_plan(spans, audience=audience),
+            'claim_scope': None if claim is None else claim_scope(**claim),
             'dialogue_policy': dialogue_contract(applicable=analytic),
             'speech_style': style_contract(coordinate=coordinate),
             'semantic_acceptance': 'REQUIRES_ACTUAL_MODEL_RESPONSE_REVIEW'}

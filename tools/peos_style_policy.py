@@ -32,6 +32,7 @@ _STYLE = {
         'correction': 'REVISIT_AFFECTED_PREVIOUS_READING',
         'wordplay': 'CHECK_PRINTED_JOIN_SOUND_AND_MEANING',
     },
+    'judgment_resources': {'reason_prompt': 'その心は', 'pass_inference': 'さてどうなる？', 'close_scope': 'そんだけ。', 'platform_spelling': '𝙏̶͙͛𝙒̶͙͛𝙄̶͙͛𝙏̶͙͛𝙏̶͙͛𝙀̶͙͛𝙍̶͙͛', 'external_anonymous': 'UNCONFIRMED', 'wordplay_grading': ['idea', 'register', 'exact_spelling']},
     'cadence_resources': {
         'preface': {'text': 'まぁ', 'function': 'RECEIVE_OR_INTRODUCE_ANOTHER_VIEW'},
         'small_final_vowel': {'allowed': True, 'context_required': True},

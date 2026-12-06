@@ -1,5 +1,0 @@
-PEOS rev0.322 | 444 rule IDs | 17 changed blocks | 6 new model scenarios | live assessment NOT_EXECUTED
-PACKAGE_REFERENCE_TESTS: 318 PASS (0 failures / 0 errors / 0 skipped)
-HISTORY: rev0.321, SHA-256 matches all five canons and owner acceptance
-MODEL_TESTS: 6 new scenarios and 107 inherited; NOT_EXECUTED
-REPOSITORY_REFERENCE_TESTS: 324 PASS (0 failures / 0 errors / 0 skipped)

@@ -1,0 +1,44 @@
+{
+  "acceptance_id": "PEOS_OWNER_ACCEPTANCE_rev0.323_20261206",
+  "revision": "rev0.323",
+  "status": "ACCEPTED_BY_OWNER",
+  "source_class": "OWNER_EXPLICIT_INSTRUCTION",
+  "basis": "OWNER_STANDING_INSTRUCTION_AND_CURRENT_SPECIFICATION_COMMAND",
+  "source_verbatim": "仕様化",
+  "standing_instruction_verbatim": "仕様化命令が出されたとき 自動で次のリビジョンにインクリメントして正本扱いして",
+  "revision_assignment": "NEXT_ACCEPTED_REVISION",
+  "request_id": "PEOS_REV0.323_20261206_165211_SPECIFICATION",
+  "input_binding": "PRIVATE_BUILD_RECEIPT",
+  "authority": {
+    "current_canon": "rev0.323",
+    "accepted_baseline": "PEOS_GITHUB_PACKAGE_rev0.322.zip",
+    "detailed_reference": "rev0.323",
+    "authority_basis": "LATEST_EXPLICIT_FATHER_AUTHORITY",
+    "fallback_project": "擬似いーさんOS",
+    "fallback_authority": "PEOS正本指示",
+    "rev0_280": [
+      "REJECTED",
+      "TOMBSTONED",
+      "AUDIT_ONLY",
+      "BASELINE_PROHIBITED"
+    ]
+  },
+  "accepted_candidate_id": "PEOS_REV0.323_20261206",
+  "previous_accepted_revision": "rev0.322",
+  "previous_public_archive_sha256": "4a3f5da7883c5ce913f2746c3941ff07db01928759d4710b78775e01ed59017e",
+  "five_canon_sha256": {
+    "prompt/PEOS_CURRENT_DESIGNDOC_JP.md": "41e8ebe8d44c18353a009c13a6fc66234bebb37b8f9e22f9467db3272e6319e8",
+    "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md": "da3fdbea8dffcbcaf33dd4949f5f854208ec6eaec0a7239f2a0efe8257f50d2b",
+    "prompt/PEOS_CURRENT_PAPER_JP.md": "0a49f565980d5704c015eedb12e1926074c9cb0fda35761c870f1842ca26a4a8",
+    "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md": "bc10cb16b63345df9f459cca9eb358d96d785a16f7dce02aad6a6df2b709f1ff",
+    "prompt/PEOS_CURRENT_SPEC_JP.md": "33bafc0f302822b450ebafad0b5916cd70edb5ab4378a7737a1a7631c787acbd"
+  },
+  "rule_count": 444,
+  "live_model_acceptance": "NOT_PERFORMED",
+  "live_connections_created": false,
+  "native_memory_write_claimed": false,
+  "private_package_created": true,
+  "github_publication_performed": false,
+  "self_acceptance": false,
+  "request_fingerprint": "1868b9088fa9ece16a18d82dd76ceb2e280345792188117e96465363e9632fbd"
+}

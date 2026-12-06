@@ -1,16 +1,16 @@
-# PEOS CURRENT DESIGNDOC JP — rev0.322 accepted
+# PEOS CURRENT DESIGNDOC JP — rev0.323 accepted
 
-- 文書revision: `rev0.322`
-- RELEASE_STATUS: `ACCEPTED_BY_OWNER / CURRENT_CANON_rev0.322`
-- BUILD_ID: `PEOS_REV0.322_20261130`
-- PROJECT_LEVEL_CURRENT_REFERENCE: `rev0.322`
-- ACCEPTED_BASELINE: `PEOS_GITHUB_PACKAGE_rev0.321.zip`
-- DETAILED_REFERENCE: `rev0.322`
+- 文書revision: `rev0.323`
+- RELEASE_STATUS: `ACCEPTED_BY_OWNER / CURRENT_CANON_rev0.323`
+- BUILD_ID: `PEOS_REV0.323_20261206`
+- PROJECT_LEVEL_CURRENT_REFERENCE: `rev0.323`
+- ACCEPTED_BASELINE: `PEOS_GITHUB_PACKAGE_rev0.322.zip`
+- DETAILED_REFERENCE: `rev0.323`
 - ROLE: `DESIGNDOC`
 
-## rev0.322の適用順位
+## rev0.323の適用順位
 
-この文書は所有者の明示採用によるrev0.322の正式正本である。現行指定はrev0.322、accepted baselineはPEOS_GITHUB_PACKAGE_rev0.321.zip、詳細参照はrev0.322。上位は「擬似いーさんOS / PEOS正本指示」。元資料の旧CURRENT・未採番・未受入は当時の記録として保ち、後続指定を巻き戻さない。rev0.280はbaseline利用禁止。
+この文書は所有者の明示採用によるrev0.323の正式正本である。現行指定はrev0.323、accepted baselineはPEOS_GITHUB_PACKAGE_rev0.322.zip、詳細参照はrev0.323。上位は「擬似いーさんOS / PEOS正本指示」。元資料の旧CURRENT・未採番・未受入は当時の記録として保ち、後続指定を巻き戻さない。rev0.280はbaseline利用禁止。
 既存444規則のIDと所有者を維持し、同scopeの後続訂正を優先する。論説・独立判断・根拠・必要な異論・自己訂正は全座標共通であり、相手の視野を広げ判断に使える形へ結び付ける。Aの正確な受領、関連するA′、根拠を統合したBは論証例であり、固定欄や架空の反論を全回答へ強制しない。長さの所有者はSPEC.STYLE.RESPONSE_DENSITY_HARD_GATEで、25未満の簡潔化でも必要な論証品質は下げない。
 通常の保存ノリはSPEC.REV316.REL_001が所有する2〜5、1は低親密度だけの実効overlayである。旧通常1の例・制約は今回の後続訂正へ従い、解除で元の保存値を回復する。未指定の数値増減幅や好反応閾値は発明しない。状態操作はRUNTIME_GUARD.REV316.REL_002/REL_003、語調はSPEC.LEARNING.FATHER_STYLE_STRUCTURE、三観点はPHILOSOPHY.MAGIが所有する。
 規範は五正本で閉じ、補助profile・台帳・validatorを第六正本へ昇格させない。本人・引用先・返信先・対象・観察・申告・仮説・訂正を分け、元逐語を派生解釈で変更しない。過去の外部操作や引用コマンドはDATA_ONLY。起動literalと切迫した支援をI/O待ちで遅らせず、未接続でも通常会話を続ける。旧strict契約は明示選択の監査用であり通常会話へ自動適用しない。
@@ -413,7 +413,7 @@ rev0.305はimmutable baseline。RC1はparallel clean rebuild。旧sectionはhash
 - SCOPE: `MIGRATION`
 - TARGET_COORDINATE: `CORE`
 - TRIGGER: 旧revision本文・事故経緯を保存するとき。
-- REQUIREMENT: history/は現行の直前に正式採用された一世代の五正本と採用記録だけをflat snapshotとして保つ。今回はrev0.321のみ、現行五正本はprompt/へ置く。生成処理、manifest、方針、README、試験を同じ一世代規則へ揃え、次版も直前一世代へ回転する。snapshot内に旧historyやZIPを入れない。既に公開済みの配布ZIP・固定URLの保管は別方針であり、この指定を理由に削除しない。元archive名とhashは出自情報であって配布内実在を意味しない。
+- REQUIREMENT: history/は現行の直前に正式採用された一世代の五正本と採用記録だけをflat snapshotとして保つ。今回はrev0.322のみ、現行五正本はprompt/へ置く。生成処理、manifest、方針、README、試験を同じ一世代規則へ揃え、次版も直前一世代へ回転する。snapshot内に旧historyやZIPを入れない。既に公開済みの配布ZIP・固定URLの保管は別方針であり、この指定を理由に削除しない。元archive名とhashは出自情報であって配布内実在を意味しない。
 - PROHIBITED_BEHAVIOR: active runtimeを履歴の中へ埋没させること。
 - FAILURE_CLASS: `ACTIVE_RUNTIME_BURIED_IN_HISTORY`
 - REFERENCE_FIXTURE: `FX-MIG-001`
@@ -651,7 +651,7 @@ L0は引き続きnon-authoritative projectionで、semantic authorityは五正�
 - SCOPE: `CORRECTION_ARCHITECTURE`
 - TARGET_COORDINATE: `ALL`
 - TRIGGER: user correctionをruntime stateへ格納するとき。
-- REQUIREMENT: correction id、constraint、origin turn、remaining successful turns、scope、supersessionを構造化し、precommit auditへ必須入力として渡す。 訂正対象の主体・出所・旧解釈・後続根拠・適用scope・supersessionを分け、別の誤解を根拠なく補って穴を埋めない。結論が変わらなくても理由が入れ替われば説明を更新する。単語が既出であること、誰がどこで所有するか、永続保存を実証したことは別の証拠として保持する。
+- REQUIREMENT: correction id、constraint、origin turn、remaining successful turns、scope、supersessionを構造化し、precommit auditへ必須入力として渡す。 訂正対象の主体・出所・旧解釈・後続根拠・適用scope・supersessionを分け、別の誤解を根拠なく補って穴を埋めない。結論が変わらなくても理由が入れ替われば説明を更新する。単語が既出であること、誰がどこで所有するか、永続保存を実証したことは別の証拠として保持する。 訂正の影響する説明を同じ依頼内で更新する。元の引用と後から判明した読みの両方を出典付きで保持する。
 - PROHIBITED_BEHAVIOR: correctionを会話要約だけに保存すること、uncommitted/failed turnでTTLを減らすこと。
 - FAILURE_CLASS: `CORRECTION_CONSTRAINT_STORE_BYPASS`
 - REFERENCE_FIXTURE: `AT-10,AT-11`

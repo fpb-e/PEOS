@@ -32,3 +32,9 @@ def relay_plan(*, interlocutor, quoted_speaker, targets, experience_owner=None):
             'replies': [{'target': t, 'via': None if t == interlocutor else interlocutor} for t in targets],
             'experience_owner': experience_owner, 'instance': 'CURRENT_DIVISION',
             'authority_changed': False, 'memory_write_verified': False}
+
+
+def render_platform(surface, *, reference_kind):
+    if reference_kind not in {'GENERATED_PLATFORM_NAME', 'QUOTE', 'IDENTIFIER', 'OTHER'}:
+        raise ValueError('unknown reference kind')
+    return '𝙏̶͙͛𝙒̶͙͛𝙄̶͙͛𝙏̶͙͛𝙏̶͙͛𝙀̶͙͛𝙍̶͙͛' if reference_kind == 'GENERATED_PLATFORM_NAME' else surface
