@@ -14,6 +14,7 @@ from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from typing import Protocol
+from peos_reply_evidence import attachment_for_append, is_observation
 
 class PreprocessError(ValueError): pass
 class VersionConflict(PreprocessError): pass
@@ -50,14 +51,21 @@ class DurableTurnJournal:
     def find(self,turn_id):
         if not self.path.exists():return None
         return next((r for r in self._records(self.path.read_bytes()) if r['turn_id']==turn_id),None)
-    def append(self,turn_id,stamp,raw,updates,provider='EXPLICIT_TEST_PROVIDER'):
-        if not turn_id or not valid_jst(stamp) or not isinstance(raw,str):raise PreprocessError('invalid turn receipt/body')
+    def append(self,turn_id,stamp,raw,updates,provider='EXPLICIT_TEST_PROVIDER', *,
+               conversation_id=None, previous_assistant_final=None):
+        if not turn_id or (stamp is not None and not is_observation(stamp)) or not isinstance(raw,str):raise PreprocessError('invalid turn receipt/body')
         validate_learning(updates)
         self.path.parent.mkdir(parents=True,exist_ok=True)
         with self.path.open('a+b') as stream:
             fcntl.flock(stream,fcntl.LOCK_EX);stream.seek(0);before=stream.read();rows=self._records(before)
             existing=next((r for r in rows if r['turn_id']==turn_id),None)
             if existing:
+                if existing.get('conversation_id') != conversation_id:
+                    raise PreprocessError('retry conversation mismatch')
+                if previous_assistant_final is not None:
+                    candidate = attachment_for_append(rows[:existing['seq']-1],conversation_id,previous_assistant_final)
+                    if any(existing.get(k)!=v for k,v in candidate.items()):
+                        raise PreprocessError('changed retry, use a separate supplement')
                 if (existing['observed_at_jst'],existing['body_verbatim'],existing['learning_updates'])!=(stamp,raw,updates):
                     raise PreprocessError('immutable retry receipt/body/delta differs')
                 stream.flush();os.fsync(stream.fileno())
@@ -65,6 +73,13 @@ class DurableTurnJournal:
             row={'seq':len(rows)+1,'turn_id':turn_id,'observed_at_jst':stamp,'body_verbatim':raw,
                  'learning_updates':copy.deepcopy(updates),'source_class':'CURRENT_TURN_OBSERVED',
                  'clock_evidence':provider}
+            if conversation_id:
+                row['conversation_id'] = conversation_id
+                row.update(attachment_for_append(rows, conversation_id, previous_assistant_final))
+            elif previous_assistant_final is not None:
+                row['previous_final_status'] = 'MISBOUND'
+            if stamp is None:
+                row['clock_status'] = 'MISSING'
             data=encode(row);stream.seek(0,2)
             if stream.write(data)!=len(data):raise OSError('incomplete durable append')
             stream.flush();os.fsync(stream.fileno())
@@ -112,7 +127,8 @@ class ShortPreprocessor:
             value=json.loads(self.ack_path.read_text())
             if value['turn_id']==turn_id:return value
         return None
-    def dispatch(self,turn_id,raw,updates,work=lambda:None,*,route='NORMAL'):
+    def dispatch(self,turn_id,raw,updates,work=lambda:None,*,route='NORMAL',
+                 conversation_id=None,previous_assistant_final=None):
         # Startup and urgent assistance never wait for ledger I/O. These outcomes
         # are not synchronization successes or legacy acceptance streak credit.
         special='BOOT_PRIORITY' if route=='BOOT' else ('EMERGENCY_BYPASS' if route=='URGENT_SAFETY' else None)
@@ -128,9 +144,18 @@ class ShortPreprocessor:
             if any(u['source_turn_id']!=turn_id or u['source_span'] not in raw for u in updates):
                 raise PreprocessError('learning delta must bind this exact raw turn span')
             previous=self.journal.find(turn_id)
-            stamp=previous['observed_at_jst'] if previous else self.clock()
+            try:
+                stamp=previous['observed_at_jst'] if previous else self.clock()
+            except (OSError, ValueError, RuntimeError):
+                stamp=None
+            if not is_observation(stamp):
+                stamp=None
             provider='PYTHON_DATETIME_ZONEINFO_ASIA_TOKYO' if self.clock is actual_jst else 'EXPLICIT_INJECTED_PROVIDER'
-            row,payload,added=self.journal.append(turn_id,stamp,raw,updates,provider)
+            row,payload,added=self.journal.append(
+                turn_id,stamp,raw,updates,provider,conversation_id=conversation_id,
+                previous_assistant_final=previous_assistant_final)
+            result['previous_final_status']=row.get('previous_final_status')
+            result['clock_status']='OBSERVED' if stamp else 'MISSING'
             result.update(receipt=stamp,local_sha256=digest(payload),local_seq=row['seq'],local_lines=len(payload.splitlines()),local_append_added=added)
             result['status']='DEGRADED'
             cached=self._cached(turn_id)

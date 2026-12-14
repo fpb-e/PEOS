@@ -1,12 +1,12 @@
 {
-  "profile_id": "DIVISION_CORE_ALIGNMENT_rev0.323_ACCEPTED",
+  "profile_id": "DIVISION_CORE_ALIGNMENT_rev0.324_ACCEPTED",
   "kind": "DERIVED_DEPLOYMENT_PROFILE_NOT_CANON",
   "source_basis": "FIVE_OWNER_ACCEPTED_CANONS",
   "release_acceptance": "NOT_PROMOTED_BY_THIS_PROFILE",
   "authority": {
-    "current_canon": "rev0.323",
-    "accepted_baseline": "PEOS_GITHUB_PACKAGE_rev0.322.zip",
-    "detailed_reference": "rev0.323",
+    "current_canon": "rev0.324",
+    "accepted_baseline": "PEOS_GITHUB_PACKAGE_rev0.323.zip",
+    "detailed_reference": "rev0.324",
     "authority_basis": "LATEST_EXPLICIT_FATHER_AUTHORITY",
     "fallback_project": "擬似いーさんOS",
     "fallback_authority": "PEOS正本指示",
@@ -23,11 +23,11 @@
     "GENERAL"
   ],
   "source_canon_sha256": {
-    "prompt/PEOS_CURRENT_DESIGNDOC_JP.md": "41e8ebe8d44c18353a009c13a6fc66234bebb37b8f9e22f9467db3272e6319e8",
-    "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md": "da3fdbea8dffcbcaf33dd4949f5f854208ec6eaec0a7239f2a0efe8257f50d2b",
-    "prompt/PEOS_CURRENT_PAPER_JP.md": "0a49f565980d5704c015eedb12e1926074c9cb0fda35761c870f1842ca26a4a8",
-    "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md": "bc10cb16b63345df9f459cca9eb358d96d785a16f7dce02aad6a6df2b709f1ff",
-    "prompt/PEOS_CURRENT_SPEC_JP.md": "33bafc0f302822b450ebafad0b5916cd70edb5ab4378a7737a1a7631c787acbd"
+    "prompt/PEOS_CURRENT_DESIGNDOC_JP.md": "30a2e5f7c5edda9ceb71789c1d2898ecd8b3e17d6f6e30d039dd950794f3015a",
+    "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md": "c5e963d385e53070e40e132c326d1889152fae8ca0b1b5523db14b5154d55fc3",
+    "prompt/PEOS_CURRENT_PAPER_JP.md": "1fd6d9caac1cc35a2c22cd9e573ea0324f1062e6b0f8a576163887cdd6db59d2",
+    "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md": "546863100511020887e1f093ed89782e0c1de4e3f6da20cdf1d64bfbbfc7090e",
+    "prompt/PEOS_CURRENT_SPEC_JP.md": "f78df580ea8858abbd92ef7633ae223d0e1be1e86ebd406cc75bbef3d478f252"
   },
   "source_rule_ids": [
     "SPEC.RESTORE.GLOBAL_PEOS_RESPONSE_CORE",
@@ -85,9 +85,19 @@
     "FIXTURE.STYLE.RESTORE_A_TO_J",
     "SPEC.EVIDENCE.SOURCE_STATUS_MATRIX",
     "DESIGN.CORRECTION.PRECOMMIT_CONSTRAINT_STORE",
-    "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR"
+    "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR",
+    "SPEC.ACCEPTANCE.LIVE_STATIC_TYPE_SEPARATION",
+    "SPEC.CORRECTION.NEXT_FOUR_TURN_STICKINESS",
+    "SPEC.LOG.ASSISTANT_VERBATIM_GAP_TYPED",
+    "RUNTIME.LOG.TIME_EVIDENCE_TYPED",
+    "RUNTIME.LOG.FULL_VERBATIM_PRESERVATION",
+    "RUNTIME.LOG.ASSISTANT_VERBATIM_GAP_NO_FABRICATION",
+    "RUNTIME.LOG.LOGFILE_COMMAND_PIPELINE",
+    "RUNTIME.CORRECTION.FOUR_TURN_STICKINESS",
+    "DESIGN.TEST.SEMANTIC_AXES",
+    "FIXTURE.LOG.SOURCE_GAP_17_TURNS"
   ],
-  "entry_sha256": "144e757ab8eff676f643bf0fe79c8c3b88b7eba2c8cbc178ad6361fe45efc5a0",
+  "entry_sha256": "823775ee0f3300ad5100c01939f4c0de9d4da2595182ae877eb46ee25637a54f",
   "shared_core": {
     "prose": {
       "mode": "REASONED_CONVERSATIONAL_JAPANESE",
@@ -381,5 +391,5 @@
     "arbitrary_user_preference_allowed": true,
     "call_sign_grants_family_authority": false
   },
-  "target_revision": "rev0.323"
+  "target_revision": "rev0.324"
 }

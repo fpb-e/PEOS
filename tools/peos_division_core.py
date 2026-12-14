@@ -40,7 +40,7 @@ def load_profile(root):
     value = json.loads((root / PROFILE).read_text(encoding='utf-8'))
     if value['kind'] != 'DERIVED_DEPLOYMENT_PROFILE_NOT_CANON':
         raise ValueError('a deployment profile cannot promote itself to a canon')
-    restore = json.loads((root / 'runtime/PEOS_SESSION_RESTORE_rev0.323.json').read_text())
+    restore = json.loads((root / 'runtime/PEOS_SESSION_RESTORE_rev0.324.json').read_text())
     if value['authority'] != restore['authority']:
         raise ValueError('profile authority must match the explicit public authority')
     expected = {f'prompt/PEOS_CURRENT_{owner}_JP.md' for owner in
@@ -231,7 +231,8 @@ class DivisionRuntime:
                  task_kind='ANALYSIS', brief_requested=False, review=None,
                  relationship_command_context=None, dialogue_review=None,
                  boot_event='BOOT', boot_name=None, boot_read_and_applied=False,
-                 boot_source_context='CURRENT', spans=(), audience='PRIVATE', claim=None):
+                 boot_source_context='CURRENT', spans=(), audience='PRIVATE', claim=None,
+                 conversation_id=None, previous_assistant_final=None):
         if route not in {'NORMAL', 'BOOT', 'URGENT_SAFETY'}:
             raise PreprocessError('unknown route')
         if route == 'BOOT':
@@ -303,7 +304,10 @@ class DivisionRuntime:
             else:
                 # The persistence driver must not invoke the response callback
                 # before the separate post-preprocessing display-clock capture.
-                result = self.preprocessor.dispatch(turn_id, raw, updates, route=route)
+                options = {}
+                if conversation_id is not None or previous_assistant_final is not None:
+                    options.update(conversation_id=conversation_id, previous_assistant_final=previous_assistant_final)
+                result = self.preprocessor.dispatch(turn_id, raw, updates, route=route, **options)
         # Supplied review records are part of preparation. Capture the display
         # clock after them, immediately before the response body callback.
         magi_summary = (summarize_magi(review(copy.deepcopy(plan)))

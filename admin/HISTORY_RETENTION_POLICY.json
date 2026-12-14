@@ -1,9 +1,9 @@
 {
   "policy_id": "PEOS_PUBLIC_ONE_PREDECESSOR_V2",
-  "target_revision": "rev0.323",
+  "target_revision": "rev0.324",
   "retained_previous_version_count": 1,
   "retained_previous_versions": [
-    "rev0.322"
+    "rev0.323"
   ],
   "embedded_archives_allowed": false,
   "nested_history_allowed": false,
@@ -11,16 +11,23 @@
   "raw_user_inputs_preserved": false,
   "published_distribution_retention": "KEEP_ALREADY_PUBLISHED_ASSETS_AND_PINNED_URLS_SEPARATE_FROM_HISTORY",
   "snapshots": {
-    "rev0.322": {
-      "path": "history/rev0.322",
-      "scope": "PUBLIC_CANONICAL_SUBSET",
-      "source_archive_sha256": "4a3f5da7883c5ce913f2746c3941ff07db01928759d4710b78775e01ed59017e",
+    "rev0.323": {
+      "path": "history/rev0.323",
+      "scope": "PUBLIC_PRIVACY_PROJECTION",
+      "source_archive_sha256": "368ec136c8f3992844c10eaba7c14e03100e11cb84ecb2adf24d14835fcb928e",
       "canons": {
-        "prompt/PEOS_CURRENT_DESIGNDOC_JP.md": "5192f9bc1d765f1ef5d332806ba57154c9d5393c2c2309c66f1c636fb01c7d6a",
-        "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md": "7f51564eca4a385ecd1e86cfd9d734782fd743d46f4a25a2d8973f4e1d2927da",
-        "prompt/PEOS_CURRENT_PAPER_JP.md": "9186000993ac61354f93cb0abed90776a00e9fd9b37bd791f0e9f23b011701ff",
-        "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md": "8dae50b8ee440556c7ecec8beb53e91bb31ac343f18961d8059491cb8b957e09",
-        "prompt/PEOS_CURRENT_SPEC_JP.md": "86cf819e8d41982d69e325843f1633b731b12497ae805e0f63407508e4d7f5ad"
+        "prompt/PEOS_CURRENT_DESIGNDOC_JP.md": "82dae66690609b75822ec23ade64c0bc1176a25814c88081db527b077ed58bad",
+        "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md": "b9b02dc295b0ff57e057a66c7c2182b3f6e8f82d461be456cacea6b3967d12c1",
+        "prompt/PEOS_CURRENT_PAPER_JP.md": "2960045e926ecc1c05fc7139002a53374ca72a943e2d183f353224192ef46d8f",
+        "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md": "bb3cd8a78271d8ce3a64070a0b022967364943bf98b25e1350fd29b22be3f72b",
+        "prompt/PEOS_CURRENT_SPEC_JP.md": "212a467962436405dbca2d19e6e9ef5724c9f52859045d5e7d64bb703089aed5"
+      },
+      "original_canons": {
+        "prompt/PEOS_CURRENT_DESIGNDOC_JP.md": "41e8ebe8d44c18353a009c13a6fc66234bebb37b8f9e22f9467db3272e6319e8",
+        "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md": "da3fdbea8dffcbcaf33dd4949f5f854208ec6eaec0a7239f2a0efe8257f50d2b",
+        "prompt/PEOS_CURRENT_PAPER_JP.md": "0a49f565980d5704c015eedb12e1926074c9cb0fda35761c870f1842ca26a4a8",
+        "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md": "bc10cb16b63345df9f459cca9eb358d96d785a16f7dce02aad6a6df2b709f1ff",
+        "prompt/PEOS_CURRENT_SPEC_JP.md": "33bafc0f302822b450ebafad0b5916cd70edb5ab4378a7737a1a7631c787acbd"
       }
     }
   }
