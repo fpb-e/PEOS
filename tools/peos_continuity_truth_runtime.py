@@ -54,10 +54,11 @@ def validate_authority(state: dict[str, Any]) -> list[str]:
 def validate_fact_graph(state: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     incidents = state.get("incidents", {})
-    gero = incidents.get("下呂急変")
-    if not isinstance(gero, dict) or gero.get("fixed_label") != "下呂急変":
+    key = state.get("fixed_incident_key") or (next(iter(incidents)) if len(incidents) == 1 else None)
+    incident = incidents.get(key)
+    if not key or not isinstance(incident, dict) or incident.get("fixed_label") != key:
         return ["GERO_FIXED_LABEL_MISSING"]
-    facts = gero.get("facts", [])
+    facts = incident.get("facts", [])
     by_id = {item.get("fact_id"): item for item in facts if isinstance(item, dict)}
     if len(by_id) != len(facts):
         errors.append("FACT_ID_DUPLICATE")

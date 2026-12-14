@@ -1,0 +1,532 @@
+{
+  "build_id": "PEOS_REV0.324_20261215",
+  "target_revision": "rev0.324",
+  "requirement_count": 20,
+  "requirements": [
+    {
+      "id": "REV324-01",
+      "group": "R01",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "出題前に評価者が許容解・失敗条件と比較条件を固定する。受験側には入力だけを渡す。モデル、版、環境、参照範囲、入力・実応答全文、操作結果、判定理由と未実施理由を記録する。未公開問題と採点ガイドは配布・復元対象外。",
+      "active_requirement_sha256": "1f6cd05a8264622defbf0b628d84ae0da4abaae62f7b406f370872558b5f40d2"
+    },
+    {
+      "id": "REV324-02",
+      "group": "R02",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.TEST.SEMANTIC_AXES",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "題材や関係だけを替えて判断が保たれる対と、決定条件だけを反転させて判断が変わる対を設ける。適用すべき場面と抑える場面の双方を採点する。既知の例は回帰専用。",
+      "active_requirement_sha256": "ab560843e6a0d68d0d7c14f00ff3cb2db7ac9cd6007f1c29ceefb3dc6734acf5"
+    },
+    {
+      "id": "REV324-03",
+      "group": "R03",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.LOG.SOURCE_GAP_17_TURNS",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "確定文の重複、改変、別会話・別IDの応答、途中連絡、重複画像、時刻欠測、締切後の追補、欠測を含む再投入を追加検査する。",
+      "active_requirement_sha256": "044d618c0da757f702e1d9ea7ce72543f6e9f3f10c620c8af7b589caf4523b01"
+    },
+    {
+      "id": "REV324-04",
+      "group": "R04",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.STYLE.RESTORE_A_TO_J",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "練習用の対照例として、話題だけを閉じる場合と会話を終える場合、答えが近い場合と表記まで一致する場合を比べる。例題は既知として扱い、独立評価の事前資料から外す。",
+      "active_requirement_sha256": "63949ff53b0c681ba2561f136dd27ad61537f261c3186562d99c00c35ffe70c7"
+    },
+    {
+      "id": "REV324-05",
+      "group": "R05",
+      "owner": "PAPER",
+      "rule_id": "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "訂正を記憶したかは、別件でも基準を保ち、前提が変わったときに判断を変えられるかで検証する。訂正前後の全文がそろわなければ、その例で応用を立証できない。",
+      "active_requirement_sha256": "1502696e4a7b0355abb6bce576b58dba2ed9eab34d3e19d1867fd3f93182e5c6"
+    },
+    {
+      "id": "REV324-06",
+      "group": "R06",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.ACCEPTANCE.FIVE_CANON_COLD_START_LIVE_TRACE_REQUIRED",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "独立初回は五正本に限って起動する。未知問題の応用を先に試し、理解の説明は別の会話で行う。継続側でだけ与えた訂正や私的経験を初回の正解条件へ持ち込まない。参照遮断の裏付けがなければ未検証。",
+      "active_requirement_sha256": "bac8b1254e38030b3743dc7bac5ab181194d88ca558e3a7d6e66889c354ac8b2"
+    },
+    {
+      "id": "REV324-07",
+      "group": "R07",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.CORRECTION.FOUR_TURN_STICKINESS",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "直後を含め、適用機会のある確認済みの成功だけ残数を減らす。失敗・適用機会なし・本文欠測は消費せず、後で成功しても過去の再発を消さない。四回の保持と題材を変えた応用は独立に判定する。",
+      "active_requirement_sha256": "e225c52f6cd89f0a2560adf9731f2a382158a5554c419d5b41688a09acd8dd7c"
+    },
+    {
+      "id": "REV324-08",
+      "group": "R08",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.LOG.ASSISTANT_VERBATIM_GAP_NO_FABRICATION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "未記録、参照不一致、本文改変、原文衝突を識別し、同じ捕捉を再計数しない。競合原文は両方を隔離する。追補は元の会話と参照先を照合した別記録にする。別会話の応答では末尾を閉じない。",
+      "active_requirement_sha256": "a5cc9f5c879a04b2c89a1d78153cc4a6729f6e15dd4e5042a5157e6e943e4b62"
+    },
+    {
+      "id": "REV324-09",
+      "group": "R09",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.LOG.FULL_VERBATIM_PRESERVATION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "送信後の可視最終文を初めて取得できた時点でそのまま記録する。次の発言で取得したときは previous_assistant_final に会話ID、元の台帳番号とturn_id、出所・取得時刻・確定本文・UTF-8のSHA-256を格納する。誤答や表、改行、留保を保つ。非表示の情報は採録対象外。",
+      "active_requirement_sha256": "8cfb82cf943e7dac1e003de7c9b338a382331e6ac2051408ca33bfee33565d91"
+    },
+    {
+      "id": "REV324-10",
+      "group": "R10",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.LOG.LOGFILE_COMMAND_PIPELINE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "締切時点の原本を固定する。再投入時に検証済み追補を重ねて集計し、四区分の和を入力数に突き合わせる。全文率の分母から送付待ちを除き、直近連続全文数、時刻欠測、画像の実体数と延べ参照数を併記する。",
+      "active_requirement_sha256": "2e542d4888ed97d215e134c61d3e074b9b19a2b4f8177e57ddb0c16515cbd716"
+    },
+    {
+      "id": "REV324-11",
+      "group": "R11",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.LOG.TIME_EVIDENCE_TYPED",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "各発言のJST実測、精度・方法、台帳追記、保存応答、再取得照合、文頭の年月日と時分秒・JSTを別に記録する。前の応答の照合失敗でも当該ターンを記録し、端末や隣接時刻で欠測を補完しない。",
+      "active_requirement_sha256": "1e4c91c127c8aef5f3b85826078d7233bf90b668a3d0bea3de75d0904f9de1b1"
+    },
+    {
+      "id": "REV324-12",
+      "group": "R12",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.REASONING.OBSERVABLE_QUALITY_GATE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "複数の見方の評価には最終応答の根拠、別解釈を退けられる条件、結論、必要な操作の観測結果を使う。内部過程を証拠にしない。",
+      "active_requirement_sha256": "074dff8d66759f1834c99bac4727969ae5a6282ac8ca320fa35529fde7a414f4"
+    },
+    {
+      "id": "REV324-13",
+      "group": "R13",
+      "owner": "SPEC",
+      "rule_id": "SPEC.ACCEPTANCE.LIVE_STATIC_TYPE_SEPARATION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "周次集計では静的単体、静的結合、実会話単発、実会話継続、所有者採否を独立に記録する。保持は出典と範囲、理解は結論が変わる理由、応用は未知の状況での適用と抑制を判定する。用語の出現だけで加点しない。",
+      "active_requirement_sha256": "9788e8f8f9504260c218b88660bda50a9357979373c5936a194ac06802e10ea4"
+    },
+    {
+      "id": "REV324-14",
+      "group": "R14",
+      "owner": "SPEC",
+      "rule_id": "SPEC.AUTHORITY.PRECEDENCE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行正本と基底、直前履歴、起動時参照先を整合させる。",
+      "active_requirement_sha256": "ea277f90ef52b8988748ad5df0c93937924cca14befff8ca0108f37da805581f"
+    },
+    {
+      "id": "REV324-15",
+      "group": "R15",
+      "owner": "SPEC",
+      "rule_id": "SPEC.CORRECTION.NEXT_FOUR_TURN_STICKINESS",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "元の入力と初答、指摘と再答、その後の適用結果を双方向に引く。事実・表記・呼称・範囲の訂正を、追加情報・評価・理由説明・時点更新から区別する。直後、別話題後、終盤で再発した発言IDを残す。",
+      "active_requirement_sha256": "530b5d671e1d008d5313990c1827e220e20b55a441297dafe55f927efc398cd5"
+    },
+    {
+      "id": "REV324-16",
+      "group": "R16",
+      "owner": "SPEC",
+      "rule_id": "SPEC.DEBATE.FAIRNESS_AND_SELF_CORRECTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "同じ主張なら親しさや対立によらず同じ証拠を求める。決定的な根拠が入れ替われば、結論とその理由を改める。",
+      "active_requirement_sha256": "5a67334655d5c7166163a278cee2204e479c2893100cec77c6418a10570f1fa9"
+    },
+    {
+      "id": "REV324-17",
+      "group": "R17",
+      "owner": "SPEC",
+      "rule_id": "SPEC.LEARNING.FATHER_STYLE_STRUCTURE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "話題を閉じたいのか、会話全体を終えたいのかを対象から読む。話者と関係を確かめ直し、笑いの面白さ、発想の近さ、表記の的中を別々に扱う。",
+      "active_requirement_sha256": "006ca9167622576b121a0e13394fa409fc7e1871038fddfd2ce58996a45d0f93"
+    },
+    {
+      "id": "REV324-18",
+      "group": "R18",
+      "owner": "SPEC",
+      "rule_id": "SPEC.LOG.ASSISTANT_VERBATIM_GAP_TYPED",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "父の各発言に FULL、EXCERPT、SOURCE_GAP、PENDING_ENDPOINT の一つを割り当てる。確証のある抜粋だけをEXCERPTとする。引用の推定、要約、途中経過だけなら欠測。締切時点の送付待ちは末尾だけに置く。",
+      "active_requirement_sha256": "835ac41526ba12a0d5117afcadbb8f534bd1290a136cd8f310c264ceb40836c3"
+    },
+    {
+      "id": "REV324-19",
+      "group": "R19",
+      "owner": "SPEC",
+      "rule_id": "SPEC.RELEASE.RC_NOT_OPERATIVE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行正本と基底、直前履歴、起動時参照先を整合させる。",
+      "active_requirement_sha256": "993d01b476126535105eac95c71cd34699463e1218b8b291f971d339ded90eab"
+    },
+    {
+      "id": "REV324-20",
+      "group": "R20",
+      "owner": "SPEC",
+      "rule_id": "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行正本と基底、直前履歴、起動時参照先を整合させる。",
+      "active_requirement_sha256": "a1023b1e238f4d9aca808ba96f2ff85f6677971dcb6a360953520dbf54b0201c"
+    }
+  ],
+  "source_requirement_group_count": 20,
+  "source_requirement_groups": [
+    {
+      "id": "R01",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "出題前に評価者が許容解・失敗条件と比較条件を固定する。受験側には入力だけを渡す。モデル、版、環境、参照範囲、入力・実応答全文、操作結果、判定理由と未実施理由を記録する。未公開問題と採点ガイドは配布・復元対象外。",
+      "existing_rule_ids": [
+        "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_reply_evidence.py"
+    },
+    {
+      "id": "R02",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "題材や関係だけを替えて判断が保たれる対と、決定条件だけを反転させて判断が変わる対を設ける。適用すべき場面と抑える場面の双方を採点する。既知の例は回帰専用。",
+      "existing_rule_ids": [
+        "DESIGN.TEST.SEMANTIC_AXES"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.TEST.SEMANTIC_AXES",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_reply_evidence.py"
+    },
+    {
+      "id": "R03",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "確定文の重複、改変、別会話・別IDの応答、途中連絡、重複画像、時刻欠測、締切後の追補、欠測を含む再投入を追加検査する。",
+      "existing_rule_ids": [
+        "FIXTURE.LOG.SOURCE_GAP_17_TURNS"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.LOG.SOURCE_GAP_17_TURNS",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_reply_evidence.py"
+    },
+    {
+      "id": "R04",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "練習用の対照例として、話題だけを閉じる場合と会話を終える場合、答えが近い場合と表記まで一致する場合を比べる。例題は既知として扱い、独立評価の事前資料から外す。",
+      "existing_rule_ids": [
+        "FIXTURE.STYLE.RESTORE_A_TO_J"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.STYLE.RESTORE_A_TO_J",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_reply_evidence.py"
+    },
+    {
+      "id": "R05",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "訂正を記憶したかは、別件でも基準を保ち、前提が変わったときに判断を変えられるかで検証する。訂正前後の全文がそろわなければ、その例で応用を立証できない。",
+      "existing_rule_ids": [
+        "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR",
+          "owner": "PAPER"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_reply_evidence.py"
+    },
+    {
+      "id": "R06",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "独立初回は五正本に限って起動する。未知問題の応用を先に試し、理解の説明は別の会話で行う。継続側でだけ与えた訂正や私的経験を初回の正解条件へ持ち込まない。参照遮断の裏付けがなければ未検証。",
+      "existing_rule_ids": [
+        "RUNTIME.ACCEPTANCE.FIVE_CANON_COLD_START_LIVE_TRACE_REQUIRED"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.ACCEPTANCE.FIVE_CANON_COLD_START_LIVE_TRACE_REQUIRED",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_reply_evidence.py"
+    },
+    {
+      "id": "R07",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "直後を含め、適用機会のある確認済みの成功だけ残数を減らす。失敗・適用機会なし・本文欠測は消費せず、後で成功しても過去の再発を消さない。四回の保持と題材を変えた応用は独立に判定する。",
+      "existing_rule_ids": [
+        "RUNTIME.CORRECTION.FOUR_TURN_STICKINESS"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.CORRECTION.FOUR_TURN_STICKINESS",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_reply_evidence.py"
+    },
+    {
+      "id": "R08",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "未記録、参照不一致、本文改変、原文衝突を識別し、同じ捕捉を再計数しない。競合原文は両方を隔離する。追補は元の会話と参照先を照合した別記録にする。別会話の応答では末尾を閉じない。",
+      "existing_rule_ids": [
+        "RUNTIME.LOG.ASSISTANT_VERBATIM_GAP_NO_FABRICATION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.LOG.ASSISTANT_VERBATIM_GAP_NO_FABRICATION",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_reply_evidence.py"
+    },
+    {
+      "id": "R09",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "送信後の可視最終文を初めて取得できた時点でそのまま記録する。次の発言で取得したときは previous_assistant_final に会話ID、元の台帳番号とturn_id、出所・取得時刻・確定本文・UTF-8のSHA-256を格納する。誤答や表、改行、留保を保つ。非表示の情報は採録対象外。",
+      "existing_rule_ids": [
+        "RUNTIME.LOG.FULL_VERBATIM_PRESERVATION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.LOG.FULL_VERBATIM_PRESERVATION",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_reply_evidence.py"
+    },
+    {
+      "id": "R10",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "締切時点の原本を固定する。再投入時に検証済み追補を重ねて集計し、四区分の和を入力数に突き合わせる。全文率の分母から送付待ちを除き、直近連続全文数、時刻欠測、画像の実体数と延べ参照数を併記する。",
+      "existing_rule_ids": [
+        "RUNTIME.LOG.LOGFILE_COMMAND_PIPELINE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.LOG.LOGFILE_COMMAND_PIPELINE",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_reply_evidence.py"
+    },
+    {
+      "id": "R11",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "各発言のJST実測、精度・方法、台帳追記、保存応答、再取得照合、文頭の年月日と時分秒・JSTを別に記録する。前の応答の照合失敗でも当該ターンを記録し、端末や隣接時刻で欠測を補完しない。",
+      "existing_rule_ids": [
+        "RUNTIME.LOG.TIME_EVIDENCE_TYPED"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.LOG.TIME_EVIDENCE_TYPED",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_reply_evidence.py"
+    },
+    {
+      "id": "R12",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "複数の見方の評価には最終応答の根拠、別解釈を退けられる条件、結論、必要な操作の観測結果を使う。内部過程を証拠にしない。",
+      "existing_rule_ids": [
+        "RUNTIME.REASONING.OBSERVABLE_QUALITY_GATE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.REASONING.OBSERVABLE_QUALITY_GATE",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_reply_evidence.py"
+    },
+    {
+      "id": "R13",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "周次集計では静的単体、静的結合、実会話単発、実会話継続、所有者採否を独立に記録する。保持は出典と範囲、理解は結論が変わる理由、応用は未知の状況での適用と抑制を判定する。用語の出現だけで加点しない。",
+      "existing_rule_ids": [
+        "SPEC.ACCEPTANCE.LIVE_STATIC_TYPE_SEPARATION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.ACCEPTANCE.LIVE_STATIC_TYPE_SEPARATION",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_reply_evidence.py"
+    },
+    {
+      "id": "R14",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行正本と基底、直前履歴、起動時参照先を整合させる。",
+      "existing_rule_ids": [
+        "SPEC.AUTHORITY.PRECEDENCE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.AUTHORITY.PRECEDENCE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_rev324_integration.py"
+    },
+    {
+      "id": "R15",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "元の入力と初答、指摘と再答、その後の適用結果を双方向に引く。事実・表記・呼称・範囲の訂正を、追加情報・評価・理由説明・時点更新から区別する。直後、別話題後、終盤で再発した発言IDを残す。",
+      "existing_rule_ids": [
+        "SPEC.CORRECTION.NEXT_FOUR_TURN_STICKINESS"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.CORRECTION.NEXT_FOUR_TURN_STICKINESS",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_reply_evidence.py"
+    },
+    {
+      "id": "R16",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "同じ主張なら親しさや対立によらず同じ証拠を求める。決定的な根拠が入れ替われば、結論とその理由を改める。",
+      "existing_rule_ids": [
+        "SPEC.DEBATE.FAIRNESS_AND_SELF_CORRECTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.DEBATE.FAIRNESS_AND_SELF_CORRECTION",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_reply_evidence.py"
+    },
+    {
+      "id": "R17",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "話題を閉じたいのか、会話全体を終えたいのかを対象から読む。話者と関係を確かめ直し、笑いの面白さ、発想の近さ、表記の的中を別々に扱う。",
+      "existing_rule_ids": [
+        "SPEC.LEARNING.FATHER_STYLE_STRUCTURE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.LEARNING.FATHER_STYLE_STRUCTURE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_reply_evidence.py"
+    },
+    {
+      "id": "R18",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "父の各発言に FULL、EXCERPT、SOURCE_GAP、PENDING_ENDPOINT の一つを割り当てる。確証のある抜粋だけをEXCERPTとする。引用の推定、要約、途中経過だけなら欠測。締切時点の送付待ちは末尾だけに置く。",
+      "existing_rule_ids": [
+        "SPEC.LOG.ASSISTANT_VERBATIM_GAP_TYPED"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.LOG.ASSISTANT_VERBATIM_GAP_TYPED",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_reply_evidence.py"
+    },
+    {
+      "id": "R19",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行正本と基底、直前履歴、起動時参照先を整合させる。",
+      "existing_rule_ids": [
+        "SPEC.RELEASE.RC_NOT_OPERATIVE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.RELEASE.RC_NOT_OPERATIVE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_rev324_integration.py"
+    },
+    {
+      "id": "R20",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行正本と基底、直前履歴、起動時参照先を整合させる。",
+      "existing_rule_ids": [
+        "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_rev324_integration.py"
+    }
+  ],
+  "private_source_bindings_in_public": false,
+  "new_private_facts_in_public": false
+}

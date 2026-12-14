@@ -1,0 +1,58 @@
+{
+  "scope": "Public example redaction before rule comparison",
+  "original": {
+    "prompt/PEOS_CURRENT_DESIGNDOC_JP.md": "41e8ebe8d44c18353a009c13a6fc66234bebb37b8f9e22f9467db3272e6319e8",
+    "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md": "da3fdbea8dffcbcaf33dd4949f5f854208ec6eaec0a7239f2a0efe8257f50d2b",
+    "prompt/PEOS_CURRENT_PAPER_JP.md": "0a49f565980d5704c015eedb12e1926074c9cb0fda35761c870f1842ca26a4a8",
+    "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md": "bc10cb16b63345df9f459cca9eb358d96d785a16f7dce02aad6a6df2b709f1ff",
+    "prompt/PEOS_CURRENT_SPEC_JP.md": "33bafc0f302822b450ebafad0b5916cd70edb5ab4378a7737a1a7631c787acbd"
+  },
+  "projected": {
+    "prompt/PEOS_CURRENT_DESIGNDOC_JP.md": "82dae66690609b75822ec23ade64c0bc1176a25814c88081db527b077ed58bad",
+    "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md": "b9b02dc295b0ff57e057a66c7c2182b3f6e8f82d461be456cacea6b3967d12c1",
+    "prompt/PEOS_CURRENT_PAPER_JP.md": "2960045e926ecc1c05fc7139002a53374ca72a943e2d183f353224192ef46d8f",
+    "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md": "bb3cd8a78271d8ce3a64070a0b022967364943bf98b25e1350fd29b22be3f72b",
+    "prompt/PEOS_CURRENT_SPEC_JP.md": "212a467962436405dbca2d19e6e9ef5724c9f52859045d5e7d64bb703089aed5"
+  },
+  "trace314": {
+    "original": "33cc64613c427a5c6c0afe092a10c4f605a0d929fbc310cd9892b581540a166d",
+    "projected": "edd48f0e3f50261bbf1e4ed6816ee1196a122da1b40214c31898ec55fa2a8cdb"
+  },
+  "generalized": [
+    "EVID-001",
+    "EVID-002",
+    "EVID-003",
+    "EVID-004",
+    "EVID-005",
+    "EVID-006",
+    "EVID-007",
+    "EVID-008",
+    "EVID-009",
+    "EVID-010",
+    "HEALTH-001",
+    "HEALTH-002",
+    "HEALTH-003",
+    "HEALTH-004",
+    "HEALTH-005",
+    "JOB-001",
+    "JOB-002",
+    "JOB-003",
+    "JOB-004",
+    "JOB-005",
+    "LANG-001",
+    "LANG-005",
+    "MAIL-004",
+    "MAIL-005",
+    "MAIL-006",
+    "MAIL-007",
+    "MAIL-008",
+    "MAIL-009",
+    "P02-001",
+    "P02-002",
+    "P02-003",
+    "P02-004",
+    "P02-005",
+    "P02-006"
+  ],
+  "preserved": "rule IDs, fixture IDs, acceptance receipt"
+}

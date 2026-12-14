@@ -1,11 +1,11 @@
-> Retained compatibility/optional strict reference. The owner-accepted current canon is rev0.323, baseline rev0.322. The current normal entry is PEOS_SESSION_RESTORE_rev0.323.json and SHORT_ACK_SYNC; current five-canon rules apply. This older protocol is not automatically activated.
+> Retained compatibility/optional strict reference. The owner-accepted current canon is rev0.324, baseline rev0.323. The current normal entry is PEOS_SESSION_RESTORE_rev0.324.json and SHORT_ACK_SYNC; current five-canon rules apply. This older protocol is not automatically activated.
 
 # PEOS rev0.312 typed continuity / live-truth / fixture layer
 
 This supporting layer implements the rev0.312 candidate rules owned by the five
 canons. It is not a sixth canon and cannot promote the candidate.
 
-`下呂急変` is represented as a fixed-key fact graph. Each value retains a
+`指定された事象` is represented as a fixed-key fact graph. Each value retains a
 source class, status and current/superseded relation. Confirmed cardiac arrest,
 reported failed intubation and the no-bath correction remain current while CPR
 rhythm, exact timing and ROSC details stay unresolved.

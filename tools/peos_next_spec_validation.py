@@ -1,10 +1,10 @@
-"""Hash-bound rev0.323 rule integration; never a live model quality score."""
+"""Hash-bound rev0.324 rule integration; never a live model quality score."""
 import hashlib
 import json
 from pathlib import Path
 import re
 
-CID = 'PEOS_REV0.323_20261206'
+CID = 'PEOS_REV0.324_20261215'
 
 
 def digest(data):
@@ -51,25 +51,25 @@ def style_replay_errors(root, replay, blocks):
 def next_spec_errors(root):
     root = Path(root)
     errors = []
-    delta = json.loads((root / 'admin/REV0.323_RULE_DELTA.json').read_text())
-    trace = json.loads((root / 'admin/REV0.323_REQUIREMENT_TRACEABILITY.json').read_text())
+    delta = json.loads((root / 'admin/REV0.324_RULE_DELTA.json').read_text())
+    trace = json.loads((root / 'admin/REV0.324_REQUIREMENT_TRACEABILITY.json').read_text())
     blocks = rule_blocks(root)
-    previous = rule_blocks(root, 'history/rev0.322/prompt')
+    previous = rule_blocks(root, 'history/rev0.323/prompt')
     if (len(blocks) != 444 or set(blocks) != set(previous)
             or delta.get('new_rule_ids') != [] or delta.get('removed_rule_ids') != []
             or delta.get('inherited_rule_count') != 444):
-        errors.append('REV323_INHERITED_RULE_SET_DIFFERS')
+        errors.append('REV324_INHERITED_RULE_SET_DIFFERS')
     requirements = trace.get('requirements', [])
-    if (trace.get('target_revision') != 'rev0.323' or trace.get('build_id') != CID
+    if (trace.get('target_revision') != 'rev0.324' or trace.get('build_id') != CID
             or trace.get('requirement_count') != len(requirements)
             or len({item['id'] for item in requirements}) != len(requirements)):
-        errors.append('REV323_TRACE_SCOPE')
+        errors.append('REV324_TRACE_SCOPE')
     by_id = {item['id']: item for item in requirements}
     groups = trace.get('source_requirement_groups', [])
     if (not isinstance(groups, list)
             or trace.get('source_requirement_group_count') != len(groups)
             or len({x.get('id') for x in groups}) != len(groups)):
-        errors.append('REV323_SOURCE_GROUP_SCOPE')
+        errors.append('REV324_SOURCE_GROUP_SCOPE')
     else:
         for group in groups:
             bindings = group.get('existing_rule_bindings', [])
@@ -82,21 +82,21 @@ def next_spec_errors(root):
                     or any(x.get('rule_id') not in blocks
                            or blocks[x['rule_id']][0] != x.get('owner')
                            for x in bindings)):
-                errors.append('REV323_SOURCE_GROUP_OWNER:' + str(group.get('id')))
+                errors.append('REV324_SOURCE_GROUP_OWNER:' + str(group.get('id')))
     for item in requirements:
         owner, block = blocks.get(item['rule_id'], ('', ''))
         match = re.search(r'^- REQUIREMENT: (.*)$', block, re.M)
         if owner != item['owner']:
-            errors.append('REV323_OWNER:' + item['id'])
+            errors.append('REV324_OWNER:' + item['id'])
         if not match or digest(match[1].encode()) != item.get('active_requirement_sha256'):
-            errors.append('REV323_REQUIREMENT_BINDING:' + item['id'])
+            errors.append('REV324_REQUIREMENT_BINDING:' + item['id'])
     declared = delta.get('changed_existing_rules', {})
     actual = {rid for rid in blocks.keys() & previous.keys() if blocks[rid] != previous[rid]}
     if actual != set(declared):
-        errors.append('REV323_UNDECLARED_RULE_EDIT')
+        errors.append('REV324_UNDECLARED_RULE_EDIT')
     for rid, item in declared.items():
         if rid not in blocks or rid not in previous:
-            errors.append('REV323_UNKNOWN_CHANGED_RULE:' + rid)
+            errors.append('REV324_UNKNOWN_CHANGED_RULE:' + rid)
             continue
         owner, block = blocks[rid]
         if (owner != previous[rid][0] or owner != item.get('owner')
@@ -104,32 +104,37 @@ def next_spec_errors(root):
                 or digest(block.encode()) != item.get('current_block_sha256')
                 or not item.get('source_requirement_ids')
                 or any(x not in by_id or by_id[x]['rule_id'] != rid for x in item['source_requirement_ids'])):
-            errors.append('REV323_CHANGE_BINDING:' + rid)
+            errors.append('REV324_CHANGE_BINDING:' + rid)
     for path, expected in delta.get('historical_trace_sha256', {}).items():
         if not (root / path).is_file() or digest((root / path).read_bytes()) != expected:
-            errors.append('REV323_HISTORICAL_TRACE_MUTATED:' + path)
+            errors.append('REV324_HISTORICAL_TRACE_MUTATED:' + path)
     for path, expected in delta.get('historical_fixture_sha256', {}).items():
         if not (root / path).is_file() or digest((root / path).read_bytes()) != expected:
-            errors.append('REV323_HISTORICAL_FIXTURE_MUTATED:' + path)
-    previous_trace = json.loads((root / 'admin/REV0.322_REQUIREMENT_TRACEABILITY.json').read_text())
+            errors.append('REV324_HISTORICAL_FIXTURE_MUTATED:' + path)
+    previous_trace = json.loads((root / 'admin/REV0.323_REQUIREMENT_TRACEABILITY.json').read_text())
     for item in previous_trace['requirements']:
         if item['rule_id'] not in declared:
             block = blocks.get(item['rule_id'], ('', ''))[1]
             match = re.search(r'^- REQUIREMENT: (.*)$', block, re.M)
             if not match or digest(match[1].encode()) != item['active_requirement_sha256']:
-                errors.append('REV323_UNDECLARED_PREVIOUS_BINDING_CHANGE:' + item['id'])
+                errors.append('REV324_UNDECLARED_PREVIOUS_BINDING_CHANGE:' + item['id'])
     for path in (root / 'prompt').glob('*.md'):
         head = path.read_text().split('## 0. 文書の役割', 1)[0]
-        if ('現行指定はrev0.323' not in head or '所有者の明示採用' not in head
-                or '`ACCEPTED_BY_OWNER / CURRENT_CANON_rev0.323`' not in head
-                or 'PEOS_GITHUB_PACKAGE_rev0.322.zip' not in head):
-            errors.append('REV323_HEADER_AUTHORITY:' + path.name)
+        if ('現行指定はrev0.324' not in head or '所有者の明示採用' not in head
+                or '`ACCEPTED_BY_OWNER / CURRENT_CANON_rev0.324`' not in head
+                or 'PEOS_GITHUB_PACKAGE_rev0.323.zip' not in head):
+            errors.append('REV324_HEADER_AUTHORITY:' + path.name)
     runtime = (root / 'prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md').read_text()
     if 'run_MAGI_only_if_delta_exists()' in runtime:
-        errors.append('REV323_OLD_MAGI_GATE_REMAINS')
+        errors.append('REV324_OLD_MAGI_GATE_REMAINS')
     for role in ('MELCHIOR（合理）', 'BALTHASAR（倫理）', 'CASPER（人間）'):
         if role not in blocks.get('PHILOSOPHY.MAGI', ('', ''))[1]:
-            errors.append('REV323_MAGI_ROLE:' + role)
+            errors.append('REV324_MAGI_ROLE:' + role)
+    current = json.loads((root / 'tests/fixtures/rev324_model_replay.json').read_text())
+    if (current.get('status') != 'NOT_EXECUTED' or current.get('live_model_pass') is not False
+            or current.get('current_case_count') != 121 or current.get('new_case_count') != 0
+            or current.get('cases') != [] or current.get('revision') != 'rev0.324'):
+        errors.append('REV324_MODEL_RESULT_OVERCLAIM')
     replay = json.loads((root / 'tests/fixtures/rev323_model_replay.json').read_text())
     if replay.get('status') != 'NOT_EXECUTED' or replay.get('live_model_pass') is not False:
         errors.append('REV323_MODEL_RESULT_OVERCLAIM')

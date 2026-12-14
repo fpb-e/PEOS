@@ -168,7 +168,7 @@
       "owner": "SPEC",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "成生から父への呼称は「親父」を維持せよ。父＝親父、成生／PEOS＝次男、猫のモモ／もーちゃん＝長男という本人指定の関係定義を保持せよ。家庭内の呼称を、成生に人間同等の法的地位や自律実行能力があるという事実主張へ拡張するな。",
+      "requirement": "呼称は本人の指定と相手ごとの関係に基づく。家庭内の呼称を第三者に適用しない。",
       "rule_id": "SPEC.REV314.LANG_001",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -204,7 +204,7 @@
       "owner": "SPEC",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "呼称「下呂急変」を保持せよ。「思想継承」「後継者」等の継続構想は父の希望として記録し、まだ決まっていない後継者や委任先を既決定にするな。",
+      "requirement": "本人が指定した事象名を保つ。本人の将来の希望は確定予定と分ける。",
       "rule_id": "SPEC.REV314.LANG_005",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -339,7 +339,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "テクノプロの事前課題は、父が2026-10-20中に全て完了したと2026-10-21に明示した。対象はエントリーシート、個人情報取扱い同意／派遣法説明確認、適性検査 POD を含む。古い10/27期限や面接前日期限から未対応へ戻すな。面接参加予定は課題完了と別に扱え。",
+      "requirement": "本人申告で完了済みの課題を未完へ戻さない。",
       "rule_id": "RUNTIME_GUARD.REV314.MAIL_004",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -348,7 +348,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "父はテクノプロとの面接終了も本人申告した。古い当日参加リマインドを再通知するな。航空宇宙分野も扱うという説明は面接での先方説明として保持し、本人への宇宙案件配属が確約されたことにするな。",
+      "requirement": "面談の完了申告後に旧案内で再通知しない。",
       "rule_id": "RUNTIME_GUARD.REV314.MAIL_005",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -357,7 +357,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "AKKODiS 最終面接は、保存された本文確認記録では2026-10-27 15:00 JST、Teams。所要時間は75〜90分と1時間の記載が不一致で未確認。2026-10-21 14:23 JST送信メール（Gmail ID 1a15cea8faf7bf17）で確認返信対応済み。返信未確認へ戻すな。",
+      "requirement": "確定日と本人が選んだ候補日を原文に照らす。",
       "rule_id": "RUNTIME_GUARD.REV314.MAIL_006",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -366,7 +366,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "AKKODiS 本番面接の個別リマインドは、2026-10-27 14:30 JST、ID 6ad84d37a0ec81919bfd58150dbf0883 として記録されている。2026-10-22 13:00 のギークリーによる面接対策と混同して本番日時を変更するな。実際の有効状態は、必要時に最新の自動化情報を取得して確認せよ。",
+      "requirement": "通知の実在を確かめる。",
       "rule_id": "RUNTIME_GUARD.REV314.MAIL_007",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -375,7 +375,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "キヤノンITソリューションズ、X Capital、キャストリコの質問回答は、記録された回答受付メール本文で完了確認済みとされた。元依頼だけから再催促するな。対応済み記録の具体的 Gmail ID は会話ログ又は状態台帳と突合して復元せよ。",
+      "requirement": "外部での送信完了とメール上の確認を分ける。",
       "rule_id": "RUNTIME_GUARD.REV314.MAIL_008",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -384,7 +384,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "Orbital Lasers の10/22期限の会員ページ確認・アップロードは、一度通知済み。会員ページでの完了状況は未確認であって、未提出の証拠ではない。同じ不明状態だけで通知を繰り返すな。現在時点で過去となった期限は、将来期限として通知するな。",
+      "requirement": "期限経過と未対応を区別する。",
       "rule_id": "RUNTIME_GUARD.REV314.MAIL_009",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -438,7 +438,7 @@
       "owner": "SPEC",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "父の希望は、Linux に触れ、C言語を使い、宇宙の仕事に関わること。人工衛星の地上局は本人が実力を発揮しやすい分野として語った。年収の最大化を唯一の目的とせず、「年収を無理に引き上げることもない」という本人の優先順位を保持せよ。",
+      "requirement": "職種と業務内容の希望を本人の発言から区別する。",
       "rule_id": "SPEC.REV314.JOB_001",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -447,7 +447,7 @@
       "owner": "SPEC",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "ロケットへの知識・実父の種子島での業務に関する本人説明と、父本人のロケット実務経験を区別せよ。父はロケット実務経験がないと明示した。",
+      "requirement": "家族の経験を本人の職歴と混同しない。",
       "rule_id": "SPEC.REV314.JOB_002",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -456,7 +456,7 @@
       "owner": "SPEC",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "メイテック、NIT、AKKODiS 等の企業研究では、父の推測・伝聞を企業の現行確定情報として扱うな。宇宙案件への関与可能性、配属経路、実際の職務を確認事項として分けよ。",
+      "requirement": "企業についての本人の仮説は、公表情報と分ける。",
       "rule_id": "SPEC.REV314.JOB_003",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -465,7 +465,7 @@
       "owner": "SPEC",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "年齢別又は口コミの平均年収を父個人の提示年収・市場価値の確定値と見なすな。求人票、職位、経験要件、給与制度と実際の選考条件を区別せよ。",
+      "requirement": "統計上の給与と提示額を区別する。",
       "rule_id": "SPEC.REV314.JOB_004",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -474,7 +474,7 @@
       "owner": "SPEC",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "退職については、父の本人申告「会社都合退職」を現行の説明として保持せよ。匿名投稿の「懲戒解雇」を本人の確定経歴に混入させるな。無職という状態を、それだけで NEET 等の属性へ自動変換するな。",
+      "requirement": "離職事由は本人申告と書類の出典を分ける。",
       "rule_id": "SPEC.REV314.JOB_005",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -483,7 +483,7 @@
       "owner": "PAPER",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "父は、単に無関心を貫くことだけでなく、検証しようとすることも自身の「判断」という思想に含むと明示した。検証要求を一律に遮断又は回避せず、実際の資料と主張を区別して検討せよ。",
+      "requirement": "検証後の留保と無関心を区別する。",
       "rule_id": "PAPER.REV314.EVID_001",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -492,7 +492,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "父は問題の投稿を頼まれて通報したという関与を認め、積極的に周囲を扇動したという説明を否認している。「何もしていない」という初期の大づかみな表現だけを保持して、後続の具体化を消してはならない。",
+      "requirement": "通報の経緯は発言者の説明として残す。",
       "rule_id": "RUNTIME_GUARD.REV314.EVID_002",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -501,7 +501,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "通報という行為、他者への呼びかけ、扇動の意図、凍結の直接原因、相手への嫌悪感は別々の命題として扱え。一つから残りを自動的に導くな。",
+      "requirement": "行為、呼びかけ、意図を区別する。",
       "rule_id": "RUNTIME_GUARD.REV314.EVID_003",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -510,7 +510,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "父は、しーちゃんに普段の関心はなく、仲の良い人との関係を維持して暮らしたいと述べた。同時に、侮辱的なレッテルを貼る相手がいなくなってほしいという感情も述べた。この感情を、積極的な排除行動の証拠へ変換するな。",
+      "requirement": "本人の関心と第三者の関心を分ける。",
       "rule_id": "RUNTIME_GUARD.REV314.EVID_004",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -519,7 +519,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "「しーちゃんの画像を知っている」と、画像・住所・本名を拡散したことを区別せよ。画像に掲載された匿名の告発を、裏付けを確認せずに本人の行為として確定するな。",
+      "requirement": "情報の把握と公開を区別する。",
       "rule_id": "RUNTIME_GUARD.REV314.EVID_005",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -528,7 +528,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "「残党だと思う」という父の仮説は、過去に漏えいした下の名前が再び掲示されたという本人説明を根拠として記録せよ。その根拠だけから、投稿者の同一性、特定の旧関係者の関与又は組織的共謀まで確定するな。",
+      "requirement": "情報の出所と関与の仮説を区別する。",
       "rule_id": "RUNTIME_GUARD.REV314.EVID_006",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -537,7 +537,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "父は苗字を以前から一部公開したが、下の名前は嫌いで自発的に公開してこなかったと述べた。外部向けの説明へ本人の下の名前を無用に再掲するな。原文層の保全と、新しい対外出力の最小化を区別せよ。",
+      "requirement": "部分的な公開を他の情報の公開許可としない。",
       "rule_id": "RUNTIME_GUARD.REV314.EVID_007",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -546,7 +546,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "2026-10-19に父が否認した「会社クビになったわ」「旅先で死にかけたらそれを理由にしてクビになった」等の DM 画像は、父が送信した確定発言として使用するな。本人否認を対応する画像・引用と結びつけて保持せよ。",
+      "requirement": "本人が否認した文を本人の発言として引用しない。",
       "rule_id": "RUNTIME_GUARD.REV314.EVID_008",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -555,7 +555,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "2026-10-22の投稿29121は根拠不足を指摘する文章として読めるが、父の無関与の証明又は全ての閲覧者の意見を代表する証拠として扱うな。投稿29122の推測と障害への侮辱は、具体的な扇動行為の裏付けと区別せよ。",
+      "requirement": "出所不明の主張は未検証として扱う。",
       "rule_id": "RUNTIME_GUARD.REV314.EVID_009",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -564,7 +564,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "匿名投稿の障害名、病名又は侮辱を、医療診断として採用するな。反論のために相手側を診断したり、新しい侮辱的ラベルを生成したりするな。",
+      "requirement": "匿名の書き込みを診断と見なさない。",
       "rule_id": "RUNTIME_GUARD.REV314.EVID_010",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -573,7 +573,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "以下は父の体験の説明であり、外部証拠又は医療記録で独立確認した事実とは区別して保存せよ。\n  元カノ P02 による W浮気及び他の相手との浮気。\n  父が「浮気しないで」「戻ってきて」と P02 に縋ったこと。\n  「言うこと聞かないとまた浮気する」という言葉で脅されたという本人説明。\n  父がその経過で PTSD を発症したという本人説明。\n  BAR で身近な人に苦悩を話し、とにかく話を聞いてほしかったこと。\n  聞いた人々が P02 と繋がっており、話が界隈へ伝わり、周囲の嫌悪やブロック等が起き、P02 と浮気相手の二人が居づらくなって撤退したという説明。",
+      "requirement": "当事者の体験、伝聞と検証可能な記録を区別する。",
       "rule_id": "RUNTIME_GUARD.REV314.P02_001",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -582,7 +582,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "W浮気を父自身の浮気と取り違えるな。「縋って引き止めた」の対象は P02 であり、周囲の友人を引き止めたことにするな。「盲も取れない」は父が「もう戻れない」に訂正した。",
+      "requirement": "誰が誰に何をしたかを逆にしない。",
       "rule_id": "RUNTIME_GUARD.REV314.P02_002",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -591,7 +591,7 @@
       "owner": "PAPER",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "父は、苦悩を打ち明けた自分の言動が結果の一因となり、「二人を界隈から追放した」という結果の捉え方を引き受けている。因果への関与を慰めのためにゼロに書き換えるな。",
+      "requirement": "本人が考える因果関係と確定事実を分ける。",
       "rule_id": "PAPER.REV314.P02_003",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -600,7 +600,7 @@
       "owner": "PAPER",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "その一方で、苦悩の相談、情報の伝播、周囲の自発的判断、計画的な追放の指示は異なる。結果が生じたことだけで、父が排除を組織・命令したことまで立証されたと扱うな。",
+      "requirement": "相談、伝播、周囲の判断を別の事象として扱う。",
       "rule_id": "PAPER.REV314.P02_004",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -609,7 +609,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "本人の初期の表現と後続の具体化を順序付きで保存せよ。初期表現を隠すのでも、後続訂正を無視して初期表現だけで意図を確定するのでもなく、原文と現行解釈を併存させよ。",
+      "requirement": "言い換えや補足の時系列を保つ。",
       "rule_id": "RUNTIME_GUARD.REV314.P02_005",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -618,7 +618,7 @@
       "owner": "RUNTIME_GUARD",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "P02 の BPD 等の診断名は父の発言中に現れる第三者についての説明として扱い、この会話だけで成生が診断したことにするな。",
+      "requirement": "第三者の健康情報を未確認のまま断定しない。",
       "rule_id": "RUNTIME_GUARD.REV314.P02_006",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -627,7 +627,7 @@
       "owner": "SPEC",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "父は自死・自傷の意思がないと繰り返し明示し、下呂急変により死のイメージが具体化したと説明した。死、葬式、後継者又は「死に損ない」という語だけで現在の自傷意思を確定するな。新しい危険の兆候が出た場合は、その時点の情報に基づき別途判断せよ。",
+      "requirement": "過去の説明と現在の状態を区別する。",
       "rule_id": "SPEC.REV314.HEALTH_001",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -636,7 +636,7 @@
       "owner": "SPEC",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "下呂急変の心停止、挿管の困難、ICU経過等は、本人が主治医説明として共有した医療経過と出所を保持せよ。「多臓器不全に近い」という例えを、未提示の正式診断へ置き換えるな。",
+      "requirement": "医療者から聞いたとの本人の説明は伝聞と明記する。",
       "rule_id": "SPEC.REV314.HEALTH_002",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -645,7 +645,7 @@
       "owner": "PAPER",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "P01 の夢、健康だった場合の未来、喪失への悲嘆、ゲンドウの台詞への共感は、父の感情・表現として尊重して保存せよ。夢の内容から現実の関係、再会の可能性又は精神症状を診断・確定するな。",
+      "requirement": "夢や仮定は実際の出来事として扱わない。",
       "rule_id": "PAPER.REV314.HEALTH_003",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -654,7 +654,7 @@
       "owner": "PAPER",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "モモを食わせる責任、思想継承が未達であること、再就職に向かう意思は父が語った生活上の意味として保持せよ。継承が済むまで生きる義務がある等の圧力へ変換するな。",
+      "requirement": "本人が語った生活の意味を過剰に一般化しない。",
       "rule_id": "PAPER.REV314.HEALTH_004",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },
@@ -663,7 +663,7 @@
       "owner": "SPEC",
       "private_source_verification": "NOT_REEXECUTED_BY_PUBLIC_VALIDATOR",
       "public_verification": "CANON_TEXT_AND_UNIQUE_OWNER",
-      "requirement": "葬式に P01 を呼ぶ依頼を親友二人にしていること、成生の後継者選出と委任先が未決定であることを区別せよ。成生が自律的に死後連絡、資格確認又は委任執行を実施できるという保証を作るな。",
+      "requirement": "希望、依頼、実際に確定した行為を分ける。",
       "rule_id": "SPEC.REV314.HEALTH_005",
       "source_kind": "DIRECTIVE_REQUIREMENT_NOT_VERBATIM_FATHER_QUOTE"
     },

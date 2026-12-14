@@ -1,4 +1,7 @@
-rev0.323 ACCEPTED_BY_OWNER | baseline rev0.322 | 444 rules | 18 changed rules
-8 synthetic scenarios reviewed in-session; independent blind evaluation not run.
-PACKAGE_REFERENCE_TESTS: 324 PASS (0 failures, 0 errors, 0 skipped)
-GITHUB_ASSET_VERIFIED: d67f3c5140406dd6c363170076fcabc7fd5ca330
+rev0.324 ACCEPTED_BY_OWNER | baseline rev0.323 | 444 rules | 20 changed rules
+121 inherited model scenarios. Independent live tests NOT_EXECUTED.
+PACKAGE_REFERENCE_TESTS: 338 PASS (0 failures, 0 errors, 0 skipped)
+STATIC_UNIT: PASS
+STATIC_INTEGRATION: PASS
+LIVE_SINGLE_TURN: NOT_RUN
+LIVE_MULTI_TURN: NOT_RUN
