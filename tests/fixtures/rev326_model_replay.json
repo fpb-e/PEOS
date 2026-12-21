@@ -1,0 +1,17 @@
+{
+  "revision": "rev0.326",
+  "status": "NOT_EXECUTED",
+  "live_model_pass": false,
+  "inherited_fixture": "tests/fixtures/rev325_model_replay.json",
+  "inherited_current_cases": 121,
+  "current_case_count": 121,
+  "new_case_count": 0,
+  "cases": [],
+  "held_out_material": "SEPARATE_ASSESSOR_ONLY",
+  "reason": "No isolated response evidence.",
+  "coordinates": [
+    "FATHER",
+    "MOTHER",
+    "GENERAL"
+  ]
+}

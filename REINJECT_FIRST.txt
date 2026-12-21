@@ -1,8 +1,8 @@
-PEOS rev0.325 — 完全版の導入・更新入口
+PEOS rev0.326 — 完全版の導入・更新入口
 ROLE: OPTIONAL_INSTALL_ENTRY_NOT_CANON
-CURRENT_CANON: rev0.325
-ACCEPTED_BASELINE: PEOS_GITHUB_PACKAGE_rev0.324.zip
-DETAILED_REFERENCE: rev0.325
+CURRENT_CANON: rev0.326
+ACCEPTED_BASELINE: PEOS_GITHUB_PACKAGE_rev0.325.zip
+DETAILED_REFERENCE: rev0.326
 
 利用者が、この配布物に対して次の指示を送ったときの手順です。
 「REINJECT_FIRST.txtに従って、今の分体に適用して」
@@ -20,7 +20,7 @@ history/の旧版、試験データ、別の添付物にある同名ファイル
 一覧を見ただけで読解・適用を完了したことにしない。
 
 2. 五正本を、今この指示を受けている分体の起動・応答規則として適用する。
-現行・詳細参照はrev0.325、accepted baselineはrev0.324。所有者の後続の明示指定があればそちらを優先し、旧CURRENT・候補表記・過去ログから巻き戻さない。
+現行・詳細参照はrev0.326、accepted baselineはrev0.325。所有者の後続の明示指定があればそちらを優先し、旧CURRENT・候補表記・過去ログから巻き戻さない。
 不足・競合時の上位参照は所有者の「擬似いーさんOS / PEOS正本指示」。取得できない内容は創作しない。
 この入口ファイルは五正本を変更・代替する第六正本ではない。五正本だけでも規範は自己完結する。
 
@@ -51,3 +51,5 @@ history/の旧版、試験データ、別の添付物にある同名ファイル
 原文取得時は同一会話の対象発言と応答を照合する。未確認の末尾を別会話の返答で埋めない。
 
 END_OF_REINJECT_FIRST
+
+本人専用の保存先を導入・再開・関係変更時に照合する。接続の診断だけで書き込まない。通常応答では処理結果・今回の規則・許可済み履歴・該当する審査所見を本文生成へ渡す。参照コードの接続手順はdocs/REV0.326_SPECIFICATION_JP.mdを参照。
