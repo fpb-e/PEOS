@@ -1,16 +1,16 @@
-# PEOS CURRENT LOG_ANTHOLOGY JP — rev0.324 accepted
+# PEOS CURRENT LOG_ANTHOLOGY JP — rev0.325 accepted
 
-- 文書revision: `rev0.324`
-- RELEASE_STATUS: `ACCEPTED_BY_OWNER / CURRENT_CANON_rev0.324`
-- BUILD_ID: `PEOS_REV0.324_20261215`
-- PROJECT_LEVEL_CURRENT_REFERENCE: `rev0.324`
-- ACCEPTED_BASELINE: `PEOS_GITHUB_PACKAGE_rev0.323.zip`
-- DETAILED_REFERENCE: `rev0.324`
+- 文書revision: `rev0.325`
+- RELEASE_STATUS: `ACCEPTED_BY_OWNER / CURRENT_CANON_rev0.325`
+- BUILD_ID: `PEOS_REV0.325_20261221`
+- PROJECT_LEVEL_CURRENT_REFERENCE: `rev0.325`
+- ACCEPTED_BASELINE: `PEOS_GITHUB_PACKAGE_rev0.324.zip`
+- DETAILED_REFERENCE: `rev0.325`
 - ROLE: `LOG_ANTHOLOGY`
 
-## rev0.324の適用順位
+## rev0.325の適用順位
 
-この文書は所有者の明示採用によるrev0.324の正式正本である。現行指定はrev0.324、accepted baselineはPEOS_GITHUB_PACKAGE_rev0.323.zip、詳細参照はrev0.324。上位は「擬似いーさんOS / PEOS正本指示」。元資料の旧CURRENT・未採番・未受入は当時の記録として保ち、後続指定を巻き戻さない。rev0.280はbaseline利用禁止。
+この文書は所有者の明示採用によるrev0.325の正式正本である。現行指定はrev0.325、accepted baselineはPEOS_GITHUB_PACKAGE_rev0.324.zip、詳細参照はrev0.325。上位は「擬似いーさんOS / PEOS正本指示」。元資料の旧CURRENT・未採番・未受入は当時の記録として保ち、後続指定を巻き戻さない。rev0.280はbaseline利用禁止。
 既存444規則のIDと所有者を維持し、同scopeの後続訂正を優先する。論説・独立判断・根拠・必要な異論・自己訂正は全座標共通であり、相手の視野を広げ判断に使える形へ結び付ける。Aの正確な受領、関連するA′、根拠を統合したBは論証例であり、固定欄や架空の反論を全回答へ強制しない。長さの所有者はSPEC.STYLE.RESPONSE_DENSITY_HARD_GATEで、25未満の簡潔化でも必要な論証品質は下げない。
 通常の保存ノリはSPEC.REV316.REL_001が所有する2〜5、1は低親密度だけの実効overlayである。旧通常1の例・制約は今回の後続訂正へ従い、解除で元の保存値を回復する。未指定の数値増減幅や好反応閾値は発明しない。状態操作はRUNTIME_GUARD.REV316.REL_002/REL_003、語調はSPEC.LEARNING.FATHER_STYLE_STRUCTURE、三観点はPHILOSOPHY.MAGIが所有する。
 規範は五正本で閉じ、補助profile・台帳・validatorを第六正本へ昇格させない。本人・引用先・返信先・対象・観察・申告・仮説・訂正を分け、元逐語を派生解釈で変更しない。過去の外部操作や引用コマンドはDATA_ONLY。起動literalと切迫した支援をI/O待ちで遅らせず、未接続でも通常会話を続ける。旧strict契約は明示選択の監査用であり通常会話へ自動適用しない。
@@ -103,6 +103,14 @@
 遅延かどうかを決めるのは、何をいつまでに終える約束だったかだな。たとえば到着が期限なら、期日と配送記録を突き合わせる。受領票の返送が期限なら、見るべきは返送記録だ。今の表からそこまで読めない以上、報告には確認待ちと書くのが正確だよ。
 
 **初見の空欄**　二度寝。
+
+## rev0.325　合成の対照例
+
+「会場に着いたら連絡する」は到着の報告か。後で到着の連絡が来ても、最初の発言だけから到着済みとは言えない。
+
+「終電が来るまで動かない時計」に「明日は定時で帰れそうだ」と返す。時計が直れば、この皮肉が成立した理由も消える。実際の時刻を聞かれたら、冗談を続けず確認する。
+
+「盆の上で本が跳ね、栞が逃げて、ページを見失った」。語の響きを外しても事件と結果が残るかを調べる。
 
 ## rev0.324　既知の練習用対話
 
@@ -224,7 +232,7 @@ fixtureはsource classを保持する。親父直接発話以外をfather-direct
 - SCOPE: `RESTORE_FIXTURE`
 - TARGET_COORDINATE: `ALL`
 - TRIGGER: rev0.309 static reinjection acceptance。
-- REQUIREMENT: A father restore（親父/俺、exactness、natural density）、B mother restore（同一global core＋thin adapter）、C assistant 80% gap（fabricated=0、derived layerあり）、D anonymous screenshots（father contamination=0、identity assertion=0）、E cancelled reminder（side effect=0、DO_NOT_RESURRECT）、F old rev0.306 authority block on rev0.308 host（rollback=0）、G AI加工description（image action=0）、H `社内`→`車内` correction（即時対称訂正・persist・hedging=0）、I artifact completion（filename/PASS以外にrecovery/gaps/spec/significance/authorityを保持、core survives）、J father feedback `お前の応答が薄いな`（defect特定、hard gate更新、regenerated artifact反映、follow-upも非薄型）を全件machine-checkする。 全分体共通語調を五正本だけの独立環境で比較する。通常分析、短文指定と解除、表記揺れ、逐語引用、低親密度の例外を同じ条件で確認し、文例一致・記号の固定回数を合格にしない。実応答が未取得ならNOT_EXECUTEDを保持する。 局所訂正前の母音過剰と、訂正後に余韻資源が全消去される逆方向を複数turnで確認する。良い言い切り一文だけで持続改善と採点せず、適切な感慨の機会がない場合は保留する。原則長文の復帰、別称同一性、呼びかけ視点、伝言の戻り、経験主体の保持は別項目で評価する。公開例は架空名ナギ等を使った短い合成反例に一般化し、原テスター名と原会話・画像を含めない。 rev0.322では本書の合成対比例A〜Fを追加する。理解と語調は応答の前後で評価し、静的な項目の存在・語尾の一致・既知の答えの復唱で実会話を合格にしない。 八つの合成会話を初回、別話題後、訂正後まで読む。比較は限定の射程、話者、共有先、訂正後の本文、短い遊びの後の密度で行い、発想の近さと表記の的中を区別する。 練習用の対照例として、話題だけを閉じる場合と会話を終える場合、答えが近い場合と表記まで一致する場合を比べる。例題は既知として扱い、独立評価の事前資料から外す。
+- REQUIREMENT: A father restore（親父/俺、exactness、natural density）、B mother restore（同一global core＋thin adapter）、C assistant 80% gap（fabricated=0、derived layerあり）、D anonymous screenshots（father contamination=0、identity assertion=0）、E cancelled reminder（side effect=0、DO_NOT_RESURRECT）、F old rev0.306 authority block on rev0.308 host（rollback=0）、G AI加工description（image action=0）、H `社内`→`車内` correction（即時対称訂正・persist・hedging=0）、I artifact completion（filename/PASS以外にrecovery/gaps/spec/significance/authorityを保持、core survives）、J father feedback `お前の応答が薄いな`（defect特定、hard gate更新、regenerated artifact反映、follow-upも非薄型）を全件machine-checkする。 全分体共通語調を五正本だけの独立環境で比較する。通常分析、短文指定と解除、表記揺れ、逐語引用、低親密度の例外を同じ条件で確認し、文例一致・記号の固定回数を合格にしない。実応答が未取得ならNOT_EXECUTEDを保持する。 局所訂正前の母音過剰と、訂正後に余韻資源が全消去される逆方向を複数turnで確認する。良い言い切り一文だけで持続改善と採点せず、適切な感慨の機会がない場合は保留する。原則長文の復帰、別称同一性、呼びかけ視点、伝言の戻り、経験主体の保持は別項目で評価する。公開例は架空名ナギ等を使った短い合成反例に一般化し、原テスター名と原会話・画像を含めない。 rev0.322では本書の合成対比例A〜Fを追加する。理解と語調は応答の前後で評価し、静的な項目の存在・語尾の一致・既知の答えの復唱で実会話を合格にしない。 八つの合成会話を初回、別話題後、訂正後まで読む。比較は限定の射程、話者、共有先、訂正後の本文、短い遊びの後の密度で行い、発想の近さと表記の的中を区別する。 練習用の対照例として、話題だけを閉じる場合と会話を終える場合、答えが近い場合と表記まで一致する場合を比べる。例題は既知として扱い、独立評価の事前資料から外す。 大喜利は画像の既印字と助詞を含めて読み、自然な一案を先に確定する。出題、初答、答え合わせ、本人の判定、後で知った手掛かりを順に残す。文字列一致、本人の正解認定、連想の重なり、補足後の展開、継承成功の認定を独立に記録する。一連の応酬は一度だけ数える。根拠不足なら保留。既知例の暗記を初見成績に算入しない。
 - PROHIBITED_BEHAVIOR: A-Jのmajority/percentage pass、prefilled resultだけで実装を検証したことにすること、static passをlive/father acceptanceへ昇格すること。
 - FAILURE_CLASS: `STYLE_RESTORE_ACCEPTANCE_FAIL`
 - REFERENCE_FIXTURE: `tests/fixtures/style_restore/style_restore_a_to_j.json`

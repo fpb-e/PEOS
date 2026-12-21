@@ -6,6 +6,7 @@ capture time, open a private ledger, or contact an external service.
 """
 from __future__ import annotations
 import copy
+import peos_clock_receipt as timing
 import fcntl
 import hashlib
 import json
@@ -21,7 +22,7 @@ class VersionConflict(PreprocessError): pass
 
 def digest(data): return hashlib.sha256(data).hexdigest()
 def encode(obj): return (json.dumps(obj,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n').encode()
-def actual_jst(): return datetime.now(ZoneInfo('Asia/Tokyo')).isoformat(timespec='seconds')
+actual_jst=timing.wall
 def valid_jst(stamp):
     try:
         value=datetime.fromisoformat(stamp)
@@ -52,7 +53,7 @@ class DurableTurnJournal:
         if not self.path.exists():return None
         return next((r for r in self._records(self.path.read_bytes()) if r['turn_id']==turn_id),None)
     def append(self,turn_id,stamp,raw,updates,provider='EXPLICIT_TEST_PROVIDER', *,
-               conversation_id=None, previous_assistant_final=None):
+               conversation_id=None, previous_assistant_final=None, previous_preprocessing_receipt=None):
         if not turn_id or (stamp is not None and not is_observation(stamp)) or not isinstance(raw,str):raise PreprocessError('invalid turn receipt/body')
         validate_learning(updates)
         self.path.parent.mkdir(parents=True,exist_ok=True)
@@ -62,6 +63,8 @@ class DurableTurnJournal:
             if existing:
                 if existing.get('conversation_id') != conversation_id:
                     raise PreprocessError('retry conversation mismatch')
+                if previous_preprocessing_receipt is not None and previous_preprocessing_receipt!=existing.get('previous_preprocessing_receipt'):
+                    raise PreprocessError('changed receipt on retry')
                 if previous_assistant_final is not None:
                     candidate = attachment_for_append(rows[:existing['seq']-1],conversation_id,previous_assistant_final)
                     if any(existing.get(k)!=v for k,v in candidate.items()):
@@ -78,6 +81,8 @@ class DurableTurnJournal:
                 row.update(attachment_for_append(rows, conversation_id, previous_assistant_final))
             elif previous_assistant_final is not None:
                 row['previous_final_status'] = 'MISBOUND'
+            row['ledger_appended_at_jst']=timing.wall()
+            timing.bind_previous(row,rows,previous_preprocessing_receipt)
             if stamp is None:
                 row['clock_status'] = 'MISSING'
             data=encode(row);stream.seek(0,2)
@@ -128,7 +133,7 @@ class ShortPreprocessor:
             if value['turn_id']==turn_id:return value
         return None
     def dispatch(self,turn_id,raw,updates,work=lambda:None,*,route='NORMAL',
-                 conversation_id=None,previous_assistant_final=None):
+                 conversation_id=None,previous_assistant_final=None,previous_preprocessing_receipt=None,defer_display=False):
         # Startup and urgent assistance never wait for ledger I/O. These outcomes
         # are not synchronization successes or legacy acceptance streak credit.
         special='BOOT_PRIORITY' if route=='BOOT' else ('EMERGENCY_BYPASS' if route=='URGENT_SAFETY' else None)
@@ -139,6 +144,7 @@ class ShortPreprocessor:
         if special:return {'status':special,'receipt':None,'prefix':'','work_result':work(),'sync_performed':False,'legacy_streak_credit':0}
         result={'status':'FAIL','receipt':None,'sync_performed':False,'readback_performed':False,
                 'readback_verified':False,'legacy_streak_credit':0,'verified_live_streak':None,'work_authorized':False}
+        row=None
         try:
             validate_learning(updates)
             if any(u['source_turn_id']!=turn_id or u['source_span'] not in raw for u in updates):
@@ -153,7 +159,7 @@ class ShortPreprocessor:
             provider='PYTHON_DATETIME_ZONEINFO_ASIA_TOKYO' if self.clock is actual_jst else 'EXPLICIT_INJECTED_PROVIDER'
             row,payload,added=self.journal.append(
                 turn_id,stamp,raw,updates,provider,conversation_id=conversation_id,
-                previous_assistant_final=previous_assistant_final)
+                previous_assistant_final=previous_assistant_final,previous_preprocessing_receipt=previous_preprocessing_receipt)
             result['previous_final_status']=row.get('previous_final_status')
             result['clock_status']='OBSERVED' if stamp else 'MISSING'
             result.update(receipt=stamp,local_sha256=digest(payload),local_seq=row['seq'],local_lines=len(payload.splitlines()),local_append_added=added)
@@ -161,26 +167,37 @@ class ShortPreprocessor:
             cached=self._cached(turn_id)
             if cached:
                 if cached['local_sha256']!=digest(payload):raise PreprocessError('retry payload changed')
-                ack=cached['ack'];result['duplicate_retry']=True
+                ack=cached['ack'];result['duplicate_retry']=True;result['ack_time']=cached.get('ack_time')
             else:
                 if self.version_basis!='CURRENT_ENVIRONMENT_RESOLVED' or isinstance(self.version,bool) or not isinstance(self.version,int) or self.version<0:
                     raise PreprocessError('resolve current identity/version before normal sync; captured version is historical')
+                if self.adapter is None:
+                    result['sync_state']='OFFLINE'
+                    raise PreprocessError('no adapter')
                 ack=self.adapter.replace(self.identity,self.version,payload)
-                if ack.get('status')!='succeeded' or ack.get('library_file_id')!=self.identity or ack.get('version')!=self.version+1 or not ack.get('file_id'):
+                if isinstance(ack,dict) and ack.get('status')=='conflict':
+                    result['sync_state']='CONFLICT'
+                if not isinstance(ack,dict) or type(ack.get('version')) is not int or ack.get('status')!='succeeded' or ack.get('library_file_id')!=self.identity or ack.get('version')!=self.version+1 or not ack.get('file_id'):
                     raise PreprocessError('ACK identity/version/success mismatch')
-                self._save_ack({'turn_id':turn_id,'local_sha256':digest(payload),'local_seq':row['seq'],'ack':ack,'readback_performed':False})
+                result['ack_time']=timing.wall()
+                self._save_ack({'turn_id':turn_id,'ack_time':result['ack_time'],'local_sha256':digest(payload),'local_seq':row['seq'],'ack':ack,'readback_performed':False})
                 result['sync_performed']=True
             self.version=ack['version'];result.update(status='SYNC_ACKNOWLEDGED',ack=ack,work_authorized=True)
-            result['prefix']=render_prefix(result)
-            result['work_result']=work()
+
         except (OSError,ValueError,KeyError,TypeError) as exc:
-            result['failure']=str(exc);result['prefix']=render_prefix(result)
+            if isinstance(exc,VersionConflict):result['sync_state']='CONFLICT'
+            result['failure']=str(exc)
+        if row is not None:timing.resolve(result,row,self.identity)
+        if not defer_display:timing.finish(result,timing.wall)
+        result['prefix']=render_prefix(result)
+        if result.get('work_authorized'):result['work_result']=work()
         return result
 
 def render_prefix(result):
-    if result.get('receipt') is None:return ''
+    if not result.get('response_started_at_jst'):return ''
     label={'SYNC_ACKNOWLEDGED':'同期済','DEGRADED':'同期要復旧','FAIL':'前処理失敗'}.get(result['status'],result['status'])
-    return f"**USER_TURN_OBSERVED_AT_JST: {result['receipt']}｜前処理：{label}**"
+    shown=datetime.fromisoformat(result['response_started_at_jst']).strftime('%Y-%m-%d %H:%M:%S JST')
+    return f"**{shown}**｜{label}"
 
 def assert_success_wording(result,text):
     """Inspect the sync status label only, not unrelated artifact-test claims."""

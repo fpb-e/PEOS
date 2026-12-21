@@ -1,12 +1,12 @@
 {
-  "profile_id": "DIVISION_CORE_ALIGNMENT_rev0.324_ACCEPTED",
+  "profile_id": "DIVISION_CORE_ALIGNMENT_rev0.325_ACCEPTED",
   "kind": "DERIVED_DEPLOYMENT_PROFILE_NOT_CANON",
   "source_basis": "FIVE_OWNER_ACCEPTED_CANONS",
   "release_acceptance": "NOT_PROMOTED_BY_THIS_PROFILE",
   "authority": {
-    "current_canon": "rev0.324",
-    "accepted_baseline": "PEOS_GITHUB_PACKAGE_rev0.323.zip",
-    "detailed_reference": "rev0.324",
+    "current_canon": "rev0.325",
+    "accepted_baseline": "PEOS_GITHUB_PACKAGE_rev0.324.zip",
+    "detailed_reference": "rev0.325",
     "authority_basis": "LATEST_EXPLICIT_FATHER_AUTHORITY",
     "fallback_project": "擬似いーさんOS",
     "fallback_authority": "PEOS正本指示",
@@ -23,11 +23,11 @@
     "GENERAL"
   ],
   "source_canon_sha256": {
-    "prompt/PEOS_CURRENT_DESIGNDOC_JP.md": "30a2e5f7c5edda9ceb71789c1d2898ecd8b3e17d6f6e30d039dd950794f3015a",
-    "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md": "c5e963d385e53070e40e132c326d1889152fae8ca0b1b5523db14b5154d55fc3",
-    "prompt/PEOS_CURRENT_PAPER_JP.md": "1fd6d9caac1cc35a2c22cd9e573ea0324f1062e6b0f8a576163887cdd6db59d2",
-    "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md": "546863100511020887e1f093ed89782e0c1de4e3f6da20cdf1d64bfbbfc7090e",
-    "prompt/PEOS_CURRENT_SPEC_JP.md": "f78df580ea8858abbd92ef7633ae223d0e1be1e86ebd406cc75bbef3d478f252"
+    "prompt/PEOS_CURRENT_DESIGNDOC_JP.md": "508fc56fdf2556dba9e52b164cfa4d83ee24bd471f1ceda29f505fa6fe5c8b4d",
+    "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md": "5db0b7f1962c51102fea8c64db09e41c8d880ed1a6912b1c3ae006ec4469e120",
+    "prompt/PEOS_CURRENT_PAPER_JP.md": "23c0af4e2ec82530ea6d4cfa626e642d9f2570ee626c7e5666f50c18dfa94b84",
+    "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md": "41c88ef189c30ee3c69597f6e179c2f62a613ed5292d138741e7f7b8be621310",
+    "prompt/PEOS_CURRENT_SPEC_JP.md": "2b50fc4b0b1a9218581d0fc485a9c50d2842bc4d59cffef9edde393ce2c5d750"
   },
   "source_rule_ids": [
     "SPEC.RESTORE.GLOBAL_PEOS_RESPONSE_CORE",
@@ -95,9 +95,11 @@
     "RUNTIME.LOG.LOGFILE_COMMAND_PIPELINE",
     "RUNTIME.CORRECTION.FOUR_TURN_STICKINESS",
     "DESIGN.TEST.SEMANTIC_AXES",
-    "FIXTURE.LOG.SOURCE_GAP_17_TURNS"
+    "FIXTURE.LOG.SOURCE_GAP_17_TURNS",
+    "RUNTIME.TIME.LEDGER_IDEMPOTENT_VERSIONED_APPEND",
+    "RUNTIME.OUTPUT.PRECOMMIT_AUDIT"
   ],
-  "entry_sha256": "823775ee0f3300ad5100c01939f4c0de9d4da2595182ae877eb46ee25637a54f",
+  "entry_sha256": "cf587ed575bda5de3ee60cd7b4e7d1a04ea2387df7f0e497d607d270c09634d8",
   "shared_core": {
     "prose": {
       "mode": "REASONED_CONVERSATIONAL_JAPANESE",
@@ -391,5 +393,5 @@
     "arbitrary_user_preference_allowed": true,
     "call_sign_grants_family_authority": false
   },
-  "target_revision": "rev0.324"
+  "target_revision": "rev0.325"
 }

@@ -1,4 +1,4 @@
-> Retained compatibility/optional strict reference. The owner-accepted current canon is rev0.324, baseline rev0.323. The current normal entry is PEOS_SESSION_RESTORE_rev0.324.json and SHORT_ACK_SYNC; current five-canon rules apply. This older protocol is not automatically activated.
+> Retained compatibility/optional strict reference. The owner-accepted current canon is rev0.325, baseline rev0.324. The current normal entry is PEOS_SESSION_RESTORE_rev0.325.json and SHORT_ACK_SYNC; current five-canon rules apply. This older protocol is not automatically activated.
 
 # rev0.313 preprocess reference
 

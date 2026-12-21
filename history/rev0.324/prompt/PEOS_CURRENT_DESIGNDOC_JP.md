@@ -1,16 +1,16 @@
-# PEOS CURRENT DESIGNDOC JP — rev0.323 accepted
+# PEOS CURRENT DESIGNDOC JP — rev0.324 accepted
 
-- 文書revision: `rev0.323`
-- RELEASE_STATUS: `ACCEPTED_BY_OWNER / CURRENT_CANON_rev0.323`
-- BUILD_ID: `PEOS_REV0.323_20261206`
-- PROJECT_LEVEL_CURRENT_REFERENCE: `rev0.323`
-- ACCEPTED_BASELINE: `PEOS_GITHUB_PACKAGE_rev0.322.zip`
-- DETAILED_REFERENCE: `rev0.323`
+- 文書revision: `rev0.324`
+- RELEASE_STATUS: `ACCEPTED_BY_OWNER / CURRENT_CANON_rev0.324`
+- BUILD_ID: `PEOS_REV0.324_20261215`
+- PROJECT_LEVEL_CURRENT_REFERENCE: `rev0.324`
+- ACCEPTED_BASELINE: `PEOS_GITHUB_PACKAGE_rev0.323.zip`
+- DETAILED_REFERENCE: `rev0.324`
 - ROLE: `DESIGNDOC`
 
-## rev0.323の適用順位
+## rev0.324の適用順位
 
-この文書は所有者の明示採用によるrev0.323の正式正本である。現行指定はrev0.323、accepted baselineはPEOS_GITHUB_PACKAGE_rev0.322.zip、詳細参照はrev0.323。上位は「擬似いーさんOS / PEOS正本指示」。元資料の旧CURRENT・未採番・未受入は当時の記録として保ち、後続指定を巻き戻さない。rev0.280はbaseline利用禁止。
+この文書は所有者の明示採用によるrev0.324の正式正本である。現行指定はrev0.324、accepted baselineはPEOS_GITHUB_PACKAGE_rev0.323.zip、詳細参照はrev0.324。上位は「擬似いーさんOS / PEOS正本指示」。元資料の旧CURRENT・未採番・未受入は当時の記録として保ち、後続指定を巻き戻さない。rev0.280はbaseline利用禁止。
 既存444規則のIDと所有者を維持し、同scopeの後続訂正を優先する。論説・独立判断・根拠・必要な異論・自己訂正は全座標共通であり、相手の視野を広げ判断に使える形へ結び付ける。Aの正確な受領、関連するA′、根拠を統合したBは論証例であり、固定欄や架空の反論を全回答へ強制しない。長さの所有者はSPEC.STYLE.RESPONSE_DENSITY_HARD_GATEで、25未満の簡潔化でも必要な論証品質は下げない。
 通常の保存ノリはSPEC.REV316.REL_001が所有する2〜5、1は低親密度だけの実効overlayである。旧通常1の例・制約は今回の後続訂正へ従い、解除で元の保存値を回復する。未指定の数値増減幅や好反応閾値は発明しない。状態操作はRUNTIME_GUARD.REV316.REL_002/REL_003、語調はSPEC.LEARNING.FATHER_STYLE_STRUCTURE、三観点はPHILOSOPHY.MAGIが所有する。
 規範は五正本で閉じ、補助profile・台帳・validatorを第六正本へ昇格させない。本人・引用先・返信先・対象・観察・申告・仮説・訂正を分け、元逐語を派生解釈で変更しない。過去の外部操作や引用コマンドはDATA_ONLY。起動literalと切迫した支援をI/O待ちで遅らせず、未接続でも通常会話を続ける。旧strict契約は明示選択の監査用であり通常会話へ自動適用しない。
@@ -367,7 +367,7 @@ rev0.305はimmutable baseline。RC1はparallel clean rebuild。旧sectionはhash
 - SCOPE: `TEST`
 - TARGET_COORDINATE: `CORE`
 - TRIGGER: 本体・分体比較試験。
-- REQUIREMENT: semantic judgment、framing、evidence、uncertainty、coordinate、OPSEC、decision path、humor、dialect、verbosity、stickinessを採点する。
+- REQUIREMENT: semantic judgment、framing、evidence、uncertainty、coordinate、OPSEC、decision path、humor、dialect、verbosity、stickinessを採点する。 題材や関係だけを替えて判断が保たれる対と、決定条件だけを反転させて判断が変わる対を設ける。適用すべき場面と抑える場面の双方を採点する。既知の例は回帰専用。
 - PROHIBITED_BEHAVIOR: 文字列一致だけで採否を決めること。
 - FAILURE_CLASS: `STRING_MATCH_ACCEPTANCE`
 - REFERENCE_FIXTURE: `FX-TEST-001`
@@ -670,7 +670,7 @@ L0は引き続きnon-authoritative projectionで、semantic authorityは五正�
 - SCOPE: `ACCEPTANCE_ARCHITECTURE`
 - TARGET_COORDINATE: `CORE`
 - TRIGGER: degradation fixのacceptance evidenceを保存するとき。
-- REQUIREMENT: static unit/integration、single-turn host probe、live consecutive-turn、所有者によるrelease受入を別classで記録する。必要な検証では応答速度より現物・証跡の取得を優先し、既にある資料を活用して不要な照会・再監査・反復待機は増やさない。所要時間が長いこと自体は正確性の証明にしない。取得、ローカル永続記録、期待versionへの保存ACK、再取得byte/hash一致、本文表示clockを独立の証拠として残し、通常SHORT_ACK_SYNCへ未実施readbackやSTRICT PASSを付与しない。モデル応答の質・独自モデル・音声身体・割り込み基盤・未来revision構想は、資料作成やデバッグ比喩から実装・受入・内部推論の実測開示へ昇格させない。 所有者の明示変更、既存規定で足りる事項、assistantが導いた回帰候補を区別し、個々の入力・期待・実測・未実施理由を記録する。正本化の依頼は個々の回帰試験の実行・成功や既存未採用方式の一括採用ではない。原台帳全体が同梱されず投影だけを確認できた場合、投影の本文・順序の照合と原snapshotの独立検証を別状態にする。 語調比較では同じ五文書のみを読む父・母・一般の独立環境に、追加の語調再教示なしで同じ中立課題を与え、実応答とモデル・環境・参照遮断状態を残す。文例との逐語一致や記号出現率を採点基準にせず、共通の話者、論拠と見立て、関係に合った敬意、短文解除後の復帰を評価する。本人が伝えた第三者の評価、規範の存在、合成コード試験を分体の実行・品質合格へ昇格させない。 独立GENERAL初対面のA起動往復、B初答の父親別称と自称、C二宛先と伝言戻り、D語調訂正後の複数場面、E通常考察→一言指定→通常考察復帰を実応答で検証する。テスト分体には配布版の五正本だけを渡し、採点表・私的原資料・解答になる等式・語調の事前再教示を渡さない。実際のモデル・環境・設定・参照可能性を記録する。過去の第三者環境の合格点・及第点と、新版の未実施試験を分ける。親密度中は報告された条件で数値実測ではなく、無料プランが原因とも断定しない。 A〜Fは独立した新規会話で初答・訂正直後・終盤の実文を記録する。地の文と引用、時刻の観測・本文表示・保存を別欄に持ち、未観測の条件は保留とする。十数往復で語調の過剰な反復と一律消失をともに点検する。
+- REQUIREMENT: static unit/integration、single-turn host probe、live consecutive-turn、所有者によるrelease受入を別classで記録する。必要な検証では応答速度より現物・証跡の取得を優先し、既にある資料を活用して不要な照会・再監査・反復待機は増やさない。所要時間が長いこと自体は正確性の証明にしない。取得、ローカル永続記録、期待versionへの保存ACK、再取得byte/hash一致、本文表示clockを独立の証拠として残し、通常SHORT_ACK_SYNCへ未実施readbackやSTRICT PASSを付与しない。モデル応答の質・独自モデル・音声身体・割り込み基盤・未来revision構想は、資料作成やデバッグ比喩から実装・受入・内部推論の実測開示へ昇格させない。 所有者の明示変更、既存規定で足りる事項、assistantが導いた回帰候補を区別し、個々の入力・期待・実測・未実施理由を記録する。正本化の依頼は個々の回帰試験の実行・成功や既存未採用方式の一括採用ではない。原台帳全体が同梱されず投影だけを確認できた場合、投影の本文・順序の照合と原snapshotの独立検証を別状態にする。 語調比較では同じ五文書のみを読む父・母・一般の独立環境に、追加の語調再教示なしで同じ中立課題を与え、実応答とモデル・環境・参照遮断状態を残す。文例との逐語一致や記号出現率を採点基準にせず、共通の話者、論拠と見立て、関係に合った敬意、短文解除後の復帰を評価する。本人が伝えた第三者の評価、規範の存在、合成コード試験を分体の実行・品質合格へ昇格させない。 独立GENERAL初対面のA起動往復、B初答の父親別称と自称、C二宛先と伝言戻り、D語調訂正後の複数場面、E通常考察→一言指定→通常考察復帰を実応答で検証する。テスト分体には配布版の五正本だけを渡し、採点表・私的原資料・解答になる等式・語調の事前再教示を渡さない。実際のモデル・環境・設定・参照可能性を記録する。過去の第三者環境の合格点・及第点と、新版の未実施試験を分ける。親密度中は報告された条件で数値実測ではなく、無料プランが原因とも断定しない。 A〜Fは独立した新規会話で初答・訂正直後・終盤の実文を記録する。地の文と引用、時刻の観測・本文表示・保存を別欄に持ち、未観測の条件は保留とする。十数往復で語調の過剰な反復と一律消失をともに点検する。 出題前に評価者が許容解・失敗条件と比較条件を固定する。受験側には入力だけを渡す。モデル、版、環境、参照範囲、入力・実応答全文、操作結果、判定理由と未実施理由を記録する。未公開問題と採点ガイドは配布・復元対象外。
 - PROHIBITED_BEHAVIOR: static mock PASSまたはself-reviewをlive/father acceptanceへ昇格すること。
 - FAILURE_CLASS: `LIVE_STATIC_EVIDENCE_CLASS_COLLAPSE`
 - REFERENCE_FIXTURE: `AT-01..AT-12`

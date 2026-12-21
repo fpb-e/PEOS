@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import peos_clock_receipt as timing
 from datetime import datetime
 import hashlib
 import json
@@ -40,7 +41,7 @@ def load_profile(root):
     value = json.loads((root / PROFILE).read_text(encoding='utf-8'))
     if value['kind'] != 'DERIVED_DEPLOYMENT_PROFILE_NOT_CANON':
         raise ValueError('a deployment profile cannot promote itself to a canon')
-    restore = json.loads((root / 'runtime/PEOS_SESSION_RESTORE_rev0.324.json').read_text())
+    restore = json.loads((root / 'runtime/PEOS_SESSION_RESTORE_rev0.325.json').read_text())
     if value['authority'] != restore['authority']:
         raise ValueError('profile authority must match the explicit public authority')
     expected = {f'prompt/PEOS_CURRENT_{owner}_JP.md' for owner in
@@ -108,7 +109,7 @@ def generated_prose(text):
 def surface_violations(text, *, tone='NEUTRAL', genuine_laughter=False, verbatim=False):
     if verbatim:
         return []
-    if tone not in {'NEUTRAL', 'LIGHT_EXASPERATION', 'SERIOUS'}:
+    if tone not in {'NEUTRAL', 'LIGHT_EXASPERATION', 'LIGHT_JOKE', 'LIGHT_TEASE', 'SERIOUS'}:
         raise ValueError('unknown tone')
     text = generated_prose(text)
     errors = []
@@ -131,9 +132,11 @@ def surface_violations(text, *, tone='NEUTRAL', genuine_laughter=False, verbatim
     if re.search(r'草\s*[wｗ]+', text):
         errors.append('STACKED_LAUGHTER_FORBIDDEN')
     marks = list(re.finditer('♨\ufe0f?', text))
-    if marks and tone != 'LIGHT_EXASPERATION':
+    if marks and tone not in ('LIGHT_JOKE','LIGHT_TEASE','LIGHT_EXASPERATION'):
         errors.append('EXASPERATION_MARK_WITHOUT_CONTEXT')
     for mark in marks:
+        if re.search(r'[、,ｗw]\s*$',text[:mark.start()]) or re.match(r'\s*[、,ｗw]',text[mark.end():]):
+            errors.append('STACKED_HUMOR_MARK')
         if re.search(r'[。｡．.]\s*$', text[:mark.start()]):
             errors.append('PERIOD_BEFORE_EXASPERATION_MARK_FORBIDDEN')
         if re.match(r'\s*[。｡．.]', text[mark.end():]):
@@ -232,7 +235,7 @@ class DivisionRuntime:
                  relationship_command_context=None, dialogue_review=None,
                  boot_event='BOOT', boot_name=None, boot_read_and_applied=False,
                  boot_source_context='CURRENT', spans=(), audience='PRIVATE', claim=None,
-                 conversation_id=None, previous_assistant_final=None):
+                 conversation_id=None, previous_assistant_final=None, previous_preprocessing_receipt=None):
         if route not in {'NORMAL', 'BOOT', 'URGENT_SAFETY'}:
             raise PreprocessError('unknown route')
         if route == 'BOOT':
@@ -304,7 +307,7 @@ class DivisionRuntime:
             else:
                 # The persistence driver must not invoke the response callback
                 # before the separate post-preprocessing display-clock capture.
-                options = {}
+                options = dict(defer_display=True,previous_preprocessing_receipt=previous_preprocessing_receipt)
                 if conversation_id is not None or previous_assistant_final is not None:
                     options.update(conversation_id=conversation_id, previous_assistant_final=previous_assistant_final)
                 result = self.preprocessor.dispatch(turn_id, raw, updates, route=route, **options)
@@ -317,14 +320,8 @@ class DivisionRuntime:
         stamp = None
         if (selected and scope.get('clock') and not self.paused and not exempt
                 and self.display_clock is not None):
-            try:
-                supplied = self.display_clock()
-                if valid_jst(supplied):
-                    stamp = supplied
-            except Exception:
-                # Failure of this injected clock is not a fabricated timestamp
-                # and must not stop an otherwise answerable conversation.
-                pass
+            timing.finish(result,self.display_clock)
+            stamp = result['response_started_at_jst']
         result['response_started_at_jst'] = stamp
         result['display_clock_kind'] = 'RESPONSE_STARTED_AT_JST_AFTER_PREPROCESS'
         result['observation_receipt_is_display_clock'] = False
@@ -337,7 +334,7 @@ class DivisionRuntime:
                   'LOCAL_BINDING_UNAVAILABLE': '記録未接続'}
         label = labels.get(result['status'], '前処理未完了')
         shown = datetime.fromisoformat(stamp).strftime('%Y-%m-%d %H:%M:%S JST') if stamp else '時刻未取得又は対象外'
-        result['prefix'] = '**' + shown + '｜' + label + '**'
+        result['prefix'] = '**' + shown + '**｜' + label
         result['work_authorized'] = True
         result['decision_policy'] = plan
         result['relationship_operation'] = relationship_operation
@@ -346,6 +343,8 @@ class DivisionRuntime:
         result['dialogue_summary'] = dialogue_summary
         result['live_model_quality_verified'] = False
         result['work_result'] = work()
+        if isinstance(result['work_result'],str):
+            result['prepared_response']=timing.compose(result,result['work_result'])
         return result
 
     def bind_relationship_state(self, snapshot):
