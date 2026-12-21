@@ -51,7 +51,7 @@ def main():
         Path(str(a.output)+'.coverage.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     out=["PEOS SESSION LOG",
          "SCHEMA: REV0_324 / PLAIN_VERBATIM / SOURCE_GAP_TYPED",
-         "TARGET_REVISION_LABEL: rev0.324",
+         "TARGET_REVISION_LABEL: rev0.325",
          ""]
     counts={}
     for i,e in enumerate(events,1):

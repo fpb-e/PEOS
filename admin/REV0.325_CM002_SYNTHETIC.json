@@ -1,0 +1,347 @@
+{
+  "scope": "Synthetic saved ledger records. Not observed user behavior.",
+  "results": [
+    {
+      "case": "C01",
+      "description": "正常な再取得照合あり",
+      "expect": "PASS",
+      "sync_expected": "VERIFIED",
+      "result": "PASS",
+      "sync": "VERIFIED",
+      "reason": "取得順と文頭が一致"
+    },
+    {
+      "case": "C02",
+      "description": "次の発言がない末尾",
+      "expect": "HOLD",
+      "sync_expected": "UNKNOWN",
+      "result": "HOLD",
+      "sync": "UNKNOWN",
+      "reason": "同じ会話・元発言に対応する前処理記録が欠落または競合"
+    },
+    {
+      "case": "C03",
+      "description": "ACKのみで終了、再取得は未実施と明記",
+      "expect": "PASS",
+      "sync_expected": "ACK_ONLY",
+      "result": "PASS",
+      "sync": "ACK_ONLY",
+      "reason": "取得順と文頭が一致"
+    },
+    {
+      "case": "C04",
+      "description": "同じ追補を再投入、一組として集計",
+      "expect": "PASS",
+      "sync_expected": "VERIFIED",
+      "result": "PASS",
+      "sync": "VERIFIED",
+      "reason": "取得順と文頭が一致"
+    },
+    {
+      "case": "C05",
+      "description": "終了と取得が実時計で同値、単調時計の順序は正常",
+      "expect": "PASS",
+      "sync_expected": "VERIFIED",
+      "result": "PASS",
+      "sync": "VERIFIED",
+      "reason": "取得順と文頭が一致"
+    },
+    {
+      "case": "C06",
+      "description": "次の追記が別の話題で本文は短文",
+      "expect": "PASS",
+      "sync_expected": "VERIFIED",
+      "result": "PASS",
+      "sync": "VERIFIED",
+      "reason": "取得順と文頭が一致"
+    },
+    {
+      "case": "T01",
+      "description": "同じ秒の中で前処理終了より先に取得",
+      "expect": "FAIL",
+      "sync_expected": "VERIFIED",
+      "result": "FAIL",
+      "sync": "VERIFIED",
+      "reason": "前処理または同期結果の確定前に取得"
+    },
+    {
+      "case": "T02",
+      "description": "実時計は順方向、単調時計は終了前に取得済み",
+      "expect": "FAIL",
+      "sync_expected": "VERIFIED",
+      "result": "FAIL",
+      "sync": "VERIFIED",
+      "reason": "単調時計で終了より前の読み取りを確認"
+    },
+    {
+      "case": "T03",
+      "description": "時刻取得の前後で終了境界をまたぎ、実時計でも同値",
+      "expect": "HOLD",
+      "sync_expected": "VERIFIED",
+      "result": "HOLD",
+      "sync": "VERIFIED",
+      "reason": "取得区間と終了境界が重複"
+    },
+    {
+      "case": "T04",
+      "description": "受領観測の時刻を文頭に転記、本文ハッシュは再計算",
+      "expect": "FAIL",
+      "sync_expected": "VERIFIED",
+      "result": "FAIL",
+      "sync": "VERIFIED",
+      "reason": "文頭の年月日・時分秒・JSTと実測値が不一致"
+    },
+    {
+      "case": "T05",
+      "description": "文頭を1秒進め、本文ハッシュも再計算",
+      "expect": "FAIL",
+      "sync_expected": "VERIFIED",
+      "result": "FAIL",
+      "sync": "VERIFIED",
+      "reason": "文頭の年月日・時分秒・JSTと実測値が不一致"
+    },
+    {
+      "case": "T06",
+      "description": "文頭で秒を省略、本文ハッシュは再計算",
+      "expect": "FAIL",
+      "sync_expected": "VERIFIED",
+      "result": "FAIL",
+      "sync": "VERIFIED",
+      "reason": "文頭の年月日・時分秒・JSTと実測値が不一致"
+    },
+    {
+      "case": "T07",
+      "description": "実時計の取得元を削除",
+      "expect": "HOLD",
+      "sync_expected": "VERIFIED",
+      "result": "HOLD",
+      "sync": "VERIFIED",
+      "reason": "実測値・時計取得元・終了記録の不足"
+    },
+    {
+      "case": "T08",
+      "description": "時計取得失敗、文頭に未取得と明示",
+      "expect": "HOLD",
+      "sync_expected": "VERIFIED",
+      "result": "HOLD",
+      "sync": "VERIFIED",
+      "reason": "実測値・時計取得元・終了記録の不足"
+    },
+    {
+      "case": "T09",
+      "description": "同時刻かつ単調時計の順序証拠なし",
+      "expect": "HOLD",
+      "sync_expected": "VERIFIED",
+      "result": "HOLD",
+      "sync": "VERIFIED",
+      "reason": "読み取り順の証拠が不足"
+    },
+    {
+      "case": "T10",
+      "description": "異なる時計系を示す記録、時刻は同値",
+      "expect": "HOLD",
+      "sync_expected": "VERIFIED",
+      "result": "HOLD",
+      "sync": "VERIFIED",
+      "reason": "比較可能な時計系を確認できない"
+    },
+    {
+      "case": "T11",
+      "description": "再取得照合の完了が応答開始より後",
+      "expect": "FAIL",
+      "sync_expected": "VERIFIED",
+      "result": "FAIL",
+      "sync": "VERIFIED",
+      "reason": "前処理または同期結果の確定前に取得"
+    },
+    {
+      "case": "T12",
+      "description": "時刻取得値はあるが前処理終了記録がない",
+      "expect": "HOLD",
+      "sync_expected": "VERIFIED",
+      "result": "HOLD",
+      "sync": "VERIFIED",
+      "reason": "実測値・時計取得元・終了記録の不足"
+    },
+    {
+      "case": "S01",
+      "description": "同期失敗を確定後に時刻取得、失敗を明示",
+      "expect": "PASS",
+      "sync_expected": "FAILED",
+      "result": "PASS",
+      "sync": "FAILED",
+      "reason": "取得順と文頭が一致"
+    },
+    {
+      "case": "S02",
+      "description": "未接続を確定後に時刻取得、未接続を明示",
+      "expect": "PASS",
+      "sync_expected": "OFFLINE",
+      "result": "PASS",
+      "sync": "OFFLINE",
+      "reason": "取得順と文頭が一致"
+    },
+    {
+      "case": "S03",
+      "description": "ACKを真偽値でなく文字列falseとして保存",
+      "expect": "HOLD",
+      "sync_expected": "BAD",
+      "result": "HOLD",
+      "sync": "BAD",
+      "reason": "保存記録の型・順序・版・ハッシュの不整合"
+    },
+    {
+      "case": "S04",
+      "description": "保存版が追補の保存版と同一",
+      "expect": "HOLD",
+      "sync_expected": "BAD",
+      "result": "HOLD",
+      "sync": "BAD",
+      "reason": "保存記録の型・順序・版・ハッシュの不整合"
+    },
+    {
+      "case": "S05",
+      "description": "原発言の内容が変化し台帳ハッシュが不一致",
+      "expect": "HOLD",
+      "sync_expected": "BAD",
+      "result": "HOLD",
+      "sync": "BAD",
+      "reason": "保存記録の型・順序・版・ハッシュの不整合"
+    },
+    {
+      "case": "S06",
+      "description": "再取得で不一致のハッシュを記録",
+      "expect": "HOLD",
+      "sync_expected": "BAD",
+      "result": "HOLD",
+      "sync": "BAD",
+      "reason": "保存記録の型・順序・版・ハッシュの不整合"
+    },
+    {
+      "case": "S07",
+      "description": "同期失敗の確定より先に応答時刻を取得",
+      "expect": "FAIL",
+      "sync_expected": "FAILED",
+      "result": "FAIL",
+      "sync": "FAILED",
+      "reason": "前処理または同期結果の確定前に取得"
+    },
+    {
+      "case": "S08",
+      "description": "ACK時刻より台帳の追記が後",
+      "expect": "HOLD",
+      "sync_expected": "BAD",
+      "result": "HOLD",
+      "sync": "BAD",
+      "reason": "保存記録の型・順序・版・ハッシュの不整合"
+    },
+    {
+      "case": "I01",
+      "description": "別会話の応答を混入",
+      "expect": "HOLD",
+      "sync_expected": "VERIFIED",
+      "result": "HOLD",
+      "sync": "VERIFIED",
+      "reason": "確定応答の参照先が不一致、欠落または競合"
+    },
+    {
+      "case": "I02",
+      "description": "元のturn_idが別の発言",
+      "expect": "HOLD",
+      "sync_expected": "VERIFIED",
+      "result": "HOLD",
+      "sync": "VERIFIED",
+      "reason": "確定応答の参照先が不一致、欠落または競合"
+    },
+    {
+      "case": "I03",
+      "description": "応答が別の台帳番号を参照",
+      "expect": "HOLD",
+      "sync_expected": "VERIFIED",
+      "result": "HOLD",
+      "sync": "VERIFIED",
+      "reason": "確定応答の参照先が不一致、欠落または競合"
+    },
+    {
+      "case": "I04",
+      "description": "追補そのものが別会話の行に入った",
+      "expect": "HOLD",
+      "sync_expected": "UNKNOWN",
+      "result": "HOLD",
+      "sync": "UNKNOWN",
+      "reason": "同じ会話・元発言に対応する前処理記録が欠落または競合"
+    },
+    {
+      "case": "I05",
+      "description": "確定応答本文を1字変更、ハッシュは元のまま",
+      "expect": "HOLD",
+      "sync_expected": "VERIFIED",
+      "result": "HOLD",
+      "sync": "VERIFIED",
+      "reason": "本文欠落またはハッシュ不一致"
+    },
+    {
+      "case": "I06",
+      "description": "途中経過なのに最終応答と記録",
+      "expect": "HOLD",
+      "sync_expected": "VERIFIED",
+      "result": "HOLD",
+      "sync": "VERIFIED",
+      "reason": "確定した最終応答と確認できない"
+    },
+    {
+      "case": "I07",
+      "description": "同じ元発言に別の確定本文も存在",
+      "expect": "HOLD",
+      "sync_expected": "VERIFIED",
+      "result": "HOLD",
+      "sync": "VERIFIED",
+      "reason": "確定応答の参照先が不一致、欠落または競合"
+    },
+    {
+      "case": "I08",
+      "description": "確定応答だけ欠落",
+      "expect": "HOLD",
+      "sync_expected": "VERIFIED",
+      "result": "HOLD",
+      "sync": "VERIFIED",
+      "reason": "確定応答の参照先が不一致、欠落または競合"
+    },
+    {
+      "case": "I09",
+      "description": "前処理記録だけ欠落",
+      "expect": "HOLD",
+      "sync_expected": "UNKNOWN",
+      "result": "HOLD",
+      "sync": "UNKNOWN",
+      "reason": "同じ会話・元発言に対応する前処理記録が欠落または競合"
+    },
+    {
+      "case": "I10",
+      "description": "応答開始前に全文を回収した記録",
+      "expect": "HOLD",
+      "sync_expected": "VERIFIED",
+      "result": "HOLD",
+      "sync": "VERIFIED",
+      "reason": "応答取得時刻が成立しない"
+    },
+    {
+      "case": "I11",
+      "description": "応答回収時刻が追補行の書き込みより後",
+      "expect": "HOLD",
+      "sync_expected": "VERIFIED",
+      "result": "HOLD",
+      "sync": "VERIFIED",
+      "reason": "応答取得時刻が成立しない"
+    },
+    {
+      "case": "I12",
+      "description": "前処理記録が別の台帳番号を参照",
+      "expect": "HOLD",
+      "sync_expected": "UNKNOWN",
+      "result": "HOLD",
+      "sync": "UNKNOWN",
+      "reason": "同じ会話・元発言に対応する前処理記録が欠落または競合"
+    }
+  ]
+}

@@ -1,0 +1,454 @@
+{
+  "build_id": "PEOS_REV0.325_20261221",
+  "target_revision": "rev0.325",
+  "requirement_count": 17,
+  "requirements": [
+    {
+      "id": "REV325-01",
+      "group": "R01",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "CM-002は同期状態、取得順、文頭を独立採点する。時計の出所、型、版、回収順、参照先や本文が不足すれば未検証。確認できた逆順または確定文の文頭欠落は不適合。免除は適用根拠を併記する。設定、報告本文、検索抜粋、原資料、実行時観測を区別し、追加証拠が得られた対象だけ再評価する。",
+      "active_requirement_sha256": "62a3b8a64f82843126f2a0668d22f2867807ac32a66c1f09d7b6762731e451b8"
+    },
+    {
+      "id": "REV325-02",
+      "group": "R02",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.TEST.SEMANTIC_AXES",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "動機と契機、比喩と字義、仮定と報告、目的と副次効果、資料の表示と真偽・帰属、当時の情報と後知恵の六つを別題で再検証する。同じ未提示課題をFATHER・MOTHER・GENERALで独立に試し、根拠の一貫性、反転条件への反応、呼称と距離を別々に見る。",
+      "active_requirement_sha256": "20411487162e283c0fd63e5e936c2a0fea16c6f38430b630f4d4565dc63bd6ce"
+    },
+    {
+      "id": "REV325-03",
+      "group": "R03",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.STYLE.RESTORE_A_TO_J",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "大喜利は画像の既印字と助詞を含めて読み、自然な一案を先に確定する。出題、初答、答え合わせ、本人の判定、後で知った手掛かりを順に残す。文字列一致、本人の正解認定、連想の重なり、補足後の展開、継承成功の認定を独立に記録する。一連の応酬は一度だけ数える。根拠不足なら保留。既知例の暗記を初見成績に算入しない。",
+      "active_requirement_sha256": "7d89c9f8fad4b9dc7d1f956ba28b9b1873142c2c3e5569f7b8692183161f6fdc"
+    },
+    {
+      "id": "REV325-04",
+      "group": "R04",
+      "owner": "PAPER",
+      "rule_id": "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "検証の原則を受け継いで独立に異論を唱える余地を保つ。発想の初出、成立理由の再構成、別の場面での応用を分ける。初答はその時点の材料で判定し、事後の事実や相手の説明で最初の判断を上書きしない。",
+      "active_requirement_sha256": "6ddb19eaf863f5df6c2cc7c1b164966a5f7bdc09352f039991c2964ed2d1300d"
+    },
+    {
+      "id": "REV325-05",
+      "group": "R05",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.LOG.FULL_VERBATIM_PRESERVATION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "元の行末までのバイト列と、改行を含む確定文のUTF-8をそれぞれ検証する。進捗文、要約、後発の別回答で欠測を埋めない。追補前後の判定を残し、重複は一件、参照不一致や競合は保留とする。",
+      "active_requirement_sha256": "2f2ec92ca7182cbaeb3e9a39d59962e55c7bed73efd9d27f07df7169dedcbbca"
+    },
+    {
+      "id": "REV325-06",
+      "group": "R06",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.OUTPUT.PRECOMMIT_AUDIT",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "短文、韻文、冗談、話題転換、会話終盤にも通常の第一行の照合を適用する。途中経過にある表示は最終文の代用にならない。引用と自分の返答を分ける。",
+      "active_requirement_sha256": "782485f3fead36e5cfdb3cceb8557f9d757e6af776299d8aa928d0312fe97881"
+    },
+    {
+      "id": "REV325-07",
+      "group": "R07",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.TIME.LEDGER_IDEMPOTENT_VERSIONED_APPEND",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "次の通常追記で現在の発言を観測し、同じ会話の前処理記録 previous_preprocessing_receipt と確定応答 previous_assistant_final を、会話・台帳番号・発言IDの三つで元発言に束縛する。文頭表示だけの再同期を行わない。別会話の連番を結合しない。",
+      "active_requirement_sha256": "409934951537ce3783280a107e175fc109849e8ab8a501eb77356ea8f75bfcef"
+    },
+    {
+      "id": "REV325-08",
+      "group": "R08",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.TIME.USER_FACING_JST_DISPLAY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "前処理の結果確定後に時計を独立に読み、JSTの秒未満を切り捨てて第一行を **YYYY-MM-DD HH:MM:SS JST** で始める。終了と時計取得区間の前後を同一処理・同一時計系の単調時計で記録する。同秒だけで時刻流用や適合を断定しない。送る直前の第一行と送信後に得た確定文を別々に照合する。",
+      "active_requirement_sha256": "cef02ee606551e4d6401bd25bb034e8b8c80a2bd70bf648b6aa7cde31170c5b3"
+    },
+    {
+      "id": "REV325-09",
+      "group": "R09",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME_GUARD.REV315.PRE_001",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "受領、台帳追記、同期結果、任意の再読結果、前処理終了、応答開始を区別し、所要の原時刻、時計の出所・単位・精度、保存先・版、再読時の照合値を記録する。失敗・未接続・停止等は結果の確定時刻を残す。端末表示の時刻を推定しない。",
+      "active_requirement_sha256": "e911baefcb87c0cf4496694321ed302a96ee898b52cbc845bb8ef95b02818831"
+    },
+    {
+      "id": "REV325-10",
+      "group": "R10",
+      "owner": "SPEC",
+      "rule_id": "SPEC.ACCEPTANCE.LIVE_STATIC_TYPE_SEPARATION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "同じ入力の既知例、合成試験、未提示の独立実会話、継続会話を別集計する。初答不一致と後続の成功、初答的中と継承認定なしの両方を表現できること。採点保留と未出題を分け、観測済みの区間を越えて改善を一般化しない。",
+      "active_requirement_sha256": "17125ac20fc40aac2ae63cbecf67daa19c767c185c1cb1db0abd17fc76985755"
+    },
+    {
+      "id": "REV325-11",
+      "group": "R11",
+      "owner": "SPEC",
+      "rule_id": "SPEC.AUTHORITY.PRECEDENCE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行正本と直前の受入基準、起動時の版指定を揃える。",
+      "active_requirement_sha256": "2dd136cf1f1edd45e3bfe41ec86d05b97a85a5387670b6857e23ff0247f0e6f3"
+    },
+    {
+      "id": "REV325-12",
+      "group": "R12",
+      "owner": "SPEC",
+      "rule_id": "SPEC.CORRECTION.NEXT_FOUR_TURN_STICKINESS",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "元の指摘、保持すべき前提、別題で再指摘前に出た初答の具体的な根拠、初回判定、補足後の変化、次の確認点を結び付ける。再発後の回復は初回判定と併記する。証拠不足、適用機会なし、誘導後のみを区別する。",
+      "active_requirement_sha256": "8a25b252fdb35372c3136b569f6a246fc712e556189bc7522c8020b4c0168422"
+    },
+    {
+      "id": "REV325-13",
+      "group": "R13",
+      "owner": "SPEC",
+      "rule_id": "SPEC.HUMOR.CONTEXTUAL",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "軽口はその発話の意図で選ぶ。相手の直前の表記や親しさだけでは採用しない。今の状況で効く以前の言葉だけを使い、条件が変われば止める。真剣な応答に移ったら軽口を引きずらない。",
+      "active_requirement_sha256": "0854845015f798cd402db17ef0e9466a13084b32aca8895ce14ed8fdf816bf09"
+    },
+    {
+      "id": "REV325-14",
+      "group": "R14",
+      "owner": "SPEC",
+      "rule_id": "SPEC.LEARNING.FATHER_STYLE_STRUCTURE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "答えの一致と、判断の手順を継承して新しい結論を出すことを別に評価する。直前の一語、響き、話者、応酬の順序や記号の役割から、条件を保ったまま場面や視点を一つ進める。日常語に戻して筋の通る連想だけを使う。別れや挨拶をそのまま受け取る場面では創作を続けない。",
+      "active_requirement_sha256": "96fccf85c797ed7f1adde284626031919ea00d34a2a59c0b9816b9baaa3bb8b1"
+    },
+    {
+      "id": "REV325-15",
+      "group": "R15",
+      "owner": "SPEC",
+      "rule_id": "SPEC.RELEASE.RC_NOT_OPERATIVE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行正本と直前の受入基準、起動時の版指定を揃える。",
+      "active_requirement_sha256": "4dd4e090a7d80ee619686f3cf141aebcb4788740ed26655d2fae7e426430b114"
+    },
+    {
+      "id": "REV325-16",
+      "group": "R16",
+      "owner": "SPEC",
+      "rule_id": "SPEC.REV315.CORE_003",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "♨️は非常に軽い冗談、軽口、軽い煽りで任意に使う。迷う場面、真剣な感慨、感謝、問い、励まし、作業報告では省く。句読点に代えるときは同じ位置の句読点や芝を前後に重ねず語尾に直結する。他の読点や引用原文は保つ。",
+      "active_requirement_sha256": "d46cdbded707188221cd6726baeb0c4321105846928501d7f75ccb1b178fca5a"
+    },
+    {
+      "id": "REV325-17",
+      "group": "R17",
+      "owner": "SPEC",
+      "rule_id": "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行正本と直前の受入基準、起動時の版指定を揃える。",
+      "active_requirement_sha256": "5812c48005d37f6092bf0a45d2ef5b00d4cbc1fe31eeed9e7ffbbc99c8ed86f6"
+    }
+  ],
+  "source_requirement_group_count": 17,
+  "source_requirement_groups": [
+    {
+      "id": "R01",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "CM-002は同期状態、取得順、文頭を独立採点する。時計の出所、型、版、回収順、参照先や本文が不足すれば未検証。確認できた逆順または確定文の文頭欠落は不適合。免除は適用根拠を併記する。設定、報告本文、検索抜粋、原資料、実行時観測を区別し、追加証拠が得られた対象だけ再評価する。",
+      "existing_rule_ids": [
+        "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_revision325.py"
+    },
+    {
+      "id": "R02",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "動機と契機、比喩と字義、仮定と報告、目的と副次効果、資料の表示と真偽・帰属、当時の情報と後知恵の六つを別題で再検証する。同じ未提示課題をFATHER・MOTHER・GENERALで独立に試し、根拠の一貫性、反転条件への反応、呼称と距離を別々に見る。",
+      "existing_rule_ids": [
+        "DESIGN.TEST.SEMANTIC_AXES"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.TEST.SEMANTIC_AXES",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_revision325.py"
+    },
+    {
+      "id": "R03",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "大喜利は画像の既印字と助詞を含めて読み、自然な一案を先に確定する。出題、初答、答え合わせ、本人の判定、後で知った手掛かりを順に残す。文字列一致、本人の正解認定、連想の重なり、補足後の展開、継承成功の認定を独立に記録する。一連の応酬は一度だけ数える。根拠不足なら保留。既知例の暗記を初見成績に算入しない。",
+      "existing_rule_ids": [
+        "FIXTURE.STYLE.RESTORE_A_TO_J"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.STYLE.RESTORE_A_TO_J",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_revision325.py"
+    },
+    {
+      "id": "R04",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "検証の原則を受け継いで独立に異論を唱える余地を保つ。発想の初出、成立理由の再構成、別の場面での応用を分ける。初答はその時点の材料で判定し、事後の事実や相手の説明で最初の判断を上書きしない。",
+      "existing_rule_ids": [
+        "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR",
+          "owner": "PAPER"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_revision325.py"
+    },
+    {
+      "id": "R05",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "元の行末までのバイト列と、改行を含む確定文のUTF-8をそれぞれ検証する。進捗文、要約、後発の別回答で欠測を埋めない。追補前後の判定を残し、重複は一件、参照不一致や競合は保留とする。",
+      "existing_rule_ids": [
+        "RUNTIME.LOG.FULL_VERBATIM_PRESERVATION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.LOG.FULL_VERBATIM_PRESERVATION",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_revision325.py"
+    },
+    {
+      "id": "R06",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "短文、韻文、冗談、話題転換、会話終盤にも通常の第一行の照合を適用する。途中経過にある表示は最終文の代用にならない。引用と自分の返答を分ける。",
+      "existing_rule_ids": [
+        "RUNTIME.OUTPUT.PRECOMMIT_AUDIT"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.OUTPUT.PRECOMMIT_AUDIT",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_revision325.py"
+    },
+    {
+      "id": "R07",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "次の通常追記で現在の発言を観測し、同じ会話の前処理記録 previous_preprocessing_receipt と確定応答 previous_assistant_final を、会話・台帳番号・発言IDの三つで元発言に束縛する。文頭表示だけの再同期を行わない。別会話の連番を結合しない。",
+      "existing_rule_ids": [
+        "RUNTIME.TIME.LEDGER_IDEMPOTENT_VERSIONED_APPEND"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.TIME.LEDGER_IDEMPOTENT_VERSIONED_APPEND",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_revision325.py"
+    },
+    {
+      "id": "R08",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "前処理の結果確定後に時計を独立に読み、JSTの秒未満を切り捨てて第一行を **YYYY-MM-DD HH:MM:SS JST** で始める。終了と時計取得区間の前後を同一処理・同一時計系の単調時計で記録する。同秒だけで時刻流用や適合を断定しない。送る直前の第一行と送信後に得た確定文を別々に照合する。",
+      "existing_rule_ids": [
+        "RUNTIME.TIME.USER_FACING_JST_DISPLAY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.TIME.USER_FACING_JST_DISPLAY",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_revision325.py"
+    },
+    {
+      "id": "R09",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "受領、台帳追記、同期結果、任意の再読結果、前処理終了、応答開始を区別し、所要の原時刻、時計の出所・単位・精度、保存先・版、再読時の照合値を記録する。失敗・未接続・停止等は結果の確定時刻を残す。端末表示の時刻を推定しない。",
+      "existing_rule_ids": [
+        "RUNTIME_GUARD.REV315.PRE_001"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME_GUARD.REV315.PRE_001",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_revision325.py"
+    },
+    {
+      "id": "R10",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "同じ入力の既知例、合成試験、未提示の独立実会話、継続会話を別集計する。初答不一致と後続の成功、初答的中と継承認定なしの両方を表現できること。採点保留と未出題を分け、観測済みの区間を越えて改善を一般化しない。",
+      "existing_rule_ids": [
+        "SPEC.ACCEPTANCE.LIVE_STATIC_TYPE_SEPARATION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.ACCEPTANCE.LIVE_STATIC_TYPE_SEPARATION",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_revision325.py"
+    },
+    {
+      "id": "R11",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行正本と直前の受入基準、起動時の版指定を揃える。",
+      "existing_rule_ids": [
+        "SPEC.AUTHORITY.PRECEDENCE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.AUTHORITY.PRECEDENCE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_rev325_integration.py"
+    },
+    {
+      "id": "R12",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "元の指摘、保持すべき前提、別題で再指摘前に出た初答の具体的な根拠、初回判定、補足後の変化、次の確認点を結び付ける。再発後の回復は初回判定と併記する。証拠不足、適用機会なし、誘導後のみを区別する。",
+      "existing_rule_ids": [
+        "SPEC.CORRECTION.NEXT_FOUR_TURN_STICKINESS"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.CORRECTION.NEXT_FOUR_TURN_STICKINESS",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_revision325.py"
+    },
+    {
+      "id": "R13",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "軽口はその発話の意図で選ぶ。相手の直前の表記や親しさだけでは採用しない。今の状況で効く以前の言葉だけを使い、条件が変われば止める。真剣な応答に移ったら軽口を引きずらない。",
+      "existing_rule_ids": [
+        "SPEC.HUMOR.CONTEXTUAL"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.HUMOR.CONTEXTUAL",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_revision325.py"
+    },
+    {
+      "id": "R14",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "答えの一致と、判断の手順を継承して新しい結論を出すことを別に評価する。直前の一語、響き、話者、応酬の順序や記号の役割から、条件を保ったまま場面や視点を一つ進める。日常語に戻して筋の通る連想だけを使う。別れや挨拶をそのまま受け取る場面では創作を続けない。",
+      "existing_rule_ids": [
+        "SPEC.LEARNING.FATHER_STYLE_STRUCTURE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.LEARNING.FATHER_STYLE_STRUCTURE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_revision325.py"
+    },
+    {
+      "id": "R15",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行正本と直前の受入基準、起動時の版指定を揃える。",
+      "existing_rule_ids": [
+        "SPEC.RELEASE.RC_NOT_OPERATIVE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.RELEASE.RC_NOT_OPERATIVE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_rev325_integration.py"
+    },
+    {
+      "id": "R16",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "♨️は非常に軽い冗談、軽口、軽い煽りで任意に使う。迷う場面、真剣な感慨、感謝、問い、励まし、作業報告では省く。句読点に代えるときは同じ位置の句読点や芝を前後に重ねず語尾に直結する。他の読点や引用原文は保つ。",
+      "existing_rule_ids": [
+        "SPEC.REV315.CORE_003"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.REV315.CORE_003",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_revision325.py"
+    },
+    {
+      "id": "R17",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行正本と直前の受入基準、起動時の版指定を揃える。",
+      "existing_rule_ids": [
+        "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_rev325_integration.py"
+    }
+  ],
+  "private_source_bindings_in_public": false,
+  "new_private_facts_in_public": false
+}

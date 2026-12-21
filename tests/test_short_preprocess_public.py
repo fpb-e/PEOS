@@ -18,7 +18,7 @@ class ShortTests(unittest.TestCase):
     def test_01_normal_exactly_one_append_one_sync_no_readback(self):
         r=self.normal();self.assertEqual((r['status'],self.journal.append_count,len(self.store.sync_calls),self.store.readback_calls),('SYNC_ACKNOWLEDGED',1,1,0));self.assertEqual(r['work_result'],'BODY')
     def test_02_same_receipt_bold_prefix_and_row(self):
-        r=self.normal();row=json.loads(self.journal.path.read_text());self.assertIn('**USER_TURN_OBSERVED_AT_JST: '+row['observed_at_jst'],r['prefix']);self.assertEqual(row['observed_at_jst'],STAMP)
+        r=self.normal();row=json.loads(self.journal.path.read_text());self.assertTrue(r['prefix'].startswith(datetime.fromisoformat(r['response_started_at_jst']).strftime('**%Y-%m-%d %H:%M:%S JST**')));self.assertEqual(r['receipt'],row['observed_at_jst']);self.assertEqual(row['observed_at_jst'],STAMP)
     def test_03_empty_learning_delta_is_valid(self):
         self.normal();self.assertEqual(json.loads(self.journal.path.read_text())['learning_updates'],[])
     def test_04_original_typo_and_correction_are_separate_rows(self):
