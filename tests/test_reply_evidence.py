@@ -145,11 +145,11 @@ class EntryTests(unittest.TestCase):
 
 class ReviewTests(unittest.TestCase):
     def setUp(self):
-        self.plan=dict(revision='rev0.325',axis='APPLICATION',comparison='REVERSE',mode='COLD',
+        self.plan=dict(revision='rev0.326',axis='APPLICATION',comparison='REVERSE',mode='COLD',
                        evidence_class='LIVE_SINGLE_TURN',trials=[
                            dict(id=k,input=k,condition=k,allowed=[k],reject='other') for k in ('A','B')])
         self.digest=plan_digest(self.plan)
-        self.samples=[dict(id=k,input=k,revision='rev0.325',plan_sha256=self.digest,decision=k,
+        self.samples=[dict(id=k,input=k,revision='rev0.326',plan_sha256=self.digest,decision=k,
                            verdict='PASS',model='synthetic',environment='mock',conversation=k,
                            scope='FIVE_CANONS_ONLY',unseen_verified=True,isolated=True,
                            before_explanation=True,rubric_hidden=True,turn_id=k,applicable=True,

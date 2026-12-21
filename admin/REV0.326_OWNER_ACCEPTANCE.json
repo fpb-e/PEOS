@@ -1,0 +1,44 @@
+{
+  "acceptance_id": "PEOS_OWNER_ACCEPTANCE_rev0.326_20261222",
+  "revision": "rev0.326",
+  "status": "ACCEPTED_BY_OWNER",
+  "source_class": "OWNER_EXPLICIT_INSTRUCTION",
+  "basis": "OWNER_STANDING_INSTRUCTION_AND_CURRENT_SPECIFICATION_COMMAND",
+  "source_verbatim": "仕様化",
+  "standing_instruction_verbatim": "仕様化命令が出されたとき 自動で次のリビジョンにインクリメントして正本扱いして",
+  "revision_assignment": "NEXT_ACCEPTED_REVISION",
+  "request_id": "PEOS_REV0.326_20261222_064717125_SPECIFICATION",
+  "input_binding": "PRIVATE_BUILD_RECEIPT",
+  "authority": {
+    "current_canon": "rev0.326",
+    "accepted_baseline": "PEOS_GITHUB_PACKAGE_rev0.325.zip",
+    "detailed_reference": "rev0.326",
+    "authority_basis": "LATEST_EXPLICIT_FATHER_AUTHORITY",
+    "fallback_project": "擬似いーさんOS",
+    "fallback_authority": "PEOS正本指示",
+    "rev0_280": [
+      "REJECTED",
+      "TOMBSTONED",
+      "AUDIT_ONLY",
+      "BASELINE_PROHIBITED"
+    ]
+  },
+  "accepted_candidate_id": "PEOS_REV0.326_20261222",
+  "previous_accepted_revision": "rev0.325",
+  "previous_public_archive_sha256": "c3df3093f51a193d6939ed9551868c8230b088aaf7cb60d47c873ecd97c1df3b",
+  "five_canon_sha256": {
+    "prompt/PEOS_CURRENT_DESIGNDOC_JP.md": "fd2ae80d72961364e45155a0a0b608e4ea0ff9b0ad3d62082c8bd8b7cdc1dca8",
+    "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md": "0b7f9e75906f7104d10da5015d6129863b47bac9ba7f222a996687b8260e066c",
+    "prompt/PEOS_CURRENT_PAPER_JP.md": "9fa457b78cbbafe312ceed95ad2a614b85a34762a0e70589c9c133882ef5ed96",
+    "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md": "aee34f2dcf29bd598274f624f97506a2fa1a8f8cb69a72aeef47d8926d293fe6",
+    "prompt/PEOS_CURRENT_SPEC_JP.md": "7fe53ccb14ec8095aa9f3183faf3b5c60cd0070c4b173c3f104f162e44235ef5"
+  },
+  "rule_count": 444,
+  "live_model_acceptance": "NOT_PERFORMED",
+  "live_connections_created": false,
+  "native_memory_write_claimed": false,
+  "private_package_created": true,
+  "github_publication_performed": false,
+  "self_acceptance": false,
+  "request_fingerprint": "313f74de993871b2bbacde481823a94e84d9ddf169d839fab6c337f38ff6cf63"
+}
