@@ -5,7 +5,8 @@ The host supplies the current utterance separately from quotes/attachments.
 """
 from copy import deepcopy
 from pathlib import Path
-import re
+from peos_request import classify, resolve
+from peos_delivery import first_line
 
 import peos_clock_receipt as timing
 from peos_division_core import load_profile, surface_violations
@@ -14,7 +15,8 @@ from peos_response_policy import ANALYTIC_TASKS, ROLES, response_plan
 from peos_scoped_ledger import digest
 
 COMMON = (
-    'SPEC.RESTORE.GLOBAL_PEOS_RESPONSE_CORE', 'SPEC.CORRECTION.USER_OVERRIDE',
+    'SPEC.RESTORE.GLOBAL_PEOS_RESPONSE_CORE', 'SPEC.DEBATE.FAIRNESS_AND_SELF_CORRECTION',
+    'SPEC.HUMOR.CONTEXTUAL', 'SPEC.CORRECTION.USER_OVERRIDE',
     'SPEC.LEARNING.FATHER_STYLE_STRUCTURE', 'SPEC.STYLE.RESPONSE_DENSITY_HARD_GATE',
     'SPEC.REV315.CORE_002', 'SPEC.REV316.REL_001',
     'SPEC.QUOTE.SPEAKER_CONTEXT_SEPARATION', 'SPEC.OPSEC.MINIMUM_NECESSARY_DISCLOSURE',
@@ -22,21 +24,8 @@ COMMON = (
     'RUNTIME.MAGI.DELTA_ONLY', 'RUNTIME.PREPROCESS.PRE_FINAL_BARRIER',
     'RUNTIME.RESTORE.THIN_ADAPTER_GATE', 'DESIGN.HISTORY.MANAGEMENT_ASSET',
     'DESIGN.RESTORE.GLOBAL_CORE_THIN_ADAPTER', 'FIXTURE.STYLE.RESTORE_A_TO_J')
-KINDS = (
-    ('CHOICE', 'どちら|どっち|選ぶ|選択|比較'),
-    ('EVALUATION', '評価|妥当|正しい|どう思|賛成|判断|成功|本当'),
-    ('CONSULTATION', '相談|どうする|どうした|困った|どうすれ|どうしよ|すべき|おすすめ'),
-    ('ANALYSIS', '分析|理由|なぜ|何故|どうして|原因|仕組み|できる|作れる|特定|見分け'))
 FIELDS = {'role', 'basis', 'effect', 'request'}
 CHECKS = {'judgment', 'correction', 'speaker', 'disclosure', 'evidence', 'brevity'}
-
-
-def classify(question, fixed=None):
-    active = re.sub(r'「[^」]*」|『[^』]*』|(?m:^\s*>[^\n]*)', '', question)
-    brief = bool(re.search('一文|短く|簡潔|一言|ひとこと', active))
-    kind = fixed or next((k for k, pattern in KINDS if re.search(pattern, active)), 'ORDINARY')
-    reason = 'HOST_TYPED' if fixed else ('NO_DECISION_CUE' if kind == 'ORDINARY' else 'CURRENT_REQUEST')
-    return kind, brief, reason
 
 
 def canon_input(root, role, full):
@@ -88,7 +77,8 @@ def reviewed(context, reviewer, enabled):
 def prepare(root, runtime, snapshot, ticket, receipt, reviewer, *, full, review_enabled):
     role = runtime.coordinate
     rel = runtime.relationship_state
-    kind, brief, origin = classify(ticket['question'], ticket['task'])
+    decision = resolve(ticket['question'], ticket['task'])
+    kind, brief, origin = decision.kind, decision.brief, decision.kind_basis
     plan = response_plan(task_kind=kind, brief_requested=brief, relationship_state=rel,
                          namespace=runtime.namespace, coordinate=role)
     speaker = dict(self_reference='俺', address=runtime.boot_state.state['name'],
@@ -99,7 +89,8 @@ def prepare(root, runtime, snapshot, ticket, receipt, reviewer, *, full, review_
                    history=snapshot['history'], continuity=snapshot['continuity'],
                    history_status=snapshot['history_status'], past_actions='DATA_ONLY',
                    speaker=speaker, classification=origin, plan=dict(task_kind=kind,
-                   length=plan['length'], quality_floor=plan['quality_floor']),
+                   length=plan['length'], length_basis=decision.length_basis,
+                   quality_floor=plan['quality_floor']),
                    preprocessing={k:receipt[k] for k in ('local','sync','readback','ack')},
                    canon=canon_input(root, role, full))
     request['review'] = reviewed(request, reviewer, review_enabled)
@@ -139,17 +130,11 @@ def checked(context, reply, inspect):
 
 def generate(context, receipt, clock, generator, inspect):
     """All attempts reuse the committed turn. Raw output is never returned alone."""
-    status = {'VERIFIED':'同期・照合済み','ACK_ONLY':'同期応答あり・照合未確認',
-              'ALREADY_PRESENT':'既存記録を確認','CORE':'基本設定','PAUSED':'前処理停止',
-              'EXEMPT':'今回免除','MISMATCH':'再取得不一致'}.get(receipt['sync'])
-    status = status or ('ローカル記録・同期未確認' if receipt['local'] else '記録未実施')
-    if context['limits']:
-        status += '・三観点未確認'
     errors = []
     for attempt in range(2):
         payload = deepcopy(context)
         outcome = dict(preprocessing_receipt=receipt)
-        shown = timing.finish(outcome, clock)
+        timing.finish(outcome, clock)
         try:
             reply = generator(payload, tuple(errors))
             body = checked(context, reply, inspect)
@@ -159,12 +144,14 @@ def generate(context, receipt, clock, generator, inspect):
                           else 'RECHECK_REQUIRED')
     else:
         raise ValueError('candidate rejected after repair')
-    prefix = ('**'+shown+'**' if shown else '**時刻取得不能**')+'｜'+status
+    prefix = first_line(receipt, bool(context['limits']))
     outcome['prefix'] = prefix
     prepared = timing.compose(outcome, body)
     if prepared != prefix+'\n\n'+body:
         raise ValueError('incomplete envelope')
-    return dict(prepared_response=prepared, first_line=prefix,
+    return dict(prepared_response=prepared, first_line=prefix, _accepted_body=body,
+                body_sha256=digest(body.encode()), attempt=attempt+1, length=context['plan']['length'],
+                length_basis=context['plan']['length_basis'], turn_token=context['turn'],
                 prepared_sha256=digest(prepared.encode()), input_sha256=digest(context),
                 received_sha256=reply['received'], classification=context['classification'],
                 task=context['plan']['task_kind'], review=context['review']['state'],

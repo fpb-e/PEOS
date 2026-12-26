@@ -1,0 +1,22 @@
+{
+  "revision": "rev0.327",
+  "current_canon": "rev0.327",
+  "accepted_baseline": "rev0.326",
+  "publication_kind": "PUBLIC_FIVE_CANONS_AND_REFERENCE_TESTS",
+  "asset_commit": "ec6b61289c7497309689d6b75bc284c5e3831e74",
+  "asset_blob": "38a6c9840d08dd6eff3662baeb0d4b40f7ffea79",
+  "download_url": "https://raw.githubusercontent.com/fpb-e/PEOS/ec6b61289c7497309689d6b75bc284c5e3831e74/downloads/PEOS_GITHUB_PACKAGE_rev0.327.zip",
+  "zip_sha256": "e2bbc940c6d6726e691491a82e806f399347f36cc1148f11d6faaebdce1a1029",
+  "zip_bytes": 836585,
+  "package_reference_tests": 455,
+  "download_verification": {
+    "method": "GITHUB_CONTENTS_AT_IMMUTABLE_COMMIT",
+    "exact_bytes_match_delivered_zip": true,
+    "crc_ok": true
+  },
+  "raw_private_source_published": false,
+  "live_model_acceptance": "NOT_PERFORMED",
+  "publication_request": "WITH_SPECIFICATION",
+  "repository_reference_tests": 461,
+  "repository_tests_result": "PASS"
+}
