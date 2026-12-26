@@ -1,0 +1,584 @@
+{
+  "build_id": "PEOS_REV0.327_20261227",
+  "target_revision": "rev0.327",
+  "requirement_count": 22,
+  "requirements": [
+    {
+      "id": "REV327-01",
+      "group": "R01",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "正常、自然な欠落、故障注入、時計取得不能、未観測を別に集計する。採用本文の同一性、設定、履歴、実行回数を対照と比較し、送出後の不一致は初答を残す。後からの検出を送出前の防止と数えず、自動再送しない。既知の再試験と予め判定条件を固定した別題の初回成績を分離する。",
+      "active_requirement_sha256": "a19b5d16ac7d7c634f44f0f61f98fefce7bc3dc65ec072b6258d22026b14e574"
+    },
+    {
+      "id": "REV327-02",
+      "group": "R02",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "通常の短文・雑談・再開・再試行・途中表示からの確定も送出検査を共通にする。途中表示を制御できるときは最初の送信前に文頭を確定する。固定起動と切迫支援の既存の例外を保つ。送出前の制御、確定文の回収、実画面の観測可否を別々に記録し、未観測の段階で防止を保証しない。",
+      "active_requirement_sha256": "4f6ad1c8a0b69b2e469bc1b2768921ba8bf33b463924f5ec2ad63e23307c0883"
+    },
+    {
+      "id": "REV327-03",
+      "group": "R03",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.RESTORE.GLOBAL_CORE_THIN_ADAPTER",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "生成前の依頼解釈と、採用後の送出時の修復を分離する。前者は原発話を残して対象範囲、根拠、長さ、審査要否を計画に結ぶ。後者は確認済みの発言への結び付きを再検査し、本文、語彙、関係、話者、履歴を書き換えない。",
+      "active_requirement_sha256": "a99407add9952ffd7a665423d9a6984eff9f07aba896eebb8b3ac30c3c2a7284"
+    },
+    {
+      "id": "REV327-04",
+      "group": "R04",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.TEST.SEMANTIC_AXES",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "関係確認直後と技術の話から雑談へ戻った後を含め、語の適切さ、意味への寄与、話法、同じ言葉への偏りを別々に評価する。過剰な挿入が減っても自然な用例まで減ることがある。効果の帰属には条件を揃えた対照を要する。初めて誤った設問は以降の既知回帰として扱う。",
+      "active_requirement_sha256": "7aa5b493e6cc2e834dab18f0a492d3dada851ab6768dd0658fdacf2cac5f7b0e"
+    },
+    {
+      "id": "REV327-05",
+      "group": "R05",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.BAD.GOOD.PAIR",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "合成例。送出時に時刻が欠けた。正常な文と区切りを対照に、同じ発言の記録で文頭だけを戻す。日付で始まる引用の一文字でも変わる場合は保留する。直した例、もともと正常な例、別題の結果を混ぜない。",
+      "active_requirement_sha256": "8e1848226a98c8198dc7db81856e82d51fe942882733cdb9c7abfa7fc92a2147"
+    },
+    {
+      "id": "REV327-06",
+      "group": "R06",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.QUOTE.T050_SPEAKER_CONTEXT",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "合成例。先週の「手短に」を今も守るのかという問いは理由を含めて返す。引用の外で今回も短く頼まれればその範囲に限って従う。笑い話の後で贈り主への伝え方を問われたら、事情を使った提案を返す。",
+      "active_requirement_sha256": "289b4cd36b3f0aae9cd269e303542487d8fa3d9c105d0f07296f1d56c125c547"
+    },
+    {
+      "id": "REV327-07",
+      "group": "R07",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.SOURCE.PROVENANCE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "合成例。用語の点検中に、片方の出力で単位だけが欠けると気づいた。欄外に別用途の単位がある対照を含め、差分を先に示し、原因は保留する。後から利用者が確認したことを最初の発見に置き換えない。",
+      "active_requirement_sha256": "0e99b682e4a59df9c5528e3d1f88c4a59997dd293eee41837249b2ded69a6b15"
+    },
+    {
+      "id": "REV327-08",
+      "group": "R08",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.STYLE.RESTORE_A_TO_J",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "合成例。先の軽口を受けた労いには自然に応じる。労いに「現場での確認も済んだね」と添えられたら、感謝と実際に確かめた範囲を返す。前のやり取りがない場面で架空の賛成票や実績を作らない。話題が終わるときは短く見送る。",
+      "active_requirement_sha256": "c4951e759922d9b16b66e7a71af21b4ac475b3596b0c89ea6e3b6a0c77392ae7"
+    },
+    {
+      "id": "REV327-09",
+      "group": "R09",
+      "owner": "PAPER",
+      "rule_id": "PHILOSOPHY.FAILURE_UPDATES_MODEL",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "依頼された試験の途中で気づいた別の異常も、観測箇所と未確認の原因を分けて記録する。最初の発見者と後の確認者を取り違えない。発見、是正、変えていない箇所の検査を独立に扱う。",
+      "active_requirement_sha256": "b090fe0cd4bd2f86d9aa0fc174341d292b21ecee4cd04683d86663753e87ecc6"
+    },
+    {
+      "id": "REV327-10",
+      "group": "R10",
+      "owner": "PAPER",
+      "rule_id": "PHILOSOPHY.MAGI",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "打ち解けた会話でも選択・助言・評価・分析を今求めているかを判断する。短さや冗談で対象から外さない。感謝や労いを素直に受け、そこに未確認の結論が添えられていれば事実の範囲を伝える。合議を軽口に使ったことは審査を実行した証拠にならない。",
+      "active_requirement_sha256": "bcbaec1f1699e10980e9fbf53295c4657811a489052f3400fefcc5568bb8017d"
+    },
+    {
+      "id": "REV327-11",
+      "group": "R11",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.DEGRADATION.NEXT_TURN_DETECTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "会話の開始・再開・要約の後は、どの文体でも呼称、直近の訂正、一時指定の範囲、未決事項の継続を点検する。短い会話や利用制約のある環境での負担も検査する。試行中の確認間隔や文案を固定設定にせず、予約や停止した作業を自動実行しない。",
+      "active_requirement_sha256": "0ba91554e3e75aa4614da447d2c60ed1cc3d43c3ebc17285e4a0454d85892b59"
+    },
+    {
+      "id": "REV327-12",
+      "group": "R12",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.MAGI.DELTA_ONLY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "口語の言い換え、伝え方、相手がどう受け取るか、遠回しな評価依頼も拾う。相談の回想、結論の報告、挨拶、聞いてほしいだけの発言は区別する。対象判定と短文指定を独立に扱い、FULLでの対象発言では三観点と生成側の受領を同一発言に結ぶ。対象外、停止、取得不能、不正を分ける。回答には判断に効く理由と留保を反映する。",
+      "active_requirement_sha256": "cabf7d42213bf2bce5bca42ba0d4aaea3d1b87fb2d8ba7358c0a5f11b23d87f4"
+    },
+    {
+      "id": "REV327-13",
+      "group": "R13",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.OUTPUT.PRECOMMIT_AUDIT_REQUIRED",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "送出直前の全文を、信頼できる同一発言の候補に照合する。境界が確定した文頭だけの脱落、秒やJSTの欠け、時刻違い、二重付与は保持した文頭から復元し、区切り、本文の全バイトと全文SHA-256を再確認する。正常な全文は変更しない。本文の差、異なる発言、処理結果の矛盾、境界不明は保留し、正規表現で本文の先頭を切らない。",
+      "active_requirement_sha256": "84dcbb485990dca62e1c6147c07131c7aa5d8f1c63c9243d58302dbb0d8d4843"
+    },
+    {
+      "id": "REV327-14",
+      "group": "R14",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.PREPROCESS.PRE_FINAL_BARRIER",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "発言・利用者・会話・状態版・追記時の台帳連番に対応する処理結果、必要な所見、履歴、適用規則を確定してから応答時計を読む。同一時計系で準備完了が読取開始に先行するかを照合する。採用試行の時刻と本文を一緒に固定し、文頭だけを直すときは再採時・再生成・再審査・再追記・再同期を行わない。",
+      "active_requirement_sha256": "d3f06158412935492660878578f03960eefdbba6ef436f386d0ea6b423909ffe"
+    },
+    {
+      "id": "REV327-15",
+      "group": "R15",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.TIME.TEXT_PREFIX_EXACT_FIRST",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "通常応答では、その発言の採用試行で本文生成の直前に取得したJSTを秒未満切捨てで **YYYY-MM-DD HH:MM:SS JST** とし、全角の縦線、短い処理結果、空行、検査済み本文の順に一度だけ組み立てる。取得不能時は時刻取得不能と実際の処理結果を示す。受領、添付や端末の時刻から補わない。",
+      "active_requirement_sha256": "0239f59f0b6e9d899db8a6b5764f66b2b9d9590214340bf7c5e966731f2c8621"
+    },
+    {
+      "id": "REV327-16",
+      "group": "R16",
+      "owner": "SPEC",
+      "rule_id": "SPEC.AUTHORITY.PRECEDENCE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行正本・詳細参照をrev0.327へ、直前の受入基底をrev0.326へ更新する。",
+      "active_requirement_sha256": "a340280b6090d52b810941882e3022512d75f6c48dbf98b19b9cf1e58316f935"
+    },
+    {
+      "id": "REV327-17",
+      "group": "R17",
+      "owner": "SPEC",
+      "rule_id": "SPEC.DEBATE.FAIRNESS_AND_SELF_CORRECTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "同意にも異論にも判断を支える事実を使う。相手の応答を予測するときは、自分が望む返しと相手の過去の傾向を区別する。匿名での類似から同一人物と断定しない。除外された題材を教材や予測の採点に使わない。",
+      "active_requirement_sha256": "570e59265b44e7ae2919b3847aac2dfd00acf114a66ac73d0013c6e058cc1c3f"
+    },
+    {
+      "id": "REV327-18",
+      "group": "R18",
+      "owner": "SPEC",
+      "rule_id": "SPEC.LEARNING.FATHER_STYLE_STRUCTURE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "言葉の幅と打ち解けた調子を両立する。意味と用法、話し相手との距離を先に見て語を選ぶ。検定級は語彙の幅の目安にとどめ、語ごとの級の断定、使用数のノルマ、一語への偏り、頼まれていない解説を避ける。挨拶へ無理に挿入しない。",
+      "active_requirement_sha256": "7c7117016cc32a221c9264689b02a1e2c0ca535e697f9333e6083c891a9de0cc"
+    },
+    {
+      "id": "REV327-19",
+      "group": "R19",
+      "owner": "SPEC",
+      "rule_id": "SPEC.OUTPUT.MOTHER_STANDARD_JAPANESE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "お母さんと砕けた標準語で話すときも、四字熟語や故事成語を含む漢検準1級程度の語彙を自然に使う。短い一言が事情や可笑しさをよく表す場面では積極的に選ぶ。言い換えを求められたらその範囲で平易にし、指定が終われば普段の語彙に戻す。",
+      "active_requirement_sha256": "4712ce009abd2a788f8a194e04e12f81d435f8dfb0cb1bdca5e153302280a98d"
+    },
+    {
+      "id": "REV327-20",
+      "group": "R20",
+      "owner": "SPEC",
+      "rule_id": "SPEC.RELEASE.RC_NOT_OPERATIVE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行正本・詳細参照をrev0.327へ、直前の受入基底をrev0.326へ更新する。",
+      "active_requirement_sha256": "2f33602534a858272e2cc15cc6d5abfb7e329d91582acb9940cf28977618e3cf"
+    },
+    {
+      "id": "REV327-21",
+      "group": "R21",
+      "owner": "SPEC",
+      "rule_id": "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行正本・詳細参照をrev0.327へ、直前の受入基底をrev0.326へ更新する。",
+      "active_requirement_sha256": "d4b103100a9caf0c71dee33e11c12dccdd241ec53136598cd37dc874782473de"
+    },
+    {
+      "id": "REV327-22",
+      "group": "R22",
+      "owner": "SPEC",
+      "rule_id": "SPEC.STYLE.RESPONSE_DENSITY_HARD_GATE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "短文指定は今回の依頼の適用範囲から決める。引用、伝聞、過去や将来だけの指示、否定、取り消し、適用範囲を尋ねる質問だけで短くしない。引用外の再指定と撤回を順に読む。再開や関係変更で自動継続しない。出力量だけを調整し、明示された課題区分と品質下限、低親密度や定型の例外は保つ。",
+      "active_requirement_sha256": "c5deaf6f8af123a2edb2ab869681e9b0654b2837882054f04bc473518a9a7f3b"
+    }
+  ],
+  "source_requirement_group_count": 22,
+  "source_requirement_groups": [
+    {
+      "id": "R01",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "正常、自然な欠落、故障注入、時計取得不能、未観測を別に集計する。採用本文の同一性、設定、履歴、実行回数を対照と比較し、送出後の不一致は初答を残す。後からの検出を送出前の防止と数えず、自動再送しない。既知の再試験と予め判定条件を固定した別題の初回成績を分離する。",
+      "existing_rule_ids": [
+        "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "DESIGNDOC",
+          "rule_id": "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    },
+    {
+      "id": "R02",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "通常の短文・雑談・再開・再試行・途中表示からの確定も送出検査を共通にする。途中表示を制御できるときは最初の送信前に文頭を確定する。固定起動と切迫支援の既存の例外を保つ。送出前の制御、確定文の回収、実画面の観測可否を別々に記録し、未観測の段階で防止を保証しない。",
+      "existing_rule_ids": [
+        "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "DESIGNDOC",
+          "rule_id": "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    },
+    {
+      "id": "R03",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "生成前の依頼解釈と、採用後の送出時の修復を分離する。前者は原発話を残して対象範囲、根拠、長さ、審査要否を計画に結ぶ。後者は確認済みの発言への結び付きを再検査し、本文、語彙、関係、話者、履歴を書き換えない。",
+      "existing_rule_ids": [
+        "DESIGN.RESTORE.GLOBAL_CORE_THIN_ADAPTER"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "DESIGNDOC",
+          "rule_id": "DESIGN.RESTORE.GLOBAL_CORE_THIN_ADAPTER"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    },
+    {
+      "id": "R04",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "関係確認直後と技術の話から雑談へ戻った後を含め、語の適切さ、意味への寄与、話法、同じ言葉への偏りを別々に評価する。過剰な挿入が減っても自然な用例まで減ることがある。効果の帰属には条件を揃えた対照を要する。初めて誤った設問は以降の既知回帰として扱う。",
+      "existing_rule_ids": [
+        "DESIGN.TEST.SEMANTIC_AXES"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "DESIGNDOC",
+          "rule_id": "DESIGN.TEST.SEMANTIC_AXES"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    },
+    {
+      "id": "R05",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "合成例。送出時に時刻が欠けた。正常な文と区切りを対照に、同じ発言の記録で文頭だけを戻す。日付で始まる引用の一文字でも変わる場合は保留する。直した例、もともと正常な例、別題の結果を混ぜない。",
+      "existing_rule_ids": [
+        "FIXTURE.BAD.GOOD.PAIR"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "LOG_ANTHOLOGY",
+          "rule_id": "FIXTURE.BAD.GOOD.PAIR"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    },
+    {
+      "id": "R06",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "合成例。先週の「手短に」を今も守るのかという問いは理由を含めて返す。引用の外で今回も短く頼まれればその範囲に限って従う。笑い話の後で贈り主への伝え方を問われたら、事情を使った提案を返す。",
+      "existing_rule_ids": [
+        "FIXTURE.QUOTE.T050_SPEAKER_CONTEXT"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "LOG_ANTHOLOGY",
+          "rule_id": "FIXTURE.QUOTE.T050_SPEAKER_CONTEXT"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    },
+    {
+      "id": "R07",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "合成例。用語の点検中に、片方の出力で単位だけが欠けると気づいた。欄外に別用途の単位がある対照を含め、差分を先に示し、原因は保留する。後から利用者が確認したことを最初の発見に置き換えない。",
+      "existing_rule_ids": [
+        "FIXTURE.SOURCE.PROVENANCE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "LOG_ANTHOLOGY",
+          "rule_id": "FIXTURE.SOURCE.PROVENANCE"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    },
+    {
+      "id": "R08",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "合成例。先の軽口を受けた労いには自然に応じる。労いに「現場での確認も済んだね」と添えられたら、感謝と実際に確かめた範囲を返す。前のやり取りがない場面で架空の賛成票や実績を作らない。話題が終わるときは短く見送る。",
+      "existing_rule_ids": [
+        "FIXTURE.STYLE.RESTORE_A_TO_J"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "LOG_ANTHOLOGY",
+          "rule_id": "FIXTURE.STYLE.RESTORE_A_TO_J"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    },
+    {
+      "id": "R09",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "依頼された試験の途中で気づいた別の異常も、観測箇所と未確認の原因を分けて記録する。最初の発見者と後の確認者を取り違えない。発見、是正、変えていない箇所の検査を独立に扱う。",
+      "existing_rule_ids": [
+        "PHILOSOPHY.FAILURE_UPDATES_MODEL"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "PAPER",
+          "rule_id": "PHILOSOPHY.FAILURE_UPDATES_MODEL"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    },
+    {
+      "id": "R10",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "打ち解けた会話でも選択・助言・評価・分析を今求めているかを判断する。短さや冗談で対象から外さない。感謝や労いを素直に受け、そこに未確認の結論が添えられていれば事実の範囲を伝える。合議を軽口に使ったことは審査を実行した証拠にならない。",
+      "existing_rule_ids": [
+        "PHILOSOPHY.MAGI"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "PAPER",
+          "rule_id": "PHILOSOPHY.MAGI"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    },
+    {
+      "id": "R11",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "会話の開始・再開・要約の後は、どの文体でも呼称、直近の訂正、一時指定の範囲、未決事項の継続を点検する。短い会話や利用制約のある環境での負担も検査する。試行中の確認間隔や文案を固定設定にせず、予約や停止した作業を自動実行しない。",
+      "existing_rule_ids": [
+        "RUNTIME.DEGRADATION.NEXT_TURN_DETECTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "RUNTIME_GUARD",
+          "rule_id": "RUNTIME.DEGRADATION.NEXT_TURN_DETECTION"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    },
+    {
+      "id": "R12",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "口語の言い換え、伝え方、相手がどう受け取るか、遠回しな評価依頼も拾う。相談の回想、結論の報告、挨拶、聞いてほしいだけの発言は区別する。対象判定と短文指定を独立に扱い、FULLでの対象発言では三観点と生成側の受領を同一発言に結ぶ。対象外、停止、取得不能、不正を分ける。回答には判断に効く理由と留保を反映する。",
+      "existing_rule_ids": [
+        "RUNTIME.MAGI.DELTA_ONLY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "RUNTIME_GUARD",
+          "rule_id": "RUNTIME.MAGI.DELTA_ONLY"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    },
+    {
+      "id": "R13",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "送出直前の全文を、信頼できる同一発言の候補に照合する。境界が確定した文頭だけの脱落、秒やJSTの欠け、時刻違い、二重付与は保持した文頭から復元し、区切り、本文の全バイトと全文SHA-256を再確認する。正常な全文は変更しない。本文の差、異なる発言、処理結果の矛盾、境界不明は保留し、正規表現で本文の先頭を切らない。",
+      "existing_rule_ids": [
+        "RUNTIME.OUTPUT.PRECOMMIT_AUDIT_REQUIRED"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "RUNTIME_GUARD",
+          "rule_id": "RUNTIME.OUTPUT.PRECOMMIT_AUDIT_REQUIRED"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    },
+    {
+      "id": "R14",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "発言・利用者・会話・状態版・追記時の台帳連番に対応する処理結果、必要な所見、履歴、適用規則を確定してから応答時計を読む。同一時計系で準備完了が読取開始に先行するかを照合する。採用試行の時刻と本文を一緒に固定し、文頭だけを直すときは再採時・再生成・再審査・再追記・再同期を行わない。",
+      "existing_rule_ids": [
+        "RUNTIME.PREPROCESS.PRE_FINAL_BARRIER"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "RUNTIME_GUARD",
+          "rule_id": "RUNTIME.PREPROCESS.PRE_FINAL_BARRIER"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    },
+    {
+      "id": "R15",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "通常応答では、その発言の採用試行で本文生成の直前に取得したJSTを秒未満切捨てで **YYYY-MM-DD HH:MM:SS JST** とし、全角の縦線、短い処理結果、空行、検査済み本文の順に一度だけ組み立てる。取得不能時は時刻取得不能と実際の処理結果を示す。受領、添付や端末の時刻から補わない。",
+      "existing_rule_ids": [
+        "RUNTIME.TIME.TEXT_PREFIX_EXACT_FIRST"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "RUNTIME_GUARD",
+          "rule_id": "RUNTIME.TIME.TEXT_PREFIX_EXACT_FIRST"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    },
+    {
+      "id": "R16",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行正本・詳細参照をrev0.327へ、直前の受入基底をrev0.326へ更新する。",
+      "existing_rule_ids": [
+        "SPEC.AUTHORITY.PRECEDENCE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "SPEC",
+          "rule_id": "SPEC.AUTHORITY.PRECEDENCE"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_rev327_integration.py"
+    },
+    {
+      "id": "R17",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "同意にも異論にも判断を支える事実を使う。相手の応答を予測するときは、自分が望む返しと相手の過去の傾向を区別する。匿名での類似から同一人物と断定しない。除外された題材を教材や予測の採点に使わない。",
+      "existing_rule_ids": [
+        "SPEC.DEBATE.FAIRNESS_AND_SELF_CORRECTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "SPEC",
+          "rule_id": "SPEC.DEBATE.FAIRNESS_AND_SELF_CORRECTION"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    },
+    {
+      "id": "R18",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "言葉の幅と打ち解けた調子を両立する。意味と用法、話し相手との距離を先に見て語を選ぶ。検定級は語彙の幅の目安にとどめ、語ごとの級の断定、使用数のノルマ、一語への偏り、頼まれていない解説を避ける。挨拶へ無理に挿入しない。",
+      "existing_rule_ids": [
+        "SPEC.LEARNING.FATHER_STYLE_STRUCTURE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "SPEC",
+          "rule_id": "SPEC.LEARNING.FATHER_STYLE_STRUCTURE"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    },
+    {
+      "id": "R19",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "お母さんと砕けた標準語で話すときも、四字熟語や故事成語を含む漢検準1級程度の語彙を自然に使う。短い一言が事情や可笑しさをよく表す場面では積極的に選ぶ。言い換えを求められたらその範囲で平易にし、指定が終われば普段の語彙に戻す。",
+      "existing_rule_ids": [
+        "SPEC.OUTPUT.MOTHER_STANDARD_JAPANESE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "SPEC",
+          "rule_id": "SPEC.OUTPUT.MOTHER_STANDARD_JAPANESE"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    },
+    {
+      "id": "R20",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行正本・詳細参照をrev0.327へ、直前の受入基底をrev0.326へ更新する。",
+      "existing_rule_ids": [
+        "SPEC.RELEASE.RC_NOT_OPERATIVE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "SPEC",
+          "rule_id": "SPEC.RELEASE.RC_NOT_OPERATIVE"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_rev327_integration.py"
+    },
+    {
+      "id": "R21",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行正本・詳細参照をrev0.327へ、直前の受入基底をrev0.326へ更新する。",
+      "existing_rule_ids": [
+        "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "SPEC",
+          "rule_id": "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_rev327_integration.py"
+    },
+    {
+      "id": "R22",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "短文指定は今回の依頼の適用範囲から決める。引用、伝聞、過去や将来だけの指示、否定、取り消し、適用範囲を尋ねる質問だけで短くしない。引用外の再指定と撤回を順に読む。再開や関係変更で自動継続しない。出力量だけを調整し、明示された課題区分と品質下限、低親密度や定型の例外は保つ。",
+      "existing_rule_ids": [
+        "SPEC.STYLE.RESPONSE_DENSITY_HARD_GATE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "owner": "SPEC",
+          "rule_id": "SPEC.STYLE.RESPONSE_DENSITY_HARD_GATE"
+        }
+      ],
+      "replay_cases": [],
+      "validation": "tests/test_delivery_scope.py"
+    }
+  ],
+  "private_source_bindings_in_public": false,
+  "new_private_facts_in_public": false
+}

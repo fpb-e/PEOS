@@ -35,7 +35,7 @@ def finish(result,clock):
         if moment.utcoffset().total_seconds()!=32400:
             raise ValueError
         shown=moment.strftime('%Y-%m-%d %H:%M:%S JST')
-    except (AttributeError,TypeError,ValueError):
+    except (AttributeError, TypeError, ValueError, OverflowError):
         supplied=shown=None
     result['response_started_at_jst']=supplied
     if receipt:

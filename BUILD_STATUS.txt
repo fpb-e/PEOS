@@ -1,6 +1,6 @@
-rev0.326 ACCEPTED_BY_OWNER | baseline rev0.325 | 444 rules | 25 changed rules
+rev0.327 ACCEPTED_BY_OWNER | baseline rev0.326 | 444 rules | 22 changed rules
 121 inherited model scenarios. Independent live tests NOT_EXECUTED. GitHub public ZIP verified at immutable commit.
-PACKAGE_REFERENCE_TESTS: 436 PASS (0 errors, 0 failures, 0 skipped)
+PACKAGE_REFERENCE_TESTS: 455 PASS (0 errors, 0 failures, 0 skipped)
 CM-002: 38 synthetic cases included, 38 matched, 0 false passes, 0 exceptions.
 STATIC_UNIT: PASS
 STATIC_INTEGRATION: PASS

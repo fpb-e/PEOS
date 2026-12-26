@@ -16,6 +16,7 @@ from peos_affinity_policy import new_state
 from peos_clock_receipt import wall
 from peos_division_core import DivisionRuntime, load_profile
 from peos_generation import prepare, generate
+from peos_delivery import DeliveryHold, freeze, prepare_send
 from peos_reply_evidence import visible_reply
 from peos_scoped_ledger import commit, diagnose, digest, encode, latest
 
@@ -351,12 +352,63 @@ class Session:
             live['active']['receipt'] = receipt
             self.save(db,live)
 
-    def dispatch(self, tid, question, *, expected, generator, inspect, reviewer=None,
+    def _route(self, db, live, ticket, result, body, grants, route):
+        """Route is a pure final-frame transformation. No external sends under the lock."""
+        tid = ticket['tid']
+        r = result['receipt']
+        require(result['version'] == live['version'] and result['after'] == live['role'])
+        require(result['turn_token'] == digest([self.key, tid]))
+        require(not r.get('destination') or r['destination'] == asdict(self.binding))
+        if r['local']:
+            saved = db.execute('SELECT row FROM journal WHERE cid=? AND tid=?',
+                               (self.cid, tid)).fetchone()
+            require(saved and json.loads(saved[0])['ledger_seq'] == r['ledger_seq'])
+        limit = result['review'] in ('INVALID', 'DISABLED', 'UNAVAILABLE')
+        accepted = freeze(self.key, self.cid, tid, live['version'], r, body, limited=limit)
+        require(accepted.frame.text == result['prepared_response']
+                and accepted.sha256 == result['prepared_sha256']
+                and accepted.body_sha256 == result['body_sha256']
+                and accepted.frame.header == result['first_line']+'\n\n')
+        try:
+            outgoing = route(accepted.frame) if route is not None else accepted.frame
+            checked_text, outcome = prepare_send(accepted, outgoing)
+        except DeliveryHold as error:
+            # This state is retryable without repeating a single previous stage.
+            ticket.setdefault('blocked_frames', []).append(str(error))
+            ticket['held'] = dict(result=result, body=body, grants=sorted(grants))
+            self.save(db, live)
+            return dict(delivery='HELD', reason=str(error), emitted=False)
+        require(grants == self.grants() and result['sources'] == load_profile(self.root)['source_canon_sha256'])
+        result.update(delivery=outcome, prepared_response=checked_text,
+                      released_sha256=digest(checked_text.encode()), pre_send_checked=True,
+                      prior_holds=ticket.get('blocked_frames', []), final_observation='PENDING')
+        live['sent'][tid] = dict(report=deepcopy(result), topic=ticket['topic'], observed=None)
+        live['version'] += 1
+        live['active'] = None
+        if self.valid_history(live):
+            self.add(live, ticket['topic'], ticket['kind'], ticket['question'])
+        self.save(db, live)
+        return result
+
+    def dispatch(self, tid, question, *, expected, generator, inspect, reviewer=None, route=None,
                  topic='', kind='REQUEST', task=None, full=False, review_enabled=True):
         """One normal turn. Retry the same turn after a stale generation or restart."""
         observed = wall()
         if not self.begin(tid,question,topic,kind,task,expected,observed):
             return None
+        with self.transaction() as db:
+            live = self.load(db)
+            ticket = live['active']
+            if tid in live['sent']:
+                return None
+            held = ticket.get('held')
+            if held:
+                grants = self.grants()
+                if held['result']['version'] == live['version'] and sorted(grants) == held['grants']:
+                    return self._route(db, live, ticket, held['result'], held['body'], grants, route)
+                # Correction or permission change invalidates both body and derived review.
+                del ticket['held']
+                self.save(db, live)
         self.process(tid)
         for attempt in range(2):
             with self.transaction(readonly=True) as db:
@@ -383,13 +435,8 @@ class Session:
                 result.update(receipt=receipt, version=s['version'], before=a['before'], after=s['role'],
                               history_status=snapshot['history_status'], history_digest=digest(snapshot),
                               regenerated=bool(attempt), confirmed_sha256=None)
-                live['sent'][tid] = dict(report=deepcopy(result), topic=topic, observed=None)
-                live['version'] += 1
-                live['active'] = None
-                if self.valid_history(live):
-                    self.add(live,topic,kind,question)
-                self.save(db,live)
-                return result
+                body = result.pop('_accepted_body')
+                return self._route(db, live, live['active'], result, body, grants, route)
         raise ValueError('state changed during generation')
 
     def confirm(self, tid, final, *, displayed=None):
@@ -404,7 +451,8 @@ class Session:
             report = sent['report']
             r = report['receipt']
             sent['observed'] = final
-            report.update(confirmed_sha256=digest(final.encode()), confirmed_first_line=final.splitlines()[0],
+            report.update(final_observation='MATCH' if final==report['prepared_response'] else 'POST_SEND_MISMATCH',
+                          confirmed_sha256=digest(final.encode()), confirmed_first_line=final.splitlines()[0],
                           matched=final==report['prepared_response'],
                           actual_client_display='UNOBSERVED' if displayed is None
                           else 'MATCH' if displayed==final else 'DIFFERENT')
