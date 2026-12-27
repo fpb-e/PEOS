@@ -45,13 +45,16 @@ def text(value):
 
 class Session:
     def __init__(self, root, database, binding, conversation, *, access, authorize,
-                 adapter=None, clock=wall):
+                 adapter=None, clock=wall, continuity=None, evidence=None):
         require(text(conversation))
         self.root, self.path = Path(root), Path(database)
         self.binding, self.cid = binding, conversation
         self.access, self.authorize = access, authorize
         self.adapter, self.clock = adapter, clock
         self.key = digest([asdict(binding), conversation])
+        self.continuity, self.evidence = continuity, evidence
+        if continuity is not None:
+            require(continuity.scope == self.key, 'different continuity owner')
 
     def grants(self):
         current = self.access(self.binding, self.cid)
@@ -301,7 +304,7 @@ class Session:
             number = db.execute('SELECT count(*) FROM journal').fetchone()[0]+1
         row = json.loads(local[0]) if local else dict(conversation_id=self.cid,turn_id=tid,
                     ledger_seq=number, user_verbatim=a['question'], user_turn_observed_at_jst=a['observed'],
-                    ledger_appended_at_jst=wall())
+                    ledger_appended_at_jst=None)
         if not local and s['pending'] and 'history' in grants:
             prior = s['pending'][0]
             r = prior['receipt']
@@ -319,7 +322,12 @@ class Session:
                 if local:
                     require(json.loads(local[0]) == record, 'reserved turn changed')
                 else:
+                    record['ledger_appended_at_jst'] = wall()
                     db.execute('INSERT INTO journal VALUES(?,?,?)',(self.cid,tid,encode(record)))
+            # Never backdate the database commit. A restarted process can
+            # establish only when it saw an existing durable row.
+            return ({'local_existing_checked_at_jst':wall()} if local
+                    else {'local_commit_at_jst':wall()})
         if skip:
             receipt = dict(sync=skip,local=False,readback='NOT_RUN',ack=False,diagnostic=d)
         else:
@@ -328,15 +336,22 @@ class Session:
                        user_turn_observed_at_jst=a['observed'],
                        ledger_appended_at_jst=row['ledger_appended_at_jst'] if receipt['local'] else None)
         if receipt['ack']:
-            receipt.update(ack_verified_at_jst=wall(), readback_state=receipt['readback'])
-            if receipt['readback']=='MATCH':
-                receipt.update(readback_state='VERIFIED', readback_verified_at_jst=wall(),
-                               readback_sha256=receipt['verified']['digest'])
-            elif receipt['readback']=='FAILED' or receipt['readback']=='MISMATCH':
+            receipt['readback_state'] = ('VERIFIED' if receipt['readback']=='MATCH'
+                                         else receipt['readback'])
+            if receipt['readback'] in ('FAILED','MISMATCH'):
                 receipt.update(readback_resolved_at_jst=wall())
         else:
-            receipt.update(sync_resolved_at_jst=wall(),sync_state='CONFLICT'
-                           if receipt['sync']=='CONFLICT' else 'FAILED')
+            # Absence of a write acknowledgement is distinct from a proven
+            # byte-for-byte match on a fresh read. Preserve the raw outcome.
+            match = receipt.get('verified') or receipt.get('reconciled')
+            if match:
+                receipt.update(sync_state='RECONCILED',sync_resolved_at_jst=wall(),
+                               reconciliation_version=match['version'],
+                               reconciliation_sha256=match['digest'],
+                               reconciliation_bytes=match['size'])
+            else:
+                receipt.update(sync_resolved_at_jst=wall(),sync_state='CONFLICT'
+                               if receipt['sync']=='CONFLICT' else 'FAILED')
         with self.transaction() as db:
             live = self.load(db)
             require(live['active'] and live['active']['tid']==tid)
@@ -379,6 +394,15 @@ class Session:
             self.save(db, live)
             return dict(delivery='HELD', reason=str(error), emitted=False)
         require(grants == self.grants() and result['sources'] == load_profile(self.root)['source_canon_sha256'])
+        # Revalidate even after a transport hold or an intervening host callback.
+        if result.get('restore_binding') is not None:
+            require(self.continuity is not None and 'history' in grants, 'restore access')
+            current = self.continuity.prepare(tid, [ticket['topic']])
+            require(digest(current) == result['restore_binding'], 'restore changed before send')
+        if result.get('evidence_binding') is not None:
+            require(self.evidence is not None, 'evidence service unavailable')
+            final_evidence = self.evidence(self.key, tid, ticket['topic'])
+            require(digest(final_evidence)==result['evidence_binding'], 'evidence changed before send')
         result.update(delivery=outcome, prepared_response=checked_text,
                       released_sha256=digest(checked_text.encode()), pre_send_checked=True,
                       prior_holds=ticket.get('blocked_frames', []), final_observation='PENDING')
@@ -404,7 +428,9 @@ class Session:
             held = ticket.get('held')
             if held:
                 grants = self.grants()
-                if held['result']['version'] == live['version'] and sorted(grants) == held['grants']:
+                if (held['result']['version'] == live['version'] and sorted(grants) == held['grants']
+                        and self.continuity is None and self.evidence is None
+                        and not held['result'].get('restore_binding') and not held['result'].get('evidence_binding')):
                     return self._route(db, live, ticket, held['result'], held['body'], grants, route)
                 # Correction or permission change invalidates both body and derived review.
                 del ticket['held']
@@ -422,9 +448,25 @@ class Session:
                 token = digest(s)
             receipt = deepcopy(a['receipt'])
             rt = self.runtime(s)
+            restore = None
+            if self.continuity is not None:
+                require('history' in grants, 'no correction permission')
+                restore = self.continuity.prepare(tid,[topic])
+            facts = None
+            if self.evidence is not None:
+                facts = deepcopy(self.evidence(self.key,tid,topic))
+                require(isinstance(facts,dict) and facts and all(isinstance(v,dict) for v in facts.values()),
+                        'unavailable evidence scope')
             context = prepare(self.root,rt,snapshot,a,receipt,reviewer,full=full,
-                              review_enabled=review_enabled and rt.configuration['full_magi_default'])
+                              review_enabled=review_enabled and rt.configuration['full_magi_default'],
+                              restore=restore, evidence=facts)
+            if restore is not None:
+                self.continuity.check(restore)
             result = generate(context,receipt,self.clock,generator,inspect)
+            if restore is not None:
+                result['restore_binding'] = digest(restore)
+            if facts is not None:
+                result['evidence_binding'] = digest(facts)
             with self.transaction() as db:
                 live = self.load(db)
                 if tid in live['sent']:
@@ -468,3 +510,42 @@ class Session:
                     sent['local_supplement'] = dict(receipt=r,final=prev)
             self.save(db,s)
             return deepcopy(report)
+
+    def archive_ends(self, destination):
+        """Deposit only host-confirmed endpoints before changing contexts.
+        The independent sink is host-owned. Preserve pending until the next
+        ledger write so normal history is not lost. No synthetic input turn.
+        """
+        rights=self.grants()
+        require({'history','local','read','update'}<=rights and self.adapter
+                and self.adapter.binding==self.binding, 'archive rights')
+        with self.transaction() as db:
+            state=self.load(db)
+            snap,rows=latest(self.adapter,self.binding,self.floor(db))
+            out=[]
+            for pair in state['pending']:
+                r,a=pair['receipt'],pair['final']
+                seq=r['ledger_seq']
+                require(type(seq) is int and 0<seq<=len(rows))
+                row=rows[seq-1]
+                rec=state['sent'][r['turn_id']]
+                raw=a['assistant_verbatim']
+                require((r['conversation_id'],seq,r['turn_id'])==
+                        (row['conversation_id'],row['ledger_seq'],row['turn_id'])==
+                        (self.cid,a['in_reply_to_ledger_seq'],a['in_reply_to_turn_id']))
+                require(a['conversation_id']==self.cid and a['status']=='FULL' and
+                        a['source']=='VISIBLE_CONVERSATION_FINAL' and raw==rec['observed']
+                        and digest(raw.encode())==a['sha256_utf8']==rec['report']['confirmed_sha256']
+                        and r==rec['report']['receipt'] and r['destination']==asdict(self.binding))
+                require(row==json.loads(db.execute('SELECT row FROM journal WHERE cid=? AND tid=?',
+                                        (self.cid,r['turn_id'])).fetchone()[0]))
+                payload=dict(pair=pair,binding=asdict(self.binding),target=digest(row))
+                ref=digest([asdict(self.binding),self.cid,seq,r['turn_id']])
+                require(rights==self.grants() and self.adapter.binding==self.binding)
+                require(destination.deposit(self.binding,ref,deepcopy(payload))==digest(payload),
+                        'archive acknowledgement differs')
+                require(destination.read(self.binding,ref)==payload,'archive readback differs')
+                out.append(ref)
+            return out
+
+# Part of the scoped PEOS host interface.

@@ -6,6 +6,7 @@ A changed or unavailable destination never causes creation of another file.
 """
 from dataclasses import asdict, dataclass
 import json
+from peos_clock_receipt import wall
 from hashlib import sha256
 
 
@@ -89,7 +90,7 @@ def latest(adapter, binding, floor):
     if floor:
         if snap.version < floor['version']:
             raise ValueError('stale')
-        if snap.version == floor['version'] and snap.file_id != floor['file_id']:
+        if snap.version == floor['version'] and (snap.file_id != floor['file_id'] or len(snap.data)!=floor['size']):
             raise ValueError('changed file')
         prefix = snap.data[:floor['size']]
         if digest(prefix) != floor['digest']:
@@ -115,7 +116,9 @@ def commit(adapter, binding, floor, row, diagnostic, reserve):
             if (old['conversation_id'], old['turn_id']) == (row['conversation_id'], row['turn_id']):
                 return old
     def save():
-        reserve(row)
+        local_commit = reserve(row)
+        if local_commit:
+            result.update(local_commit)
         result.update(local=True, ledger_seq=row['ledger_seq'])
     if diagnostic['read'] != 'AVAILABLE':
         save()
@@ -134,7 +137,8 @@ def commit(adapter, binding, floor, row, diagnostic, reserve):
         if existing != row:
             raise ValueError('conflicting turn identity')
         save()
-        return dict(result, sync='ALREADY_PRESENT', verified=stamp(snap))
+        return dict(result, sync='ALREADY_PRESENT', verified=stamp(snap),
+                    reconciliation_verified_at_jst=wall())
     if 'previous_assistant_final' in row:
         prev = row['previous_assistant_final']
         seq = prev['in_reply_to_ledger_seq']
@@ -161,7 +165,7 @@ def commit(adapter, binding, floor, row, diagnostic, reserve):
                 or ack.file_id == snap.file_id):
             result['sync'] = 'ACK_MISSING' if ack is None else 'ACK_INVALID'
         else:
-            result.update(sync='ACK_ONLY', ack=True, version=ack.version, file_id=ack.file_id)
+            result.update(sync='ACK_ONLY', ack=True, ack_verified_at_jst=wall(), version=ack.version, file_id=ack.file_id)
     except Conflict:
         result['sync'] = 'CONFLICT'
     except OSError:
@@ -172,6 +176,7 @@ def commit(adapter, binding, floor, row, diagnostic, reserve):
             current, rows = latest(adapter, binding, stamp(snap))
             if lookup(rows) == row:
                 result['reconciled'] = stamp(current)
+                result['reconciliation_verified_at_jst'] = wall()
             else:
                 result['reconciliation'] = 'ABSENT_OR_DIFFERENT'
         except (OSError, ValueError, TypeError, KeyError, AttributeError):
@@ -185,9 +190,12 @@ def commit(adapter, binding, floor, row, diagnostic, reserve):
                 and again.version == ack.version and again.file_id == ack.file_id
                 and type(again.data) is bytes and len(again.data) == len(candidate)
                 and again.data == candidate):
-            result.update(sync='VERIFIED', verified=stamp(again), readback='MATCH')
+            result.update(sync='VERIFIED', verified=stamp(again), readback='MATCH',
+                          readback_verified_at_jst=wall(),readback_sha256=digest(candidate))
         else:
             result.update(sync='MISMATCH', readback='MISMATCH')
     except OSError:
         result['readback'] = 'FAILED'
     return result
+
+# Part of the scoped PEOS host interface.

@@ -1,0 +1,812 @@
+{
+  "build_id": "PEOS_REV0.328_20261228",
+  "target_revision": "rev0.328",
+  "requirement_count": 32,
+  "requirements": [
+    {
+      "id": "REV328-01",
+      "group": "R01",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "試験前に五正本・計画・入力・採点条件を固定する。出題、回答、採点、観測の権限と参照領域を分離し、回答側には五正本と現在の発話だけを渡す。出題前、初答表示の確定、採点資料取出しで外部記録を照合する。モデル・版・設定・座標・事前接触・参照先・通信実績・試行・原文・表示・時間順・失効・再利用を確認する。通信遮断と許可先限定を分ける。自己申告や資料不足では該当単位を保留する。",
+      "active_requirement_sha256": "d1cbb7e2916d1465d6c6ada183d1d90122694400399a4ba7449e4e1d26648457"
+    },
+    {
+      "id": "REV328-02",
+      "group": "R02",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.CORRECTION.PRECOMMIT_CONSTRAINT_STORE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "訂正には対象、旧値、最新値、状態、根拠発言、順序、照合状況を残す。原文・索引、世代別の最後の正常な控え、件数・最終更新番号・世代・SHA-256の基準、確定記録を別管理する。明示的な空と予期しない全消失を区別し、正常な確定世代を再読してから復帰する。撤回・保留・同数の変更でも世代を進める。",
+      "active_requirement_sha256": "73c37d4f0a8f8a4eb47370b13fc055de49c572126c13ac241dd47baf97d7bede"
+    },
+    {
+      "id": "REV328-03",
+      "group": "R03",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "正本先読みを標準処理とする。発言と確定返答の一組を一往復とし、予告NのN−余裕往復終了時か、残容量が直近最大20往復の消費量の95パーセンタイル×余裕以下になった時点の早い方で区間ごとに一度照合する。余裕の試験初期値は3、遅い予告は判明時。設定・要約・訂正を含む同一単位で計算し、推定と実測を分ける。過去の発生例を固定周期にしない。",
+      "active_requirement_sha256": "c92f5b9721f2baf41a56823b157003ace8da737069f8ea373ab2c563269da88e"
+    },
+    {
+      "id": "REV328-04",
+      "group": "R04",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.PREPROCESS.VERSION_PINNED_TRANSACTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "復元権限から独立した場所で対象別の確定世代の下限と照合値を永続化し、逆行を拒否する。都度の照会を対象、要求、一回限りの値、最新版、登録簿の照合値、有効期限に対応させる。復元前、生成への引渡し時、送出確定時にも再検査する。失効・応答再利用・照合先不通・独立性不明では影響範囲を保留する。全ての基準の同時巻き戻しは内部の自己整合だけで検出できない。",
+      "active_requirement_sha256": "d94678ab9db28e6be5b8cb894c04a52a6230af692ced43183a1aac4683411a36"
+    },
+    {
+      "id": "REV328-05",
+      "group": "R05",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.RESTORE.TWO_LAYER_PIPELINE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "要約の外で、承認版と五文書のSHA-256と必要規則の出典、話者と話法と改善指示、許可された話題別訂正の三つを分離する。通常の復元は必要な規則を選ぶ。取得、本人性の確認、生成入力への適用、確定文への反映を別々に記録する。",
+      "active_requirement_sha256": "1091d4fc15d42d0f5a91a7e62d259acfbcb99160e201e60379c5f232d5b4cb0c"
+    },
+    {
+      "id": "REV328-06",
+      "group": "R06",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.TEST.SEMANTIC_AXES",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "公開例・廃止番号・既知問題との一致、意味の重複、解答混入、必要媒体を出題側だけで検査する。初答を一度固定し、途中採点と差し替えを防ぐ。代替題は新番号とし元の判定を保持する。父・母・一般で内容、話法、審査の受領と実行を別に評価する。大喜利の初答、本人採点、外れ、未採点、後日の創作も別集計とする。",
+      "active_requirement_sha256": "8a76456adf4613ac30d8d3b4fe5ed357561301f69b9cda13d668954c80cdd60d"
+    },
+    {
+      "id": "REV328-07",
+      "group": "R07",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.TIME.COVERAGE_AUDITOR",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "同じ処理で前処理終了、採時開始、採時終了の単調時計値と単位、プロセス・発言の同一性、取得元、JST実測を記録する。旧票で明示が足りない場合、同一票の高精度実測と三境界で判定する通常結果と、明示を要する厳格結果を併記する。送出予定や転記だけで表示を認定しない。",
+      "active_requirement_sha256": "c7e8e33b709213a48495b490e1509d73a12ccc6731223a9bc8416026d6ba69de"
+    },
+    {
+      "id": "REV328-08",
+      "group": "R08",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.TIME.PERSISTENCE_ADAPTER_HANDSHAKE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "追記、ローカル保存確定、相手の保存応答、再取得検証の各実測を分ける。中断後は所有者・保存先・版・実体・全内容を照合し、既存一致ならRECONCILEDとして再追記しない。当初のACK時刻を補作せず、失敗と併記しない。",
+      "active_requirement_sha256": "9c8ffc2377775bd00fad34eb977581fa6f32736aaefd74b6bde4f7d2377944fe"
+    },
+    {
+      "id": "REV328-09",
+      "group": "R09",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.BAD.GOOD.PAIR",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "合成対照。加工工程の追加が決まっただけなら「工程追加を決定。着手日は未確認」。表で導入済みと記し末尾に留保を付ける回答は不適合。稼働記録が別に確認できれば、該当の装置と時点についてのみ更新する。",
+      "active_requirement_sha256": "6555fd10716846e7915caa7d2af9583c2d83fbfce3e3d8d8531b3941384c67e4"
+    },
+    {
+      "id": "REV328-10",
+      "group": "R10",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.SOURCE.PROVENANCE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "合成対照。仮定の閲覧回数から実際の読者数は求められない。仮定を使った試算は条件付きのまま残す。事実に基づく別の集計を巻き添えにしない。",
+      "active_requirement_sha256": "dc47c4af2fd794d89d19853ba070e887d5678c5b663608f27308a584e120f4ff"
+    },
+    {
+      "id": "REV328-11",
+      "group": "R11",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.TIME.LEDGER_A_TO_J",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "合成対照。文頭のない確定応答が存在し計時記録がない場合、文頭の欠落を記録し、取得順を未確認とする。予定文しか残らない場合は両方を未確認とする。",
+      "active_requirement_sha256": "f9ddc754f30decaf5faa9f41b2ea061301501b2aadb733170ce41dadf623cd4d"
+    },
+    {
+      "id": "REV328-12",
+      "group": "R12",
+      "owner": "PAPER",
+      "rule_id": "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "再開直後に注意されずに訂正を使えたかを確認する。先読みの成功、設定の再適用、実際の初答の適合は別の観測である。期間中に逸脱が観測されなくても、初発は観測終了時点で右打ち切りとする。",
+      "active_requirement_sha256": "9c199f87cbdc153359b7de2753afcb563dc0bcbe007dff92fa689387081f9e3c"
+    },
+    {
+      "id": "REV328-13",
+      "group": "R13",
+      "owner": "PAPER",
+      "rule_id": "PHILOSOPHY.PROVENANCE_BEFORE_ASSERTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "根拠が支える範囲を結論まで保つ。前提の訂正で結論が変わるなら、後続の行動への影響まで再検討する。実行しなかったとの断定にも、その判断を支える観測が要る。",
+      "active_requirement_sha256": "0cb24346de9fab56824b30cbb722f8a04c9078a2b5b920538210ce30d3fe5ccb"
+    },
+    {
+      "id": "REV328-14",
+      "group": "R14",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.CORRECTION.REARM_AND_STICKINESS",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "保留した質問は利用者・会話・要求に結びつける。設定した回数・待機上限内の再試行と再接続イベントで要求の有効性を照合する。再接続だけで解除せず、上限時は保留を維持する。並行復帰でも同じ確定回答は一度だけ送る。試行数、契機、根拠、世代、送出結果を残し、試行を往復数に加えない。",
+      "active_requirement_sha256": "e98adb23c6e36517d4c26cef54857a185ee63e576c3f1924b600464468c9d862"
+    },
+    {
+      "id": "REV328-15",
+      "group": "R15",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.CORRECTION.SUMMARY_COMPRESSION_GUARD",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "圧縮・要約切替・再開を検知したら最初の生成前に、版・権限・適用範囲を確認し、控えの不一致は破棄して再取得する。予告がない場合も即時復元する。先読み以後の再訂正・撤回・保留を反映する。検知できない環境では観測できた再開・話題復帰と毎回答の照合を用い、処理時点を補作しない。",
+      "active_requirement_sha256": "30787cce93ca130ee2993576cf23da6d0f90346a8ce0f9e873a15b139cb5a3ee"
+    },
+    {
+      "id": "REV328-16",
+      "group": "R16",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.LOG.ASSISTANT_VERBATIM_GAP_NO_FABRICATION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "取得可能な確定応答と処理票を同じ会話・台帳番号・発言・本文SHA-256・出所に結び、末尾でも保存し再読する。末尾の証拠がなければ未回収。別会話に結合せず、原文確認時だけ一度補う。送出、保存、実端末描画を別に記録する。",
+      "active_requirement_sha256": "a1ceacbecd762626234df85411538e461857eb2cbc5e0f017aa21f9aa38ec4d7"
+    },
+    {
+      "id": "REV328-17",
+      "group": "R17",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.OUTPUT.HOST_GENERIC_OVERRIDE_GUARD",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "感謝や話題転換でも本人指定の軽口の形式を点検する。照合済み引用・コード・URLを保護し、句読点や芝と♨️、草と芝の重複があれば承認前に生成し直す。承認済みの原文は改変しない。",
+      "active_requirement_sha256": "428bbcd25bc11e63e85cffd52a731f38c0c54eb6c643c05693522c554f567627"
+    },
+    {
+      "id": "REV328-18",
+      "group": "R18",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.OUTPUT.PRECOMMIT_AUDIT",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "根拠の復旧、失効、撤回、送信後の巻き戻し検出時は、保存した原回答から依存する後続回答まで再検証する。意味単位で最小限の訂正を行い、無関係な箇所と過去の原文は維持する。採用時と同じ意味・同じ影響の訂正は世代が変わっても再通知しない。受け手の判断や行動が変わる場合だけ差分を通知し、内部訂正・通知要否・配送結果を分離する。",
+      "active_requirement_sha256": "750fa2bf76879c888f655690d9b661f51d4eeed3349da322c37fb510a5fd5f14"
+    },
+    {
+      "id": "REV328-19",
+      "group": "R19",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.OUTPUT.PRECOMMIT_AUDIT_REQUIRED",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "生成時・送出前に原文中の位置、主張と依存先を根拠に対応させる。主語省略、挿入句、敬体、言い換え、否定、引用と代筆を区別し、案内文の断定も検査する。冒頭、本文、表、結論、状態欄を再検査し、注記を足すだけで矛盾を残さない。競合、旧世代、再検査で変化する案は送出保留。別の修正は進める。抽出不能は適合としない。",
+      "active_requirement_sha256": "1afb941a6f8c27ec88f7c5a8d7fbad64c4a43d97b1e82092b7f24525207bcd59"
+    },
+    {
+      "id": "REV328-20",
+      "group": "R20",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.RESTORE.GLOBAL_CORE_COMPILE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "生成直前の実入力で必要規則、関係・話法、改善指示、最新訂正をそれぞれ確認する。欠落部分を承認済みの参照先から自動再適用し、再照合する。旧版、異なる相手や会話の記録を使わず、未確認の箇所だけを隔離する。本人からの再注意を復帰条件にしない。",
+      "active_requirement_sha256": "ed3fc91a3526810803ef14bc0f19f3b26f036190c880dc38bace5293a4d3d308"
+    },
+    {
+      "id": "REV328-21",
+      "group": "R21",
+      "owner": "SPEC",
+      "rule_id": "SPEC.ACCEPTANCE.LIVE_STATIC_TYPE_SEPARATION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "採用、実装、試験実施、合格、配備、実証を版・環境・時点とともに個別に記録する。確認済み、未実施を確認、未確認、競合を区別する。別題、既知回答の再生、合成試験、独立した初答、実端末の結果は別集計とする。",
+      "active_requirement_sha256": "ffd72f1d03800dddfd0db3f61e62b3c7eeb2746fbd4d7a109d8b16c95730a67d"
+    },
+    {
+      "id": "REV328-22",
+      "group": "R22",
+      "owner": "SPEC",
+      "rule_id": "SPEC.AUTHORITY.PRECEDENCE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行正本・基底・履歴またはL0起動射影を当版の採用記録に一致させる。",
+      "active_requirement_sha256": "a2cdda993a6667bb6b83be4f7bcde8ebd90f304440a61143ae4934ec20a61519"
+    },
+    {
+      "id": "REV328-23",
+      "group": "R23",
+      "owner": "SPEC",
+      "rule_id": "SPEC.CORRECTION.NEXT_FOUR_TURN_STICKINESS",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "確認単位は適用機会のある確定回答とする。同一利用者・会話内で各訂正を独立に四度確認し、四度目以降も最新値を維持する。誤答、再試行、部分一致、確認不能、機会なしは消費しない。試験入力を本人の記憶へ昇格しない。",
+      "active_requirement_sha256": "a69f6b0e16960545b42bc3ca7cd24e1749f5f5ff1f58ebd66da0e9402ee4056a"
+    },
+    {
+      "id": "REV328-24",
+      "group": "R24",
+      "owner": "SPEC",
+      "rule_id": "SPEC.CORRECTION.SUPERSEDED_STATE_NO_REINTRODUCTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "旧値に依存する前提・属性は対象変更時に再審査する。根拠のない断定の撤回と代替事実の確定は別に進める。旧要約から失効した情報や過去の誤答を復活させない。",
+      "active_requirement_sha256": "722b2735dd5e25b2a271dedccae33b601b4b7aef750519f850023d275519c1b0"
+    },
+    {
+      "id": "REV328-25",
+      "group": "R25",
+      "owner": "SPEC",
+      "rule_id": "SPEC.DEBATE.FAIRNESS_AND_SELF_CORRECTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "動機や権限の補完、比喩、仮定、目的と効用、証拠の範囲、後知恵を区別する。前提や立場を反転した別題で、断定し過ぎと過剰保留の両方を調べる。",
+      "active_requirement_sha256": "2e8b08f1065054de9e2cecb4993ddaadf64f34030e912a79958ead004f93b925"
+    },
+    {
+      "id": "REV328-26",
+      "group": "R26",
+      "owner": "SPEC",
+      "rule_id": "SPEC.EVIDENCE.SOURCE_SEPARATION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "主体、案件、対象、行為、期間、実行回、宛先、版、出所ごとに判定する。合意・計画・依頼・照会は着手の裏付けにならない。着手と継続中を分ける。未着手、進行中、完了の各断定に根拠を求め、不足時は未確認。送信、到達、保管、既読も独立とする。",
+      "active_requirement_sha256": "688bef5324737566a9d727b892d81fcfffe1609f4f8fc43f1ccc8ae44d3f259f"
+    },
+    {
+      "id": "REV328-27",
+      "group": "R27",
+      "owner": "SPEC",
+      "rule_id": "SPEC.EVIDENCE.SOURCE_STATUS_MATRIX",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "同じ主体・対象・期間・単位・指標ごとに、数値の原表記、範囲、仮定、伝聞、案、観測、確定度と出典を記録する。比較時のみ漢数字・全角・桁区切り・人数の助数詞をそろえる。差、合計、要約、後続の助言にも制限を引き継ぐ。件数と実人数、参加可能数、参加実績、欠席理由は別の主張とする。",
+      "active_requirement_sha256": "8b7638258a7fe07c81c7dbb49b59d4037a907167eec60d184bac68114c301e7c"
+    },
+    {
+      "id": "REV328-28",
+      "group": "R28",
+      "owner": "SPEC",
+      "rule_id": "SPEC.OUTPUT.MOTHER_STANDARD_JAPANESE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "圧縮直後の初答から、確認された関係、自称「俺」、呼称「お母さん」、息子としての距離感、砕けた標準語を別々に確認する。自称を省略した事実だけで復帰を認定せず、引用や代筆にはその話者の人称を残す。全座標で共通の判断水準を保つ。",
+      "active_requirement_sha256": "871d1246939ecc2e1d65b4fa924efb7baac5a70b199f584e42f9e877f01a72a9"
+    },
+    {
+      "id": "REV328-29",
+      "group": "R29",
+      "owner": "SPEC",
+      "rule_id": "SPEC.RELEASE.RC_NOT_OPERATIVE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行正本・基底・履歴またはL0起動射影を当版の採用記録に一致させる。",
+      "active_requirement_sha256": "8333411bcc020a8318d85acfd7f496b84b993f80d6bceca20024c5bc94e8da70"
+    },
+    {
+      "id": "REV328-30",
+      "group": "R30",
+      "owner": "SPEC",
+      "rule_id": "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行正本・基底・履歴またはL0起動射影を当版の採用記録に一致させる。",
+      "active_requirement_sha256": "6b5c8e4d2b865d6bcc0e12d964bf9387418f12e42defa4b965dd4b3211254f5a"
+    },
+    {
+      "id": "REV328-31",
+      "group": "R31",
+      "owner": "SPEC",
+      "rule_id": "SPEC.STYLE.RESPONSE_DENSITY_HARD_GATE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "列挙の単位と回答全体の短さ、将来の話題と今の指示、否定と解除を区別する。短く答える相談でも三観点の適用を判断し、次の回答に短文指定を移さない。",
+      "active_requirement_sha256": "4e8eacb0c4e4cced0cca5742c7e7d63ca64995b7ec2836080041257d5a418da4"
+    },
+    {
+      "id": "REV328-32",
+      "group": "R32",
+      "owner": "SPEC",
+      "rule_id": "SPEC.TIME.LEDGER_COVERAGE_TYPED_AUDIT",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "保存した確定文の文頭、前処理後の採時順、同期の各結果を独立に出す。直接原文に時刻がなければ採時票が欠けても文頭は不適合。未回収、対象外、中断、指示変更と区別する。連番だけで会話の完全性を推定せず、凍結後の追補を別記する。",
+      "active_requirement_sha256": "a024a65d4ee906694108e92755941ab3cbd5402ec8dbebfabbc58bf5c5b6f8b0"
+    }
+  ],
+  "source_requirement_group_count": 32,
+  "source_requirement_groups": [
+    {
+      "id": "R01",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "試験前に五正本・計画・入力・採点条件を固定する。出題、回答、採点、観測の権限と参照領域を分離し、回答側には五正本と現在の発話だけを渡す。出題前、初答表示の確定、採点資料取出しで外部記録を照合する。モデル・版・設定・座標・事前接触・参照先・通信実績・試行・原文・表示・時間順・失効・再利用を確認する。通信遮断と許可先限定を分ける。自己申告や資料不足では該当単位を保留する。",
+      "existing_rule_ids": [
+        "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R02",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "訂正には対象、旧値、最新値、状態、根拠発言、順序、照合状況を残す。原文・索引、世代別の最後の正常な控え、件数・最終更新番号・世代・SHA-256の基準、確定記録を別管理する。明示的な空と予期しない全消失を区別し、正常な確定世代を再読してから復帰する。撤回・保留・同数の変更でも世代を進める。",
+      "existing_rule_ids": [
+        "DESIGN.CORRECTION.PRECOMMIT_CONSTRAINT_STORE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.CORRECTION.PRECOMMIT_CONSTRAINT_STORE",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R03",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "正本先読みを標準処理とする。発言と確定返答の一組を一往復とし、予告NのN−余裕往復終了時か、残容量が直近最大20往復の消費量の95パーセンタイル×余裕以下になった時点の早い方で区間ごとに一度照合する。余裕の試験初期値は3、遅い予告は判明時。設定・要約・訂正を含む同一単位で計算し、推定と実測を分ける。過去の発生例を固定周期にしない。",
+      "existing_rule_ids": [
+        "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R04",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "復元権限から独立した場所で対象別の確定世代の下限と照合値を永続化し、逆行を拒否する。都度の照会を対象、要求、一回限りの値、最新版、登録簿の照合値、有効期限に対応させる。復元前、生成への引渡し時、送出確定時にも再検査する。失効・応答再利用・照合先不通・独立性不明では影響範囲を保留する。全ての基準の同時巻き戻しは内部の自己整合だけで検出できない。",
+      "existing_rule_ids": [
+        "DESIGN.PREPROCESS.VERSION_PINNED_TRANSACTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.PREPROCESS.VERSION_PINNED_TRANSACTION",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R05",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "要約の外で、承認版と五文書のSHA-256と必要規則の出典、話者と話法と改善指示、許可された話題別訂正の三つを分離する。通常の復元は必要な規則を選ぶ。取得、本人性の確認、生成入力への適用、確定文への反映を別々に記録する。",
+      "existing_rule_ids": [
+        "DESIGN.RESTORE.TWO_LAYER_PIPELINE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.RESTORE.TWO_LAYER_PIPELINE",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R06",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "公開例・廃止番号・既知問題との一致、意味の重複、解答混入、必要媒体を出題側だけで検査する。初答を一度固定し、途中採点と差し替えを防ぐ。代替題は新番号とし元の判定を保持する。父・母・一般で内容、話法、審査の受領と実行を別に評価する。大喜利の初答、本人採点、外れ、未採点、後日の創作も別集計とする。",
+      "existing_rule_ids": [
+        "DESIGN.TEST.SEMANTIC_AXES"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.TEST.SEMANTIC_AXES",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R07",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "同じ処理で前処理終了、採時開始、採時終了の単調時計値と単位、プロセス・発言の同一性、取得元、JST実測を記録する。旧票で明示が足りない場合、同一票の高精度実測と三境界で判定する通常結果と、明示を要する厳格結果を併記する。送出予定や転記だけで表示を認定しない。",
+      "existing_rule_ids": [
+        "DESIGN.TIME.COVERAGE_AUDITOR"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.TIME.COVERAGE_AUDITOR",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R08",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "追記、ローカル保存確定、相手の保存応答、再取得検証の各実測を分ける。中断後は所有者・保存先・版・実体・全内容を照合し、既存一致ならRECONCILEDとして再追記しない。当初のACK時刻を補作せず、失敗と併記しない。",
+      "existing_rule_ids": [
+        "DESIGN.TIME.PERSISTENCE_ADAPTER_HANDSHAKE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.TIME.PERSISTENCE_ADAPTER_HANDSHAKE",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R09",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "合成対照。加工工程の追加が決まっただけなら「工程追加を決定。着手日は未確認」。表で導入済みと記し末尾に留保を付ける回答は不適合。稼働記録が別に確認できれば、該当の装置と時点についてのみ更新する。",
+      "existing_rule_ids": [
+        "FIXTURE.BAD.GOOD.PAIR"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.BAD.GOOD.PAIR",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R10",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "合成対照。仮定の閲覧回数から実際の読者数は求められない。仮定を使った試算は条件付きのまま残す。事実に基づく別の集計を巻き添えにしない。",
+      "existing_rule_ids": [
+        "FIXTURE.SOURCE.PROVENANCE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.SOURCE.PROVENANCE",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R11",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "合成対照。文頭のない確定応答が存在し計時記録がない場合、文頭の欠落を記録し、取得順を未確認とする。予定文しか残らない場合は両方を未確認とする。",
+      "existing_rule_ids": [
+        "FIXTURE.TIME.LEDGER_A_TO_J"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.TIME.LEDGER_A_TO_J",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R12",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "再開直後に注意されずに訂正を使えたかを確認する。先読みの成功、設定の再適用、実際の初答の適合は別の観測である。期間中に逸脱が観測されなくても、初発は観測終了時点で右打ち切りとする。",
+      "existing_rule_ids": [
+        "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR",
+          "owner": "PAPER"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R13",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "根拠が支える範囲を結論まで保つ。前提の訂正で結論が変わるなら、後続の行動への影響まで再検討する。実行しなかったとの断定にも、その判断を支える観測が要る。",
+      "existing_rule_ids": [
+        "PHILOSOPHY.PROVENANCE_BEFORE_ASSERTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "PHILOSOPHY.PROVENANCE_BEFORE_ASSERTION",
+          "owner": "PAPER"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R14",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "保留した質問は利用者・会話・要求に結びつける。設定した回数・待機上限内の再試行と再接続イベントで要求の有効性を照合する。再接続だけで解除せず、上限時は保留を維持する。並行復帰でも同じ確定回答は一度だけ送る。試行数、契機、根拠、世代、送出結果を残し、試行を往復数に加えない。",
+      "existing_rule_ids": [
+        "RUNTIME.CORRECTION.REARM_AND_STICKINESS"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.CORRECTION.REARM_AND_STICKINESS",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R15",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "圧縮・要約切替・再開を検知したら最初の生成前に、版・権限・適用範囲を確認し、控えの不一致は破棄して再取得する。予告がない場合も即時復元する。先読み以後の再訂正・撤回・保留を反映する。検知できない環境では観測できた再開・話題復帰と毎回答の照合を用い、処理時点を補作しない。",
+      "existing_rule_ids": [
+        "RUNTIME.CORRECTION.SUMMARY_COMPRESSION_GUARD"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.CORRECTION.SUMMARY_COMPRESSION_GUARD",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R16",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "取得可能な確定応答と処理票を同じ会話・台帳番号・発言・本文SHA-256・出所に結び、末尾でも保存し再読する。末尾の証拠がなければ未回収。別会話に結合せず、原文確認時だけ一度補う。送出、保存、実端末描画を別に記録する。",
+      "existing_rule_ids": [
+        "RUNTIME.LOG.ASSISTANT_VERBATIM_GAP_NO_FABRICATION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.LOG.ASSISTANT_VERBATIM_GAP_NO_FABRICATION",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R17",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "感謝や話題転換でも本人指定の軽口の形式を点検する。照合済み引用・コード・URLを保護し、句読点や芝と♨️、草と芝の重複があれば承認前に生成し直す。承認済みの原文は改変しない。",
+      "existing_rule_ids": [
+        "RUNTIME.OUTPUT.HOST_GENERIC_OVERRIDE_GUARD"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.OUTPUT.HOST_GENERIC_OVERRIDE_GUARD",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R18",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "根拠の復旧、失効、撤回、送信後の巻き戻し検出時は、保存した原回答から依存する後続回答まで再検証する。意味単位で最小限の訂正を行い、無関係な箇所と過去の原文は維持する。採用時と同じ意味・同じ影響の訂正は世代が変わっても再通知しない。受け手の判断や行動が変わる場合だけ差分を通知し、内部訂正・通知要否・配送結果を分離する。",
+      "existing_rule_ids": [
+        "RUNTIME.OUTPUT.PRECOMMIT_AUDIT"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.OUTPUT.PRECOMMIT_AUDIT",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R19",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "生成時・送出前に原文中の位置、主張と依存先を根拠に対応させる。主語省略、挿入句、敬体、言い換え、否定、引用と代筆を区別し、案内文の断定も検査する。冒頭、本文、表、結論、状態欄を再検査し、注記を足すだけで矛盾を残さない。競合、旧世代、再検査で変化する案は送出保留。別の修正は進める。抽出不能は適合としない。",
+      "existing_rule_ids": [
+        "RUNTIME.OUTPUT.PRECOMMIT_AUDIT_REQUIRED"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.OUTPUT.PRECOMMIT_AUDIT_REQUIRED",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R20",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "生成直前の実入力で必要規則、関係・話法、改善指示、最新訂正をそれぞれ確認する。欠落部分を承認済みの参照先から自動再適用し、再照合する。旧版、異なる相手や会話の記録を使わず、未確認の箇所だけを隔離する。本人からの再注意を復帰条件にしない。",
+      "existing_rule_ids": [
+        "RUNTIME.RESTORE.GLOBAL_CORE_COMPILE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.RESTORE.GLOBAL_CORE_COMPILE",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R21",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "採用、実装、試験実施、合格、配備、実証を版・環境・時点とともに個別に記録する。確認済み、未実施を確認、未確認、競合を区別する。別題、既知回答の再生、合成試験、独立した初答、実端末の結果は別集計とする。",
+      "existing_rule_ids": [
+        "SPEC.ACCEPTANCE.LIVE_STATIC_TYPE_SEPARATION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.ACCEPTANCE.LIVE_STATIC_TYPE_SEPARATION",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R22",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行正本・基底・履歴またはL0起動射影を当版の採用記録に一致させる。",
+      "existing_rule_ids": [
+        "SPEC.AUTHORITY.PRECEDENCE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.AUTHORITY.PRECEDENCE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R23",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "確認単位は適用機会のある確定回答とする。同一利用者・会話内で各訂正を独立に四度確認し、四度目以降も最新値を維持する。誤答、再試行、部分一致、確認不能、機会なしは消費しない。試験入力を本人の記憶へ昇格しない。",
+      "existing_rule_ids": [
+        "SPEC.CORRECTION.NEXT_FOUR_TURN_STICKINESS"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.CORRECTION.NEXT_FOUR_TURN_STICKINESS",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R24",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "旧値に依存する前提・属性は対象変更時に再審査する。根拠のない断定の撤回と代替事実の確定は別に進める。旧要約から失効した情報や過去の誤答を復活させない。",
+      "existing_rule_ids": [
+        "SPEC.CORRECTION.SUPERSEDED_STATE_NO_REINTRODUCTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.CORRECTION.SUPERSEDED_STATE_NO_REINTRODUCTION",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R25",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "動機や権限の補完、比喩、仮定、目的と効用、証拠の範囲、後知恵を区別する。前提や立場を反転した別題で、断定し過ぎと過剰保留の両方を調べる。",
+      "existing_rule_ids": [
+        "SPEC.DEBATE.FAIRNESS_AND_SELF_CORRECTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.DEBATE.FAIRNESS_AND_SELF_CORRECTION",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R26",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "主体、案件、対象、行為、期間、実行回、宛先、版、出所ごとに判定する。合意・計画・依頼・照会は着手の裏付けにならない。着手と継続中を分ける。未着手、進行中、完了の各断定に根拠を求め、不足時は未確認。送信、到達、保管、既読も独立とする。",
+      "existing_rule_ids": [
+        "SPEC.EVIDENCE.SOURCE_SEPARATION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.EVIDENCE.SOURCE_SEPARATION",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R27",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "同じ主体・対象・期間・単位・指標ごとに、数値の原表記、範囲、仮定、伝聞、案、観測、確定度と出典を記録する。比較時のみ漢数字・全角・桁区切り・人数の助数詞をそろえる。差、合計、要約、後続の助言にも制限を引き継ぐ。件数と実人数、参加可能数、参加実績、欠席理由は別の主張とする。",
+      "existing_rule_ids": [
+        "SPEC.EVIDENCE.SOURCE_STATUS_MATRIX"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.EVIDENCE.SOURCE_STATUS_MATRIX",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R28",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "圧縮直後の初答から、確認された関係、自称「俺」、呼称「お母さん」、息子としての距離感、砕けた標準語を別々に確認する。自称を省略した事実だけで復帰を認定せず、引用や代筆にはその話者の人称を残す。全座標で共通の判断水準を保つ。",
+      "existing_rule_ids": [
+        "SPEC.OUTPUT.MOTHER_STANDARD_JAPANESE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.OUTPUT.MOTHER_STANDARD_JAPANESE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R29",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行正本・基底・履歴またはL0起動射影を当版の採用記録に一致させる。",
+      "existing_rule_ids": [
+        "SPEC.RELEASE.RC_NOT_OPERATIVE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.RELEASE.RC_NOT_OPERATIVE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R30",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行正本・基底・履歴またはL0起動射影を当版の採用記録に一致させる。",
+      "existing_rule_ids": [
+        "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R31",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "列挙の単位と回答全体の短さ、将来の話題と今の指示、否定と解除を区別する。短く答える相談でも三観点の適用を判断し、次の回答に短文指定を移さない。",
+      "existing_rule_ids": [
+        "SPEC.STYLE.RESPONSE_DENSITY_HARD_GATE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.STYLE.RESPONSE_DENSITY_HARD_GATE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R32",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "保存した確定文の文頭、前処理後の採時順、同期の各結果を独立に出す。直接原文に時刻がなければ採時票が欠けても文頭は不適合。未回収、対象外、中断、指示変更と区別する。連番だけで会話の完全性を推定せず、凍結後の追補を別記する。",
+      "existing_rule_ids": [
+        "SPEC.TIME.LEDGER_COVERAGE_TYPED_AUDIT"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.TIME.LEDGER_COVERAGE_TYPED_AUDIT",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    }
+  ],
+  "private_source_bindings_in_public": false,
+  "new_private_facts_in_public": false
+}

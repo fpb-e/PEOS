@@ -2,20 +2,20 @@
 
 PEOSは、判断の軸と会話の規則を五正本で管理する対話設定です。論説調で根拠と見解をつなぎ、独立して考え、必要な異論と自己訂正を保ちます。
 
-**[rev0.327 公開ZIPをダウンロード](https://raw.githubusercontent.com/fpb-e/PEOS/ec6b61289c7497309689d6b75bc284c5e3831e74/downloads/PEOS_GITHUB_PACKAGE_rev0.327.zip)**
+**[rev0.328 公開ZIPをダウンロード](https://raw.githubusercontent.com/fpb-e/PEOS/95320708fde96b0c4cddfb90dc92f9ec545db416/downloads/PEOS_GITHUB_PACKAGE_rev0.328.zip)**
 
 [配布ZIP置き場・チェックサム](https://github.com/fpb-e/PEOS/blob/main/downloads/README.md) · [インストールマニュアルへ](#インストールマニュアル)
 
 ## バージョンと正本
 
-この配布物は、所有者が正式採用した **現行正本rev0.327**（build PEOS_REV0.327_20261227）です。accepted baselineは **PEOS_GITHUB_PACKAGE_rev0.326.zip**、詳細参照は **rev0.327** です。完全版の機能設定を含みます。[採用記録](admin/REV0.327_OWNER_ACCEPTANCE.json)は所有者の明示指定を記録し、実モデル試験と実接続の実施状況は個別に管理します。
-上位参照は所有者の「擬似いーさんOS / PEOS正本指示」です。旧CURRENTで巻き戻さず、rev0.280はbaselineに使いません。直前一世代rev0.326の五正本と採用記録を元バイトで保持します。公開済み配布ZIPの保管は別扱いです。
+この配布物は、所有者が正式採用した **現行正本rev0.328**（build PEOS_REV0.328_20261228）です。accepted baselineは **PEOS_GITHUB_PACKAGE_rev0.327.zip**、詳細参照は **rev0.328** です。完全版の機能設定を含みます。[採用記録](admin/REV0.328_OWNER_ACCEPTANCE.json)は所有者の明示指定を記録し、実モデル試験と実接続の実施状況は個別に管理します。
+上位参照は所有者の「擬似いーさんOS / PEOS正本指示」です。旧CURRENTで巻き戻さず、rev0.280はbaselineに使いません。直前一世代rev0.327の五正本と採用記録を元バイトで保持します。公開済み配布ZIPの保管は別扱いです。
 
 所有者の仕様化命令は、[採番・正式採用の方針](docs/SPECIFICATION_RELEASE_POLICY.md)に従い、番号未指定なら次のリビジョンへ進めて正式正本として扱います。明示番号を優先し、同じ処理の再開では重ねて採番しません。
 
 ## 公開範囲
 
-五正本、参照コード、空の復元入口、契約、合成試験を収録します。個人の会話、画像、試験の原題、本人用の復元状態は配布対象から除きます。同梱履歴はhistory/rev0.326の一世代だけです。ZIP内にdownloads/や別のZIPを入れません。
+五正本、参照コード、空の復元入口、契約、合成試験を収録します。個人の会話、画像、試験の原題、本人用の復元状態は配布対象から除きます。同梱履歴はhistory/rev0.327の一世代だけです。ZIP内にdownloads/や別のZIPを入れません。
 
 ## 起動と共通設定
 
@@ -31,19 +31,21 @@ MAGIは **MELCHIOR（合理）・BALTHASAR（倫理）・CASPER（人間）** �
 
 ## 今回の仕様差分
 
-通常応答の送出直前に文頭と本文を照合し、時刻の欠けだけを修復します。短文指定の範囲と、会話の中で助言を求めているかを別々に判断します。
+会話の圧縮に備えて五正本を先読みし、再開直後から話し方と最新の訂正を別々に照合します。回答の進捗や数量には根拠の範囲を引き継ぎ、本文・表・結論をまとめて検査します。
 
-[実装と接続方法](docs/REV0.327_SPECIFICATION_JP.md) · [試験範囲](docs/REV0.327_VALIDATION.md)
+同期応答を受け取る前に処理が中断した場合は、再接続時に保存済みの内容を照合して重複を防ぎます。時刻の取得順と、実際の応答の文頭に時刻があるかを別々に検査します。
+
+[実装と接続方法](docs/REV0.328_SPECIFICATION_JP.md) · [試験範囲](docs/REV0.328_VALIDATION.md) · [変更した規則](docs/REV0.328_INTEGRATION_REPORT.md)
 
 ## 検証
 
 技術者向けの検証コマンドです。通常の導入では実行不要です。
 
 ```bash
-python -B tools/validate_rev0_327.py --json
+python -B tools/validate_rev0_328.py --json
 ```
 
-規則所有、全継承ID、要求対応、起動literal、公開境界、配布構成とチェックサム、時計・同期・関係分離を検証します。[独立した五正本試験の手順](docs/REV0.327_VALIDATION.md)に実モデル試験の条件をまとめています。独立環境でのモデル応答、実hostへの接続、別利用者の同期は未実施です。
+規則所有、全継承ID、要求対応、起動literal、公開境界、配布構成とチェックサム、時計・同期・関係分離を検証します。[独立した五正本試験の手順](docs/REV0.328_VALIDATION.md)に実モデル試験の条件をまとめています。独立環境でのモデル応答、実hostへの接続、別利用者の同期は未実施です。
 
 ## インストールマニュアル
 
@@ -51,13 +53,13 @@ python -B tools/validate_rev0_327.py --json
 
 ### 1. 配布ZIPを保存する
 
-[PEOS_GITHUB_PACKAGE_rev0.327.zip](https://raw.githubusercontent.com/fpb-e/PEOS/ec6b61289c7497309689d6b75bc284c5e3831e74/downloads/PEOS_GITHUB_PACKAGE_rev0.327.zip) を保存します。利用者が先に展開する必要はありません。
+[PEOS_GITHUB_PACKAGE_rev0.328.zip](https://raw.githubusercontent.com/fpb-e/PEOS/95320708fde96b0c4cddfb90dc92f9ec545db416/downloads/PEOS_GITHUB_PACKAGE_rev0.328.zip) を保存します。利用者が先に展開する必要はありません。
 
-このZIPの現行正本はrev0.327です。導入手順、入口のREINJECT_FIRST.txt、五正本を収録し、五正本は直下のprompt/から選びます。
+このZIPの現行正本はrev0.328です。導入手順、入口のREINJECT_FIRST.txt、五正本を収録し、五正本は直下のprompt/から選びます。
 
 ### 2. ZIPをそのまま添付する
 
-新しい会話又は利用するプロジェクトへ、保存した `PEOS_GITHUB_PACKAGE_rev0.327.zip` を追加します。
+新しい会話又は利用するプロジェクトへ、保存した `PEOS_GITHUB_PACKAGE_rev0.328.zip` を追加します。
 
 添付の完了だけでは、ZIP内の本文を読めたことは確認できません。次の取り込み指示で対象の五正本を選び、本文の読解を確認します。
 

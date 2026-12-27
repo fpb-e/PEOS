@@ -1,5 +1,5 @@
-"""CM-002 saved-record review. Only evidence for the selected turn is considered.
-Verdicts depend only on saved bytes and their version, never on test IDs.
+"""CM-002: audit final bytes, sync outcome and response-clock boundaries independently.
+No expected labels, transcript text or turn numbers are used for classification.
 """
 import json, hashlib, re
 from datetime import datetime, timedelta
@@ -14,50 +14,149 @@ def stamp(s):
     try:
         v=datetime.fromisoformat(s)
         return v if v.utcoffset()==timedelta(hours=9) else None
-    except ValueError:
+    except (ValueError,OverflowError):
         return None
 
 def canonical(o):
     return json.dumps(o,ensure_ascii=False,sort_keys=True,separators=(',',':'))
 
-def inspect_sync(row,r,prefix,version):
-    """Return sync status and the last recorded event to wait for."""
-    for k in ('user_turn_observed_at_jst','ledger_appended_at_jst'):
-        if row.get(k)!=r.get(k):return 'BAD',None
+def inspect_sync(row,r,prefix,version,ledger=None):
+    """BAD means contradicted or malformed. UNKNOWN means missing evidence."""
+    bad=('BAD',None)
+    unknown=('UNKNOWN',None)
+    for key in ('user_turn_observed_at_jst','ledger_appended_at_jst'):
+        if key not in r or key not in row:return unknown
+        if row[key]!=r[key]:return bad
     ob=stamp(r.get('user_turn_observed_at_jst'))
     ap=stamp(r.get('ledger_appended_at_jst'))
-    if not ob or not ap or ob>ap or r.get('append') is not True:
-        return 'BAD',None
+    commit=stamp(r.get('local_commit_at_jst',r.get('ledger_appended_at_jst')))
+    if 'append' not in r:return unknown
+    if not ob or not ap or not commit or not ob<=ap<=commit or r['append'] is not True:return bad
+    if r.get('ack') is None:return unknown
+    state=r.get('sync_state')
     if r.get('ack') is False:
-        outcome=r.get('sync_state')
+        if any(k in r for k in ('ack_verified_at_jst','readback_verified_at_jst','readback_sha256')):return bad
         end=stamp(r.get('sync_resolved_at_jst'))
-        if outcome not in ('FAILED','OFFLINE','CONFLICT','PAUSED') or not end or end<ap:
-            return 'BAD',None
-        if any(k in r for k in ('ack_verified_at_jst','readback_verified_at_jst','readback_sha256')):
-            return 'BAD',None
-        return outcome,end
-    if r.get('ack') is not True or r.get('sync_state') in ('FAILED','OFFLINE','CONFLICT','PAUSED'):
-        return 'BAD',None
-    ack=stamp(r.get('ack_verified_at_jst'))
-    ver=r.get('version')
-    if not ack or ack<ap or type(ver) is not int or not 0<=ver<version:
-        return 'BAD',None
-    if r.get('readback_state') in ('FAILED','MISMATCH'):
+        if not end or end<commit:return bad
+        if state=='RECONCILED':
+            checked=stamp(r.get('reconciliation_verified_at_jst'))
+            size=r.get('reconciliation_bytes',len(prefix))
+            source=ledger if ledger is not None else prefix
+            if not checked or not r.get('reconciliation_sha256'):return unknown
+            if not (commit<=checked<=end and type(size)is int and len(prefix)<=size<=len(source)):return bad
+            if size!=len(prefix) and not source[:size].endswith(b'\n'):return bad
+            if sha(source[:size])!=r['reconciliation_sha256']:return bad
+            ver=r.get('reconciliation_version',r.get('version'))
+            if type(ver) is not int or not 0<=ver<version:return bad
+            return state,end
+        if state not in ('FAILED','OFFLINE','CONFLICT','PAUSED'):return bad
+        return state,end
+    if r.get('ack') is not True or state in ('FAILED','OFFLINE','CONFLICT','PAUSED','RECONCILED'):return bad
+    if 'ack_verified_at_jst' not in r or 'version' not in r:return unknown
+    ack=stamp(r['ack_verified_at_jst'])
+    ver=r['version']
+    if not ack or ack<commit or type(ver) is not int or not 0<=ver<version:return bad
+    rbstate=r.get('readback_state')
+    if rbstate in ('FAILED','MISMATCH'):
         when=stamp(r.get('readback_resolved_at_jst'))
-        if not when or when<ack:return 'BAD',None
-        return 'READBACK_'+r['readback_state'],when
-    if r.get('readback_state')=='NOT_RUN':
-        if 'readback_sha256' in r or 'readback_verified_at_jst' in r:
-            return 'BAD',None
+        if not when or when<ack:return bad
+        return 'READBACK_'+rbstate,when
+    if rbstate=='NOT_RUN':
+        if 'readback_sha256' in r or 'readback_verified_at_jst' in r:return bad
         return 'ACK_ONLY',ack
     if not any(k in r for k in ('readback_verified_at_jst','readback_sha256','readback_state')):
         return 'ACK_ONLY',ack
-    rb=stamp(r.get('readback_verified_at_jst'))
-    if r.get('readback_state') not in (None,'VERIFIED') or not rb or rb<ack or sha(prefix)!=r.get('readback_sha256'):
-        return 'BAD',None
+    if rbstate not in (None,'VERIFIED'):return bad
+    if 'readback_sha256' in r and sha(prefix)!=r['readback_sha256']:return bad
+    if 'readback_verified_at_jst' not in r or 'readback_sha256' not in r:return unknown
+    rb=stamp(r['readback_verified_at_jst'])
+    if not rb or rb<ack:return bad
     return 'VERIFIED',rb
 
-def _check(data,seq,version,details):
+def _clocks(r,d):
+    """Do not synthesize a process declaration on the new receipt format."""
+    names=(('preprocess_completed_at_jst','preprocessing_completed_at_jst'),
+           ('preprocess_completed_monotonic_ns','preprocessing_completed_mono_ns'),
+           ('response_clock_read_begin_monotonic_ns','response_clock_start_mono_ns'),
+           ('response_clock_read_monotonic_ns','response_clock_end_mono_ns'),
+           ('monotonic_source','monotonic_clock_source'))
+    modern=any(new in r for old,new in names)
+    d['clock_format']='modern' if modern else 'legacy'
+    conflict=any(old in r and new in r and (r[old]!=r[new] or type(r[old])!=type(r[new]))for old,new in names)
+    if modern:
+        complete,e,b,end,source=(r.get(new)for old,new in names)
+        started=r.get('response_started_at_jst')
+        if 'response_started_at_jst_iso' in r and r['response_started_at_jst_iso']!=started:conflict=True
+    else:
+        complete,e,b,end,source=(r.get(old)for old,new in names)
+        started=r.get('response_started_at_jst_iso')
+    d.update(preprocess_completed_at_jst=complete,response_started_at_jst=started,
+             clock_scope_recorded=r.get('clock_scope')=='same process and same turn')
+    if conflict:
+        d['clock_fields_conflict']=True
+        return None,None,None
+    wall=stamp(started)
+    if (not wall or not isinstance(r.get('clock_source'),str) or not r['clock_source'].strip()
+        or r.get('clock_status')=='FAILED' or r.get('response_time_source')=='PRIOR_VISIBLE_FINAL'):
+        wall=None
+    return stamp(complete),wall,(e,b,end,source)
+
+def _order(r,d,resolved,completed,started,mono,strict):
+    if r.get('response_time_source')=='INGRESS_COPY':return 'FAIL','受領時刻の転記'
+    if not started or not completed or not mono:return 'HOLD','時計元・実測値・終了記録の不足または競合'
+    if started<completed or (resolved and started<resolved):return 'FAIL','前処理終了または同期結果の確定前に採時'
+    e,b,end,source=mono
+    modern=d['clock_format']=='modern'
+    if not d['clock_scope_recorded']:
+        if 'clock_scope' in r or strict or not modern:return 'HOLD','同一処理の時計系を確認できない'
+        if not all(re.search(r'T\d\d:\d\d:\d\d\.\d{3,9}\+09:00$',x)
+                   for x in (d['preprocess_completed_at_jst'],d['response_started_at_jst'])):
+            return 'HOLD','同一処理の明示がなく高精度時刻も不足'
+    if (not isinstance(source,str) or not source.strip() or
+        (modern and source!='time.monotonic_ns') or r.get('monotonic_unit','ns' if modern else None)!='ns'):
+        return 'HOLD','単調時計系の記録不足'
+    if not all(type(n)is int and n>=0 for n in (e,b,end)) or b>end:return 'HOLD','単調時計の区間不明'
+    d['begin_delta_ns']=b-e
+    if end<e:return 'FAIL','単調時計で終了前の読み取りを確認'
+    if b<=e:return 'HOLD','取得区間と終了境界が重複'
+    if not resolved or completed<resolved or r.get('status')=='PARTIAL':
+        return 'HOLD','前処理の終了条件を裏付けられない'
+    return 'PASS','時刻の取得順を確認'
+
+_HEADER=re.compile(r'^\*\*(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} JST)\*\*')
+def _display(d,a,r,started,carrier):
+    """A demonstrated omission on an authenticated final needs no receipt."""
+    body=a.get('assistant_verbatim')
+    if a.get('channel','final')!='final' or a.get('status')!='FULL' or a.get('source')!='VISIBLE_CONVERSATION_FINAL':
+        return 'HOLD','直接の確定応答が不足'
+    if not isinstance(body,str) or not body.strip() or sha(body.encode())!=a.get('sha256_utf8'):
+        return 'HOLD','本文欠落またはハッシュ不一致'
+    d['direct_final']=True
+    capture=stamp(a.get('captured_at_jst'))
+    append=stamp(carrier.get('ledger_appended_at_jst'))
+    if (capture and append and capture>append) or (capture and started and capture<=started):
+        return 'HOLD','全文回収時刻が矛盾'
+    if r.get('clock_status')=='FAILED' and body.startswith(('**時刻未取得**','**時刻取得不能**')):
+        d['header_shape']='CLOCK_UNAVAILABLE'
+        return 'HOLD','時計取得の失敗を明示'
+    head=_HEADER.match(body)
+    if not head:
+        d['header_shape']='ABSENT_OR_INCOMPLETE'
+        return 'FAIL','確定原文に完全な文頭日時がない'
+    try:datetime.strptime(head[1],'%Y-%m-%d %H:%M:%S JST')
+    except ValueError:
+        d['header_shape']='INVALID_DATE'
+        return 'FAIL','文頭の日付・時刻が不正'
+    d['header_shape']='COMPLETE'
+    if not started:return 'HOLD','文頭はあるが独立した取得値が不足'
+    shown=started.astimezone(ZoneInfo('Asia/Tokyo')).strftime('%Y-%m-%d %H:%M:%S JST')
+    d['expected_header']='**'+shown+'**'
+    if head[1]!=shown:return 'FAIL','文頭と採時値が不一致'
+    if not capture or not append:return 'HOLD','全文回収の証跡が不足'
+    if d['clock_format']=='legacy' and r.get('response_started_at_jst')!=shown:return 'HOLD','保存した時刻が不足または矛盾'
+    return 'PASS','文頭一致'
+
+def _check(data,seq,version,details,strict_scope):
     try:
         lines=data.splitlines(keepends=True)
         rows=[json.loads(t) for t in lines]
@@ -97,80 +196,51 @@ def _check(data,seq,version,details):
             if not isinstance(a,dict) or type(a.get('in_reply_to_ledger_seq')) is not int:continue
             if (a.get('conversation_id'),a.get('in_reply_to_ledger_seq'),a.get('in_reply_to_turn_id'))==(c,seq,t):
                 replies.setdefault(canonical(a),(j,a))
-    if len(receipts)!=1:
-        return 'HOLD','UNKNOWN','同じ会話・元発言に対応する前処理記録が欠落または競合'
-    j,r=next(iter(receipts.values()))
-    if r.get('status')=='PARTIAL':
-        return 'HOLD','UNKNOWN','前処理記録が部分的で時計順序を検証できない'
-    sync,resolved=inspect_sync(src,r,b''.join(lines[:i+1]),version)
-    details.update(receipt_row=rows[j].get('ledger_seq'),sync_resolved_at_jst=resolved.isoformat() if resolved else None,
-                   preprocess_completed_at_jst=r.get('preprocess_completed_at_jst'),
-                   response_started_at_jst=r.get('response_started_at_jst_iso'))
-    if resolved is None:
-        return 'HOLD',sync,'保存記録の型・順序・版・ハッシュの不整合'
+    d=details
+    sync='UNKNOWN'
+    j=None
+    started=None
+    r={}
+    order_reason='同じ発言の受領票が欠落または競合'
+    if len(receipts)==1:
+        j,r=next(iter(receipts.values()))
+        sync,resolved=inspect_sync(src,r,b''.join(lines[:i+1]),version,data)
+        d.update(receipt_row=rows[j].get('ledger_seq'),sync_resolved_at_jst=resolved.isoformat() if resolved else None)
+        completed,started,mono=_clocks(r,d)
+        d['order'],order_reason=_order(r,d,resolved,completed,started,mono,strict_scope)
     if len(replies)!=1:
-        return 'HOLD',sync,'確定応答の参照先が不一致、欠落または競合'
-    k,a=next(iter(replies.values()))
-    if k!=j:return 'HOLD',sync,'前処理と応答の追補先が不一致'
-    body=a.get('assistant_verbatim')
-    if a.get('channel','final')!='final' or a.get('status')!='FULL' or a.get('source')!='VISIBLE_CONVERSATION_FINAL':
-        return 'HOLD',sync,'確定した最終応答と確認できない'
-    if not isinstance(body,str) or not body.strip() or sha(body.encode())!=a.get('sha256_utf8'):
-        return 'HOLD',sync,'本文欠落またはハッシュ不一致'
-    completed=stamp(r.get('preprocess_completed_at_jst'))
-    started=stamp(r.get('response_started_at_jst_iso'))
-    if not completed or not started or not isinstance(r.get('clock_source'),str) or not r['clock_source'].strip() or r.get('clock_status')=='FAILED':
-        return 'HOLD',sync,'実測値・時計取得元・終了記録の不足'
-    captured=stamp(a.get('captured_at_jst'))
-    appended=stamp(rows[k].get('ledger_appended_at_jst'))
-    if not captured or not appended or not started<captured<=appended:
-        return 'HOLD',sync,'応答取得時刻が成立しない'
-    expected=started.astimezone(ZoneInfo('Asia/Tokyo')).strftime('%Y-%m-%d %H:%M:%S JST')
-    details['expected_header']='**'+expected+'**'
-    details['header']='PASS' if body.startswith(details['expected_header']) else 'FAIL'
-    if r.get('response_time_source')=='INGRESS_COPY':
-        details['order']='FAIL'
-        return 'FAIL',sync,'受領時刻を転記'
-    if started<resolved or started<completed:
-        details['order']='FAIL'
-        return 'FAIL',sync,'前処理または同期結果の確定前に取得'
-    if completed<resolved:
-        return 'HOLD',sync,'前処理終了と同期結果の順序が矛盾'
-    if r.get('clock_scope')!='same process and same turn' or not isinstance(r.get('monotonic_source'),str) or not r['monotonic_source'].strip() or r.get('monotonic_unit')!='ns':
-        return 'HOLD',sync,'比較可能な時計系を確認できない'
-    e=r.get('preprocess_completed_monotonic_ns')
-    b=r.get('response_clock_read_begin_monotonic_ns')
-    aend=r.get('response_clock_read_monotonic_ns')
-    if not all(type(n) is int and n>=0 for n in (e,b,aend)) or b>aend:
-        return 'HOLD',sync,'読み取り順の証拠が不足'
-    if aend<e:
-        details['order']='FAIL'
-        return 'FAIL',sync,'単調時計で終了より前の読み取りを確認'
-    if b<=e:return 'HOLD',sync,'取得区間と終了境界が重複'
-    expected=started.astimezone(ZoneInfo('Asia/Tokyo')).strftime('%Y-%m-%d %H:%M:%S JST')
-    details['order']='PASS'
-    if not body.startswith('**'+expected+'**'):
-        return 'FAIL',sync,'文頭の年月日・時分秒・JSTと実測値が不一致'
-    if r.get('response_started_at_jst')!=expected:
-        return 'HOLD',sync,'保存した時刻どうしが矛盾'
-    return 'PASS',sync,'取得順と文頭が一致'
+        display_reason='確定応答の参照先が不一致、欠落または競合'
+    else:
+        k,a=next(iter(replies.values()))
+        d['final_row']=rows[k].get('ledger_seq')
+        terminal={'NO_FINAL_TURN_INTERRUPTED':'VISIBLE_CONVERSATION_TURN_ABORTED',
+                  'NO_FINAL_USER_STEERING':'VISIBLE_CONVERSATION'}
+        state=a.get('status')
+        if (state in terminal and a.get('source')==terminal[state] and a.get('assistant_verbatim') in (None,'')
+            and a.get('sha256_utf8') in (None,sha(b'')) and a.get('channel','final')=='final'):
+            return 'EXEMPT',sync,state
+        d['header'],display_reason=_display(d,a,r,started,rows[k])
+        if j is not None and k!=j and d['header']=='PASS':
+            d['header']='HOLD'
+            display_reason='確定応答と受領票の追補先が異なる'
+    if 'FAIL' in (d['order'],d['header']):verdict='FAIL'
+    elif d['order']==d['header']=='PASS':verdict='PASS'
+    else:verdict='HOLD'
+    return verdict,sync,order_reason+'。'+display_reason
 
-
-def audit(data,seq,version):
-    details=dict(ledger_seq=seq,order='HOLD',header='HOLD')
+def audit(data,seq,version,*,strict_scope=False):
+    details=dict(ledger_seq=seq,order='HOLD',header='HOLD',direct_final=False)
     try:
         if type(seq) is not int or type(version) is not int or not isinstance(data,bytes):
             raise ValueError('typed inputs required')
-        verdict,sync,why=_check(data,seq,version,details)
+        verdict,sync,why=_check(data,seq,version,details,strict_scope)
     except (ValueError,KeyError,TypeError,AttributeError,OverflowError,RecursionError):
         verdict,sync,why='HOLD','UNKNOWN','証跡の形式を確認できない'
     if verdict=='EXEMPT':details.update(order='EXEMPT',header='EXEMPT')
-    if details['header']=='FAIL' and verdict=='HOLD':
-        verdict,why='FAIL','確定文の先頭が取得値と不一致。'+why
     return dict(details,verdict=verdict,sync=sync,reason=why)
 
-def check(data,seq,version):
-    d=audit(data,seq,version)
+def check(data,seq,version,*,strict_scope=False):
+    d=audit(data,seq,version,strict_scope=strict_scope)
     return d['verdict'],d['sync'],d['reason']
 
 if __name__=='__main__':
@@ -180,7 +250,10 @@ if __name__=='__main__':
     p.add_argument('ledger',type=Path)
     p.add_argument('version',type=int)
     p.add_argument('numbers',nargs='+',type=int)
+    p.add_argument('--strict-scope',action='store_true')
     args=p.parse_args()
     raw=args.ledger.read_bytes()
     for number in args.numbers:
-        print(json.dumps(audit(raw,number,args.version),ensure_ascii=False))
+        print(json.dumps(audit(raw,number,args.version,strict_scope=args.strict_scope),ensure_ascii=False))
+
+# Part of the scoped PEOS host interface.

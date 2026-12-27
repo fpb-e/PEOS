@@ -79,6 +79,17 @@ def first_line(receipt, limited):
     status = {'VERIFIED':'同期・照合済み', 'ACK_ONLY':'同期応答あり・照合未確認',
               'ALREADY_PRESENT':'既存記録を確認', 'CORE':'基本設定', 'PAUSED':'前処理停止',
               'EXEMPT':'今回免除', 'MISMATCH':'再取得不一致'}.get(sync)
+    if r.get('sync_state')=='RECONCILED':
+        pin=r.get('verified') or r.get('reconciled')
+        check(r['local'] and not r['ack'] and type(pin) is dict
+              and type(pin.get('digest')) is str and re.fullmatch('[0-9a-f]{64}',pin['digest'])
+              and type(pin.get('version')) is int and pin['version']>0
+              and type(pin.get('size')) is int and pin['size']>0
+              and type(pin.get('file_id')) is str and pin['file_id']
+              and r.get('reconciliation_sha256')==pin.get('digest')
+              and r.get('reconciliation_version')==pin.get('version')
+              and r.get('reconciliation_bytes')==pin.get('size'),'INVALID_RECONCILIATION')
+        status='既存記録を確認・保存応答なし'
     status = status or ('ローカル記録・同期未確認' if r['local'] else '記録未実施')
     return '**' + stamp + '**｜' + status + ('・三観点未確認' if limited else '')
 
@@ -127,3 +138,5 @@ def prepare_send(accepted, outgoing):
     check(outgoing.text == expected.text and digest(outgoing.text.encode()) == accepted.sha256,
           'FULL_DIGEST')
     return outgoing.text, action if accepted.clock_available else 'CLOCK_UNAVAILABLE'
+
+# Part of the scoped PEOS host interface.

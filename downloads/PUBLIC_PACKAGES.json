@@ -1,5 +1,5 @@
 {
-  "primary": "downloads/PEOS_GITHUB_PACKAGE_rev0.327.zip",
+  "primary": "downloads/PEOS_GITHUB_PACKAGE_rev0.328.zip",
   "packages": [
     {
       "path": "downloads/PEOS_GITHUB_PACKAGE_rev0.318.zip",
@@ -139,7 +139,21 @@
       "acceptance_record": "admin/REV0.327_OWNER_ACCEPTANCE.json",
       "publication_state": "ASSET_COMMIT_CREATED",
       "asset_commit": "ec6b61289c7497309689d6b75bc284c5e3831e74",
-      "download_url": "https://raw.githubusercontent.com/fpb-e/PEOS/ec6b61289c7497309689d6b75bc284c5e3831e74/downloads/PEOS_GITHUB_PACKAGE_rev0.327.zip"
+      "download_url": "https://raw.githubusercontent.com/fpb-e/PEOS/ec6b61289c7497309689d6b75bc284c5e3831e74/downloads/PEOS_GITHUB_PACKAGE_rev0.327.zip",
+      "acceptance_record_location": "INSIDE_THAT_IMMUTABLE_ZIP"
+    },
+    {
+      "path": "downloads/PEOS_GITHUB_PACKAGE_rev0.328.zip",
+      "sha256": "febe26d113e5d2833b712fafa7ecf2557aec586f74d4a29e9c655dc0f8c6b688",
+      "bytes": 913993,
+      "class": "PUBLIC_SPECIFICATION_PACKAGE",
+      "status": "ACCEPTED_REV328_OWNER_STANDING_AND_CURRENT_COMMAND",
+      "revision": "rev0.328",
+      "release_accepted": true,
+      "acceptance_record": "admin/REV0.328_OWNER_ACCEPTANCE.json",
+      "publication_state": "ASSET_COMMIT_CREATED",
+      "asset_commit": "95320708fde96b0c4cddfb90dc92f9ec545db416",
+      "download_url": "https://raw.githubusercontent.com/fpb-e/PEOS/95320708fde96b0c4cddfb90dc92f9ec545db416/downloads/PEOS_GITHUB_PACKAGE_rev0.328.zip"
     }
   ],
   "registry_embedded_in_archives": false

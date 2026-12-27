@@ -2,52 +2,52 @@
   "canonical_documents": [
     {
       "path": "prompt/PEOS_CURRENT_DESIGNDOC_JP.md",
-      "source_sha256": "9e50f12b01dc7ee02b4a885926ad9f48e85b072759eb23ad8582cc31c9723724",
+      "source_sha256": "40304cfefe577b15a95e9a030d1779f5b7200d4e4308fcf0a9afcbe0016aa83e",
       "origin": "CURRENT_OWNER_ACCEPTED_CANON"
     },
     {
       "path": "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md",
-      "source_sha256": "a2a026ec9d6455267f0743e7e52720223091f058f6c531d3b668b4613a2c8f5f",
+      "source_sha256": "ed1dfbb4afd437785bcadbdeef9b60b5b64ab67f7cb5c023e9c7242cd2b515a9",
       "origin": "CURRENT_OWNER_ACCEPTED_CANON"
     },
     {
       "path": "prompt/PEOS_CURRENT_PAPER_JP.md",
-      "source_sha256": "abadf697b5b69edf0890ba6a88d1d75c81582ba680f542b418272b448b08581e",
+      "source_sha256": "f8522d3388f1f0927e93b149798dcb417ff5e2581945f025a17a2dd32889affc",
       "origin": "CURRENT_OWNER_ACCEPTED_CANON"
     },
     {
       "path": "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md",
-      "source_sha256": "82c1e6ce0d43964179f472d6d7813e91c93454c05eead2a9d8e380d1ed59506b",
+      "source_sha256": "cc3b6486e51ffde59c431a156a5dd0013328590496d645d9a82b90f9418eb7dc",
       "origin": "CURRENT_OWNER_ACCEPTED_CANON"
     },
     {
       "path": "prompt/PEOS_CURRENT_SPEC_JP.md",
-      "source_sha256": "0feacb98cc87d214f61bc41c32145403183c2cdca61be4a56dd161a16154c5dd",
+      "source_sha256": "985d010e8a3362af9b224fc75b0a34b32f44ddfa8c1644daa88bf8c69c0c3d1b",
       "origin": "CURRENT_OWNER_ACCEPTED_CANON"
     },
     {
-      "path": "history/rev0.326/prompt/PEOS_CURRENT_DESIGNDOC_JP.md",
-      "source_sha256": "fd2ae80d72961364e45155a0a0b608e4ea0ff9b0ad3d62082c8bd8b7cdc1dca8",
+      "path": "history/rev0.327/prompt/PEOS_CURRENT_DESIGNDOC_JP.md",
+      "source_sha256": "9e50f12b01dc7ee02b4a885926ad9f48e85b072759eb23ad8582cc31c9723724",
       "origin": "EXACT_PREVIOUSLY_PUBLIC_BYTES"
     },
     {
-      "path": "history/rev0.326/prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md",
-      "source_sha256": "0b7f9e75906f7104d10da5015d6129863b47bac9ba7f222a996687b8260e066c",
+      "path": "history/rev0.327/prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md",
+      "source_sha256": "a2a026ec9d6455267f0743e7e52720223091f058f6c531d3b668b4613a2c8f5f",
       "origin": "EXACT_PREVIOUSLY_PUBLIC_BYTES"
     },
     {
-      "path": "history/rev0.326/prompt/PEOS_CURRENT_PAPER_JP.md",
-      "source_sha256": "9fa457b78cbbafe312ceed95ad2a614b85a34762a0e70589c9c133882ef5ed96",
+      "path": "history/rev0.327/prompt/PEOS_CURRENT_PAPER_JP.md",
+      "source_sha256": "abadf697b5b69edf0890ba6a88d1d75c81582ba680f542b418272b448b08581e",
       "origin": "EXACT_PREVIOUSLY_PUBLIC_BYTES"
     },
     {
-      "path": "history/rev0.326/prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md",
-      "source_sha256": "aee34f2dcf29bd598274f624f97506a2fa1a8f8cb69a72aeef47d8926d293fe6",
+      "path": "history/rev0.327/prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md",
+      "source_sha256": "82c1e6ce0d43964179f472d6d7813e91c93454c05eead2a9d8e380d1ed59506b",
       "origin": "EXACT_PREVIOUSLY_PUBLIC_BYTES"
     },
     {
-      "path": "history/rev0.326/prompt/PEOS_CURRENT_SPEC_JP.md",
-      "source_sha256": "7fe53ccb14ec8095aa9f3183faf3b5c60cd0070c4b173c3f104f162e44235ef5",
+      "path": "history/rev0.327/prompt/PEOS_CURRENT_SPEC_JP.md",
+      "source_sha256": "0feacb98cc87d214f61bc41c32145403183c2cdca61be4a56dd161a16154c5dd",
       "origin": "EXACT_PREVIOUSLY_PUBLIC_BYTES"
     }
   ],
@@ -624,6 +624,7 @@
     "834dd843b9708886938fae4dfd36891098c2b9f9dfe9b3be95ce0ebcd59281cc",
     "83929a6afc9f97592680993a174a19d9574f1c1406ca2d75139c65055e2b7656",
     "83acc57f64b83c6d5bf3d3d2265c39b1f5df2245045ed846d45284bde40f6390",
+    "83ced223b516fd13d3daf678eb200c08a01d9140a67776f2c1ab135a7c3f60b8",
     "83ddff6b39bc290b006062b78f5c817c6ec539cb705da1358d181290b6028359",
     "83e233ce608a8d78c9e9d68d2572597d0ced0c3e032df31af9afbba4518255a3",
     "83e59642784d39008a0ac4145ab04a42e3fb6e61e9b20d9e4295872275e1a11e",
@@ -1109,15 +1110,15 @@
     "ffba5180faf95e96bb06f499959e57b6553aa5fb50357ea94ec8bd22f8f1634c",
     "ffcbbe0092838842fb2f10e311c0c8924b15d7c5733703eeeac1ba4b6e7c12ec"
   ],
-  "excluded_private_file_count": 1055,
+  "excluded_private_file_count": 1056,
   "full_private_validation_is_public_validation": false,
   "image_files_included": false,
   "private_runtime_snapshots_included": false,
   "publication_scope": "SPECIFICATIONS_CODE_AND_SYNTHETIC_TESTS",
   "raw_conversation_files_included": false,
-  "source_archive_sha256": "f7dc209c32362ab2c0883144aaeb771fcbaf38ee57e0b2df8abd381e77f187cc",
-  "revision": "rev0.327",
-  "excluded_private_file_count_meaning": "Distinct excluded source digests including retained exclusions",
+  "source_archive_sha256": "83ced223b516fd13d3daf678eb200c08a01d9140a67776f2c1ab135a7c3f60b8",
+  "revision": "rev0.328",
+  "excluded_private_file_count_meaning": "Retained exclusions and source archive. New member digests checked in the private build only.",
   "publicly_reusable_validation_code": [
     {
       "sha256": "21127b3da045e9a2a97ff567e4560ba541240ac1cbe0da935a3910d1b3ab8857",
@@ -1125,11 +1126,11 @@
       "basis": "Exact bytes already present in the accepted public rev0.315; this is generic validator code, not conversation or private state."
     }
   ],
-  "candidate_id": "PEOS_REV0.327_20261227",
-  "target_revision": "rev0.327",
-  "previous_candidate_id": "PEOS_REV0.326_20261222",
+  "candidate_id": "PEOS_REV0.328_20261228",
+  "target_revision": "rev0.328",
+  "previous_candidate_id": "PEOS_REV0.327_20261227",
   "revision_assignment_basis": "OWNER_STANDING_AND_CURRENT_SPECIFICATION_COMMAND",
-  "release_acceptance_record": "admin/REV0.327_OWNER_ACCEPTANCE.json",
+  "release_acceptance_record": "admin/REV0.328_OWNER_ACCEPTANCE.json",
   "current_canon_derivation": "GENERALIZED_OWNER_SPECIFIED_LANGUAGE_AND_EVIDENCE_RULES",
   "previously_public_source_hash_exceptions": [
     {
@@ -1155,6 +1156,6 @@
   ],
   "video_files_included": false,
   "github_publication_performed": true,
-  "publication_record": "admin/REV0.327_PUBLICATION.json",
+  "publication_record": "admin/REV0.328_PUBLICATION.json",
   "github_publication_requested": true
 }
