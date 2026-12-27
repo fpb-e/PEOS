@@ -3,6 +3,7 @@
 No authentication, language model, or semantic grader is provided here.
 The host supplies the current utterance separately from quotes/attachments.
 """
+import re
 from copy import deepcopy
 from pathlib import Path
 from peos_request import classify, resolve
@@ -15,6 +16,8 @@ from peos_response_policy import ANALYTIC_TASKS, ROLES, response_plan
 from peos_scoped_ledger import digest
 
 COMMON = (
+    'RUNTIME.CORRECTION.SUMMARY_COMPRESSION_GUARD', 'RUNTIME.OUTPUT.PRECOMMIT_AUDIT_REQUIRED',
+    'SPEC.EVIDENCE.SOURCE_STATUS_MATRIX', 'SPEC.EVIDENCE.SOURCE_SEPARATION',
     'SPEC.RESTORE.GLOBAL_PEOS_RESPONSE_CORE', 'SPEC.DEBATE.FAIRNESS_AND_SELF_CORRECTION',
     'SPEC.HUMOR.CONTEXTUAL', 'SPEC.CORRECTION.USER_OVERRIDE',
     'SPEC.LEARNING.FATHER_STYLE_STRUCTURE', 'SPEC.STYLE.RESPONSE_DENSITY_HARD_GATE',
@@ -74,7 +77,7 @@ def reviewed(context, reviewer, enabled):
         return dict(state='INVALID', findings=[])
 
 
-def prepare(root, runtime, snapshot, ticket, receipt, reviewer, *, full, review_enabled):
+def prepare(root, runtime, snapshot, ticket, receipt, reviewer, *, full, review_enabled, restore=None, evidence=None):
     role = runtime.coordinate
     rel = runtime.relationship_state
     decision = resolve(ticket['question'], ticket['task'])
@@ -93,15 +96,33 @@ def prepare(root, runtime, snapshot, ticket, receipt, reviewer, *, full, review_
                    quality_floor=plan['quality_floor']),
                    preprocessing={k:receipt[k] for k in ('local','sync','readback','ack')},
                    canon=canon_input(root, role, full))
+    if restore is not None:
+        if (restore['revision']!=request['canon']['revision']
+                or not all(speaker.get(k)==v for k,v in restore['speaker'].items())):
+            raise ValueError('unverified speaker or canon')
+        request['restored'] = deepcopy(restore)
+    if evidence is not None:
+        request['evidence'] = deepcopy(evidence)
     request['review'] = reviewed(request, reviewer, review_enabled)
     request['limits'] = ('確認できた材料の範囲に限って答える。'
                          if request['review']['state'] in ('INVALID','UNAVAILABLE','DISABLED') else '')
     return request
 
 
-def received(context, body, *, quotes=(), laughter=False):
+class SurfaceError(ValueError):
+    # Only allowlisted lint codes may cross the generator retry boundary.
+    def __init__(self, failures):
+        super().__init__(','.join(failures))
+        self.retry = 'RECHECK_REQUIRED'
+        if 'STACKED_LAUGHTER_FORBIDDEN' in failures:
+            self.retry = 'SEPARATE_LAUGHTER'
+        elif any('EXASPERATION_MARK' in item or item=='STACKED_HUMOR_MARK' for item in failures):
+            self.retry = 'CHECK_HUMOR_MARK_AND_TONE'
+
+
+def received(context, body, *, quotes=(), laughter=False, tone="NEUTRAL"):
     """Generator-side return format. Compute this from the actual received input."""
-    return dict(received=digest(context), body=body, quotes=list(quotes), laughter=laughter)
+    return dict(received=digest(context), body=body, quotes=list(quotes), laughter=laughter, tone=tone)
 
 
 def checked(context, reply, inspect):
@@ -118,9 +139,17 @@ def checked(context, reply, inspect):
                 or '「'+quote+'」' not in prose):
             raise ValueError('unbound quotation')
         prose = prose.replace('「'+quote+'」', '', 1)
-    failures = surface_violations(prose, genuine_laughter=reply.get('laughter') is True)
+    # Validate only generated prose before the host accepts it. A bound
+    # quotation, URL or code sample must never be silently rewritten.
+    tone=reply.get('tone', 'NEUTRAL')
+    if not isinstance(tone,str):raise ValueError('invalid tone')
+    # Markdown strong emphasis is visual formatting, not punctuation. Strip
+    # the delimiters only in the temporary view used by the existing lint.
+    visible=re.sub(r'(?<!\\)\*\*([^*\n]+)\*\*',r'\1',prose)
+    failures = surface_violations(visible,tone=tone,
+                                  genuine_laughter=reply.get('laughter') is True)
     if failures:
-        raise ValueError(','.join(failures))
+        raise SurfaceError(failures)
     verdict = inspect(deepcopy(context), body)
     if (type(verdict) is not dict or set(verdict) != CHECKS
             or any(v is not True for v in verdict.values())):
@@ -137,9 +166,21 @@ def generate(context, receipt, clock, generator, inspect):
         timing.finish(outcome, clock)
         try:
             reply = generator(payload, tuple(errors))
+            if context.get('evidence') and isinstance(reply,dict) and isinstance(reply.get('body'),str):
+                from peos_review_gate import review
+                from peos_continuity import Hold
+                report = review(reply['body'],**context['evidence'])
+                if report['holds'] or not report['stable']:
+                    raise Hold('draft requires evidence or local realignment')
+                reply = dict(reply,body=report['body'])
             body = checked(context, reply, inspect)
             break
+        except SurfaceError as exc:
+            errors.append(exc.retry)
         except ValueError as exc:
+            from peos_continuity import Hold
+            if isinstance(exc, Hold):
+                raise
             errors.append('INPUT_MISMATCH' if str(exc) == 'generation input receipt mismatch'
                           else 'RECHECK_REQUIRED')
     else:
@@ -158,3 +199,5 @@ def generate(context, receipt, clock, generator, inspect):
                 rule_hashes={k:v['sha256'] for k,v in context['canon']['rules'].items()},
                 sources=context['canon']['sources'], repairs=errors, host_checks='ACCEPTED',
                 actual_client_display='UNOBSERVED', generator_started_at='UNOBSERVED')
+
+# Part of the scoped PEOS host interface.

@@ -44,7 +44,7 @@ PAST = pattern(r'(?:って|と)(?:言っ|いっ|言わ|頼|お願い|教え|伝�
                r'(?:頼ん|尋ね|聞い|言っ|書い|指定し|相談し|お願いし|返し|答え|話し|まとめ|送っ)(?:た(?!ら|い|く|が)|でた|てた|てきた)',
                r'(?:言わ|聞か|頼ま|尋ねら)れ|という(?:話|意味|言葉|指定|お願い)|って(?:いう意味|話|意味|指定|指示|お願い)')
 SHORT = pattern(
-    r'(?:一言|ひとこと|ひと言|ひとことだけ|ひと文|[一二三123１２３](?:文|行|文字))(?:だけ|程度|くらい|ほど|以内)?(?:で|に)?',
+    r'(?:一言|ひとこと|ひと言|ひとことだけ|ひと文|[一二三123１２３](?:文字|文|行))(?:だけ|程度|くらい|ほど|以内)?(?:で|に)?',
     r'(?:短く|短めに?|短文で|手短に?|簡潔に?|端的に?|コンパクトに|簡単に|かいつまんで)',
     r'(?:要点|結論|答え|結果|名前|単語|番号|品名|商品名|日付|曜日|数字|時刻|数|一つ|ひとつ|[ぁ-ん]{1,8}か[ぁ-ん]{1,9}か)だけ(?:で)?',
     r'(?:理由|前置き|説明)(?:は|を)?(?:抜きで|なしで|省いて)')
@@ -58,23 +58,52 @@ MENTION = pattern(r'(?:返す|答える|まとめる|言う|する|なる|話す
 DIRECT = pattern(r'^(?:で|に)?(?:ね|よ|な|さ|お願い|頼む|頼める|いい|十分|大丈夫|OK|構わない|よろしく|返事|聞かせて|して|言って|くれる|ちょうだい|ください|くれ|もらえる|でいい|ていい|てね|にして|に絞って)',
                  r'^(?:どう思|どうす|どっち|どちら|何て|なんて|アドバイス|意見|相談|おすすめ|判定|選んで|決めて|どれ)',
                  r'教えて|聞かせて|答えて|お願い|挙げて|まとめて|言って|書いて|頼む|選んで|決めて|提案して|考えて|返して|助言して|送って|伝えて|出して|ちょうだい|ください|くれる|説明して')
+DISTRIBUTIVE = re.compile(r'^(?:ずつ|づつ|ごと|毎|単位|ずつに|おき|目|あたり|当たり|につき|ずつ、)')
+DECLINE_SHORT = re.compile(
+    r'^(?:は|も)?(?:答え|返さ|返事(?:を)?せ|まとめ|済まさ|済ませ|すませ|すまさ|書か|言わ|説明せ|し|収め|絞ら|終わらせ|片付け|決め)'
+    r'(?:ず|ぬ|ない|なく|んで)|^(?:は|も)?(?:せず|しない|しなく|じゃなく|ではなく|はなく|なくて|止めて|やめて)')
+FUTURE_TOPIC = re.compile(r'(?:[何誰]|どちら|どっち|どれ|どこ|いつ(?!も)|どう|すべき|しよう|いいか|良いか|おすすめ)')
 def current_length(text):
+    # A question ends its own topic. A comma can bridge an adverbial fragment
+    # and the instruction it governs, as in 次回は、短く。
     brief,basis=False,'DEFAULT'
-    future=False
-    for part in re.split(r'[。！？、,\n；]',text):
-        if not part: continue
-        if NOW.search(part): future=False
-        elif FUTURE.search(part): future=True
-        if future: continue
-        if CANCEL.search(part) and not PAST.search(part):
-            brief,basis=False,'CANCELLED'
-        for m in SHORT.finditer(part):
-            left,tail=part[:m.start()],part[m.end():]
-            if NEG.search(tail) or MENTION.search(tail) or PAST.search(tail): continue
-            if re.search('さっき|前に|昨日|以前|前回',left) and not NOW.search(left) and not PAST.search(left): continue
-            if not tail and not brief and m[0] in {'一言','ひとこと','ひと言','一文','１文','1文'} and left and not re.search('(?:は|だけ|を|で|も|今|に)$',left): continue
-            if not tail or SHORT.fullmatch(tail) or DIRECT.search(tail):
-                brief,basis=True,'REQUEST_THIS_TURN'
+    for sentence in re.split(r'[。！？\n；;]',text):
+        future=False
+        for part in re.split('[、,，]',sentence):
+            if not part: continue
+            now=NOW.search(part)
+            later=FUTURE.search(part)
+            if later or now:
+                future=bool(later and (not now or later.start()>now.start()))
+            if (future and later and re.match('来(?:週|月|年)は|明日は',later[0])
+                    and FUTURE_TOPIC.search(part[later.end():])):
+                first=SHORT.search(part)
+                cue=FUTURE_TOPIC.search(part,later.end())
+                if not first or cue.start()<first.start():future=False
+            if future: continue
+            # Keep explicit changes in textual order. A length embedded in
+            # an input unit or a negated request is not a short-answer order.
+            changes=[]
+            for cancel in CANCEL.finditer(part):
+                if not PAST.search(part[cancel.end():]) and not re.match('(?:なくて|は不要|しない|せず|しなく|なくても)',part[cancel.end():]):
+                    changes.append((cancel.start(),False))
+            for m in SHORT.finditer(part):
+                left,tail=part[:m.start()],part[m.end():]
+                if re.search('(?:文字|文|行)$',m[0]) and DISTRIBUTIVE.match(tail):continue
+                if re.search('(?:この|あの|その|先頭の|最後の|最初の|冒頭の)$',left) and re.match('(?:を|の|は|が|について|だけを)',tail):continue
+                if re.search('(?:一言|ひとこと|ひと言)$',m[0]) and tail.startswith(('ギャグ','ずつ','も','一句','一句ずつ')):continue
+                if MENTION.search(tail) or PAST.search(tail):continue
+                if re.search('さっき|前に|昨日|以前|前回',left) and not NOW.search(left) and not PAST.search(left):continue
+                if DECLINE_SHORT.match(tail) or NEG.search(tail):
+                    if not re.match('(?:って|という|とは|の意味|の指定|の指示|の話)',tail):
+                        changes.append((m.start(),False))
+                    continue
+                if not tail and not brief and m[0] in {'一言','ひとこと','ひと言','一文','１文','1文'} and left and not re.search('(?:は|だけ|を|で|も|今|に)$',left):continue
+                if not tail or SHORT.fullmatch(tail) or DIRECT.search(tail):
+                    changes.append((m.start(),True))
+            if changes:
+                brief=max(changes)[1]
+                basis='REQUEST_THIS_TURN' if brief else 'CANCELLED'
     return brief,basis
 
 # A decision can be asked for during banter. Conversely a report of a choice
@@ -135,3 +164,5 @@ def resolve(question, fixed=None):
 def classify(question, fixed=None):
     d=resolve(question,fixed)
     return d.kind,d.brief,d.kind_basis
+
+# Part of the scoped PEOS host interface.
