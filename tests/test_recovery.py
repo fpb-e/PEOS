@@ -33,7 +33,7 @@ class Environment:
         self.online=True
         self.generation=0
         self.change('plan','東棟')
-        manifest=json.loads((ROOT/'admin/REV0.331_OWNER_ACCEPTANCE.json').read_bytes())
+        manifest=json.loads((ROOT/'admin/REV0.332_OWNER_ACCEPTANCE.json').read_bytes())
         self.policy=dict(scope=scope,allowed=True,revision=manifest['revision'],
                          sources=manifest['five_canon_sha256'],speaker=dict(coordinate='MOTHER',
                          self_reference='俺',address='お母さん'),

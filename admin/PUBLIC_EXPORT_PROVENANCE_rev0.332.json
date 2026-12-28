@@ -2,52 +2,52 @@
   "canonical_documents": [
     {
       "path": "prompt/PEOS_CURRENT_DESIGNDOC_JP.md",
-      "source_sha256": "315a302f35a135422333d87f6c208abc9d1c4d2e6d07e3068ee09a4032676879",
+      "source_sha256": "bb5f3ee812fd999ae38764beed727637abc5190cb51c7b3ae8f3810783cc199a",
       "origin": "CURRENT_OWNER_ACCEPTED_CANON"
     },
     {
       "path": "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md",
-      "source_sha256": "ee112026821cd9c9d128001b3f0b94c026cceaea724333a9118e5ea4d2f6127e",
+      "source_sha256": "8bdb46d0a4ce20327f098e5c0d5da5cc1eb3d5b8ad6aa38f03674ada360a4b26",
       "origin": "CURRENT_OWNER_ACCEPTED_CANON"
     },
     {
       "path": "prompt/PEOS_CURRENT_PAPER_JP.md",
-      "source_sha256": "d2d3e17ec82378c258a832b4ffbd8362bf7318a148cda9012afa8ee66b4847b9",
+      "source_sha256": "33857b11a5a2e30ef2d779f2d253d176e739cbb5783fa4b4d88324e212e62e47",
       "origin": "CURRENT_OWNER_ACCEPTED_CANON"
     },
     {
       "path": "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md",
-      "source_sha256": "53cd75112afedd6a1c893da76b416a1e267047f745c4a92dbf4b7adbe65fde33",
+      "source_sha256": "84da21a83abf749e35f432e08e06ee280377f112f9dd1637277aba7c5fc003aa",
       "origin": "CURRENT_OWNER_ACCEPTED_CANON"
     },
     {
       "path": "prompt/PEOS_CURRENT_SPEC_JP.md",
-      "source_sha256": "949622b4389125d0fc35f3ff12a686289fc03ac0be16bbac010b0adf7a7ae080",
+      "source_sha256": "6789b4d5f16bbd59fcc4d5f80b9daf5032b7e79d862e2468ecc90e32363dd9e8",
       "origin": "CURRENT_OWNER_ACCEPTED_CANON"
     },
     {
-      "path": "history/rev0.330/prompt/PEOS_CURRENT_DESIGNDOC_JP.md",
-      "source_sha256": "6be9b7653050754b4f50488438484a120bb8f95d340dec1b1b8f160e020295f5",
+      "path": "history/rev0.331/prompt/PEOS_CURRENT_DESIGNDOC_JP.md",
+      "source_sha256": "315a302f35a135422333d87f6c208abc9d1c4d2e6d07e3068ee09a4032676879",
       "origin": "EXACT_PREVIOUSLY_PUBLIC_BYTES"
     },
     {
-      "path": "history/rev0.330/prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md",
-      "source_sha256": "cac4b0fe870f5023d7a228631bca72bca01b5cba09ca8455309e5399cf81e2b8",
+      "path": "history/rev0.331/prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md",
+      "source_sha256": "ee112026821cd9c9d128001b3f0b94c026cceaea724333a9118e5ea4d2f6127e",
       "origin": "EXACT_PREVIOUSLY_PUBLIC_BYTES"
     },
     {
-      "path": "history/rev0.330/prompt/PEOS_CURRENT_PAPER_JP.md",
-      "source_sha256": "97fd76fef7c4846418e78c57eeb5958af782837f7c6cdf5067ac7212d96cb610",
+      "path": "history/rev0.331/prompt/PEOS_CURRENT_PAPER_JP.md",
+      "source_sha256": "d2d3e17ec82378c258a832b4ffbd8362bf7318a148cda9012afa8ee66b4847b9",
       "origin": "EXACT_PREVIOUSLY_PUBLIC_BYTES"
     },
     {
-      "path": "history/rev0.330/prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md",
-      "source_sha256": "667c2356d7c4773d2b7446b35abd9ef74ad4b2242eaf0dec47e66ddd04ae96f6",
+      "path": "history/rev0.331/prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md",
+      "source_sha256": "53cd75112afedd6a1c893da76b416a1e267047f745c4a92dbf4b7adbe65fde33",
       "origin": "EXACT_PREVIOUSLY_PUBLIC_BYTES"
     },
     {
-      "path": "history/rev0.330/prompt/PEOS_CURRENT_SPEC_JP.md",
-      "source_sha256": "9c3c3b924f7c784e4a1a070f74b675dd50275d916894ec9311697b344aab1fa0",
+      "path": "history/rev0.331/prompt/PEOS_CURRENT_SPEC_JP.md",
+      "source_sha256": "949622b4389125d0fc35f3ff12a686289fc03ac0be16bbac010b0adf7a7ae080",
       "origin": "EXACT_PREVIOUSLY_PUBLIC_BYTES"
     }
   ],
@@ -1116,8 +1116,8 @@
   "private_runtime_snapshots_included": false,
   "publication_scope": "SPECIFICATIONS_CODE_AND_SYNTHETIC_TESTS",
   "raw_conversation_files_included": false,
-  "source_archive_sha256": "d5c27c2d8f2942c9c866c9ee7843051413ead1f64f2f3982fcb98ef0e537bf39",
-  "revision": "rev0.331",
+  "source_archive_sha256": "4c7f293babbb940c486986800a82ab0b6f9c6bce17af55373740f2b32612f1fc",
+  "revision": "rev0.332",
   "excluded_private_file_count_meaning": "Retained exclusions from earlier public releases. New member digests checked in the private build only.",
   "publicly_reusable_validation_code": [
     {
@@ -1126,11 +1126,11 @@
       "basis": "Exact bytes already present in the accepted public rev0.315; this is generic validator code, not conversation or private state."
     }
   ],
-  "candidate_id": "PEOS_REV0.331_20261228",
-  "target_revision": "rev0.331",
-  "previous_candidate_id": "PEOS_REV0.330_20261228",
+  "candidate_id": "PEOS_REV0.332_20261229",
+  "target_revision": "rev0.332",
+  "previous_candidate_id": "PEOS_REV0.331_20261228",
   "revision_assignment_basis": "OWNER_STANDING_AND_CURRENT_SPECIFICATION_COMMAND",
-  "release_acceptance_record": "admin/REV0.331_OWNER_ACCEPTANCE.json",
+  "release_acceptance_record": "admin/REV0.332_OWNER_ACCEPTANCE.json",
   "current_canon_derivation": "GENERALIZED_OWNER_SPECIFIED_LANGUAGE_AND_EVIDENCE_RULES",
   "previously_public_source_hash_exceptions": [
     {
@@ -1156,7 +1156,7 @@
   ],
   "video_files_included": false,
   "github_publication_performed": true,
-  "publication_record": "admin/REV0.331_PUBLICATION.json",
+  "publication_record": "admin/REV0.332_PUBLICATION.json",
   "github_publication_requested": true,
   "source_archive_scope": "ACCEPTED_PUBLIC_BASELINE"
 }

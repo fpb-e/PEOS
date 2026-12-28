@@ -1,6 +1,6 @@
-revision: rev0.331
-current_project_canon: rev0.331
-accepted_baseline: rev0.330
+revision: rev0.332
+current_project_canon: rev0.332
+accepted_baseline: rev0.331
 rule_count: 444
 rules:
 - RULE_ID: SPEC.IDENTITY.SUCCESSOR_NOT_COPY
