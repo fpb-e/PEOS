@@ -32,6 +32,8 @@ def authority_value(value):
     if not isinstance(value, dict):
         raise ValueError('current authority required')
     result = deepcopy(value)
+    for obsolete in ("fallback_project", "fallback_authority"):
+        result.pop(obsolete, None)
     current = normalize_revision(result.get('current_canon'))
     if not isinstance(result.get('accepted_baseline'), str):
         raise ValueError('previous accepted baseline must be text')
@@ -76,6 +78,8 @@ def specification_plan(authority, *, action, owner_authorized, request_id,
             raise ValueError('request ID reused with changed specification input')
         target = normalize_revision(previous.get('target_revision'))
         result = deepcopy(previous)
+        if result.get('target_authority'):
+            result['target_authority'] = authority_value(result['target_authority'])
         result.update(retry_reuses_assignment=True, current_authority=current,
                       effect='SUPERSEDED_NO_ROLLBACK' if key(current['current_canon']) > key(target)
                       else 'REUSE_ASSIGNED_RELEASE')

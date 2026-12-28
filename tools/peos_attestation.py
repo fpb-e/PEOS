@@ -7,10 +7,10 @@ from pathlib import Path
 import secrets
 import subprocess
 import time
-from peos_assessment import code, digest, valid, Hold, require
+from peos_assessment import CANON_ORDER, code, digest, valid, Hold, require
 
 ROLES = ('author', 'subject', 'observer', 'scorer')
-CHANNEL = 'PEOS_CHECK_32_V1'
+CHANNEL = 'PEOS_CHECK_V2'
 TRACE = ('access_log','communication_log','model_input_log','model_output_log',
          'first_display_log','archive_receipt')
 
@@ -48,6 +48,40 @@ def _unique(pairs):
 def _matches(actual, desired):
     return type(actual) is dict and all(
         k in actual and code(actual[k])==code(v) for k,v in desired.items())
+
+
+def verify_evidence(event, proof, policy):
+    """Require a separately administered head at the point of consumption.
+
+    Evidence comes only from the fixed verifier, never the respondent. The
+    verifier owns atomic consumption, anti-rollback storage and recovery.
+    """
+    seq = proof.get('sequence')
+    require(type(seq) is int and seq > 0, 'invalid sequence')
+    head = proof.get('journal_head')
+    require(type(head) is str and len(head) == 64 and
+            all(ch in '0123456789abcdef' for ch in head), 'invalid journal head')
+    require(_matches(proof, dict(external_sequence=seq, external_head=head,
+            independent_store=True, atomic_check_and_consume=True,
+            rollback_checked=True, live_authority=True)), 'witness mismatch')
+    require(valid(proof.get('storage_receipt')), 'no durable consumption receipt')
+    if event == 'preflight':
+        require(_matches(proof, dict(real_model=True, device_rehearsal=True,
+            independent_review=True, effective_settings=True, media_checked=True,
+            equivalence_checked=True, weights_pinned=True, input_order=list(CANON_ORDER),
+            extra_inputs=[], weaker_retry=False)), 'unqualified run')
+        if policy.network == 'OFFLINE':
+            require(_matches(proof, dict(new_network_namespace=True, loopback_up=False,
+                    ipv4_routes=0, ipv6_usable_routes=0, relay='')), 'not offline')
+        else:
+            require(_matches(proof, dict(relay=policy.relay, relay_only=True)),
+                    'unauthorized relay')
+    elif event == 'display':
+        require(_matches(proof, dict(actual_device=True, first_frame_sealed=True,
+                saved_sha256=proof['first_render_sha256'])), 'first frame not sealed')
+        for k in ('stream_log','first_frame_log','later_display_log','storage_readback'):
+            require(valid(proof.get(k)), 'incomplete display trail')
+
 
 
 class PipeVerifier:
@@ -113,6 +147,7 @@ class PipeVerifier:
                 access_audited=True,network_enforced=True,immutable_archive=True,
                 model_pinned=True)),'no independent grant')
         require(valid(a.get('audit_ref')),'no observation reference')
+        verify_evidence(event, a, self.policy)
         start,end=a['issued_unix'],a['expires_unix']
         require(type(start) is type(end) is int and t0<=t1 and
                 start<=t1<end and 0<end-start<=self.ttl,'expired or premature')

@@ -26,6 +26,11 @@ _PERIOD = re.compile(r'(?:\d{4}年)?\d{1,2}月(?:\d{1,2}日)?|(?:先々|先|今|
 _PAST = re.compile(r'先|昨|前|\d+月')
 _EXAMPLE = re.compile(r'例えば|たとえば|仮に|仮定|想定|試算|試しに|もしも|とする|としたら|という例|だとすれば')
 _NOT_CLAIM = re.compile(r'だと仮定|と仮定|とすれば|としたら|の場合|なら|とする|かもしれ|だろうか|見込み|未確認|の予想|を想定|とは言え|とは断定|とは限ら|わけでは|ではない|じゃない|ではなかった|じゃなかった|じゃなく|でなく|来ていない|の予定|の目標|でなかった|でなければ|だったら|だったか|ですか|ますか|[?？]')
+_REPORTED = re.compile(r'^\s*(?:だ|だった|です)?(?:そうです|そうだ|らしい|とのこと|という話|と聞|と伝えられ)')
+_CONDITION = re.compile(r'(?:[れけせえ]ば|ならば|の場合は|を前提に)[、,]?[^。！？、,]*$')
+_CONCLUSION = re.compile(r'^\s*(?:結論(?:として|から言うと)?|つまり|要するに|したがって)[、,：:は\s]')
+_PLAN = re.compile(r'(?:予定|上限|下限|目標|計画|見込み|定員|予想|予算)(?:は|が|を|の|[：:])?\s*$')
+_ASSERT = re.compile(r'^\s*(?:です|だ|である|でした|だった|で確定)?[。！]?\s*$')
 _ACTUAL = re.compile(r'実績|実測|実際の|実際に|記録上|確定値')
 _EVENT = re.compile(r'来てくれた|来場した|来た|参加した|出席した|届いた|売れた|だった|でした|確定|実績')
 _PROTECT = re.compile(r'```[\s\S]*?(?:```|\Z)|`[^`\n]*`|「[^」]*」|『[^』]*』|“[^”]*”|"[^"\n]*"|(?m:^\s*>[^\n]*)|https?://[^\s]+')
@@ -84,15 +89,31 @@ def _known(value):
     return isinstance(value,str) and bool(value.strip()) and value.strip().upper() not in ('UNKNOWN','NONE','UNVERIFIED','不明','未確認','不詳','未指定')
 
 def _facts(ctx,actor,target,unit):
+    # Resolve the source revision before testing values. A revocation may omit
+    # its value and must still supersede any older positive from that source.
+    groups={}
     for fact in ctx.get('facts',[]) or ():
         if not isinstance(fact,dict) or not (actor and target):continue
         if (fact.get('actor'),fact.get('target'))!=(actor,target):continue
         if not _known(fact.get('source')) or not _known(fact.get('period')):continue
-        if _unit(fact.get('unit'))!=unit or _value(fact.get('value')) is None:continue
-        if fact.get('revoked',False)is not False or fact.get('valid',True)is not True:continue
-        if fact.get('verified',True)is not True or fact.get('exact',True)is not True:continue
-        if fact.get('metric')is not None and not _known(fact['metric']):continue
-        yield fact
+        if _unit(fact.get('unit'))!=unit or fact.get('verified',True)is not True:continue
+        metric=fact.get('metric','attendance')
+        if not _known(metric) or ('slot' in fact and not _known(fact['slot'])):continue
+        key=(fact['source'],_period(fact['period']),metric,fact.get('slot'))
+        groups.setdefault(key,[]).append(fact)
+    for rows in groups.values():
+        if any('revision' in f for f in rows):
+            if not all(type(f.get('revision')) is int and f['revision']>0 for f in rows):continue
+            latest=max(f['revision'] for f in rows)
+            rows=[f for f in rows if f['revision']==latest]
+        # With a tie or no revision, never infer that a positive is newer.
+        if any(f.get('revoked',False)is not False or f.get('valid',True)is not True
+               or f.get('state','CONFIRMED')!='CONFIRMED' or f.get('exact',True)is not True
+               or str(f.get('kind')).upper() in ('REVOKED','WITHDRAWN','RETRACTED')
+               or str(f.get('status')).upper() in ('REVOKED','WITHDRAWN','RETRACTED','REPORTED','CONDITIONAL')
+               or _value(f.get('value')) is None for f in rows):continue
+        if any('revision' in f for f in rows) and len({str(f.get('kind')) for f in rows})!=1:continue
+        yield from rows
 
 def _paired_changes(text,masked,changes):
     """Keep the two sides of the comparison hypothetical, not a sighting."""
@@ -157,9 +178,13 @@ def check_quantities(text, context):
             key=(who,what,value,unit,metric)
             clause=prefix.split('、')[-1]
             comparison=_NOT_CLAIM.search(tail.split('、')[0])
+            if _REPORTED.match(tail):
+                row['kind']='reported'
+                continue
+            conclusion=bool(_CONCLUSION.match(prefix) and _ASSERT.fullmatch(tail) and not _PLAN.search(prefix))
             example=list(_EXAMPLE.finditer(prefix))
             introduced=bool(example and (not period or period.start()<example[-1].start() or not _PAST.search(when)))
-            if (introduced or (comparison and re.search('なら|とすれば|とする|仮定',comparison[0]))):
+            if (introduced or _CONDITION.search(prefix) or (comparison and re.search('なら|とすれば|とする|仮定',comparison[0]))):
                 row['kind']='hypothesis'
                 row['sources']=['draft@'+str(pos)]
                 cat=_CATEGORY.search(clause)
@@ -179,7 +204,7 @@ def check_quantities(text, context):
                 continue
             if not traces and not imp:
                 # A past observation needs its own support even without a numerical hypothesis.
-                actual = _ACTUAL.search(clause) or (period and _PAST.search(when)
+                actual = conclusion or _ACTUAL.search(clause) or (period and _PAST.search(when)
                                                     and _EVENT.search(tail))
                 if comparison or not actual:
                     continue
@@ -197,11 +222,11 @@ def check_quantities(text, context):
             if comparison:
                 row['kind']='nonassertive'
                 continue
-            direct=_ACTUAL.search(clause) or (period and (_PAST.search(when) or _EVENT.search(s)))
+            direct=conclusion or _ACTUAL.search(clause) or (period and (_PAST.search(when) or _EVENT.search(s)))
             if not direct and not linked:
                 row['kind']='possible_reuse'
                 continue
-            if period and '、' in prefix[period.end():].lstrip('、') and not linked and not _ACTUAL.search(clause):
+            if period and '、' in prefix[period.end():].lstrip('、') and not linked and not conclusion and not _ACTUAL.search(clause):
                 continue
             if uncertain or any(not x['exact']for x in traces):
                 row['kind']='ambiguous'
@@ -243,3 +268,5 @@ def check_quantities(text, context):
         a,b=change['start'],change['end']
         out['body']=out['body'][:a]+change['new']+out['body'][b:]
     return out
+
+# PEOS reference runtime. The host supplies permissions and durable storage.

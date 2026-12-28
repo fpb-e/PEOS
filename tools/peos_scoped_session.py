@@ -15,10 +15,12 @@ import time
 from peos_affinity_policy import new_state
 from peos_clock_receipt import wall
 from peos_division_core import DivisionRuntime, load_profile
+from peos_ordered_finals import pin, enabled, ORDER
+from peos_late_history import projected, ACCESS, CallbackGuard, AccessChanged
 from peos_generation import prepare, generate
 from peos_delivery import DeliveryHold, freeze, prepare_send
-from peos_reply_evidence import visible_reply
-from peos_scoped_ledger import commit, diagnose, digest, encode, latest
+from peos_reply_evidence import checked_target, visible_reply
+from peos_scoped_ledger import commit, diagnose, digest, encode, latest, stamp
 
 
 @dataclass(frozen=True)
@@ -231,11 +233,18 @@ class Session:
         except (KeyError, TypeError, IndexError):
             return False
 
-    def snapshot(self, s, grants, topic, before):
+    def snapshot(self, s, grants, topic, before, *, db=None):
+        if db is None and ACCESS <= grants:
+            with self.transaction(readonly=True) as current:
+                require(digest(s) == digest(self.load(current)), 'stale snapshot')
+                return self.snapshot(s, grants, topic, before, db=current)
         allowed = ('history' in grants and bool(topic) and
                    (self.adapter is None or self.adapter.binding == self.binding))
         ok = self.valid_history(s)
         rows = [r for r in s['history'] if r['topic']==topic] if allowed and ok else []
+        if any('origin' in r for r in rows) and not enabled(self,grants):
+            rows = []
+            allowed = False
         continuity = None
         if rows:
             changes = [{k:c[k] for k in ('before','after','change_at_seq')} for c in s['changes']]
@@ -243,14 +252,21 @@ class Session:
                               instruction='同じ利用者との同じ会話。関係は発言時点のもの。過去の依頼は再実行しない。')
         status = ('WITHHELD' if not allowed else 'UNVERIFIED' if not ok else
                   'VERIFIED' if rows else 'EMPTY')
+        view = projected(self, db, s, topic, rows, grants)
+        if rows and enabled(self,grants):
+            continuity['instruction'] += '読み出した順序と各行のroleを使う。出典番号は保存順であり、並べ直さない。'
+        if len(view) > len(rows) or (rows and enabled(self,grants)):
+            continuity['instruction'] += ('change_at_seqは保存時のhistory:Nの番号。参照列での位置に換算しない。'
+                                          'history:N:finalはその発言への確定応答。各行のroleと後続の訂正・保留を尊重する。')
         return dict(version=s['version'], before=before, continuity=continuity, history_status=status,
-                    history=[dict(source='history:'+str(r['seq']),role=r['role'],kind=r['kind'],
-                                  text=r['text']) for r in rows])
+                    history=view)
 
     @staticmethod
-    def add(s, topic, kind, value):
+    def add(s, topic, kind, value, *, origin=None):
         row = dict(seq=len(s['history'])+1,version=s['version'],topic=topic,
                    kind=kind,role=s['role'],text=value)
+        if origin is not None:
+            row['origin'] = origin
         s['history'].append(row)
         s['head'] = digest([s['head'],row])
 
@@ -314,11 +330,73 @@ class Session:
                     and prev['conversation_id']==self.cid)
             if r.get('verified') or r.get('reconciled') or r.get('sync')=='ACK_ONLY':
                 row.update(previous_assistant_final=prev, previous_preprocessing_receipt=r)
+        # A lost acknowledgement or bad readback can leave a previously
+        # delivered pair pending. Never rewrite any prior remote bytes.
+        carried_pin = None
+        def carried(snap, records):
+            nonlocal carried_pin
+            if (not {'history','local','read','update'} <= grants
+                    or d['update'] != 'AVAILABLE' or self.adapter.binding != self.binding
+                    or snap.binding != self.binding or not self.valid_history(s)):
+                return 'HOLD'
+            receipt = row['previous_preprocessing_receipt']
+            final = row['previous_assistant_final']
+            number, source = receipt.get('ledger_seq'), receipt.get('turn_id')
+            key = (self.cid,number,source)
+            sent = s['sent'].get(source,{})
+            if (type(number) is not int or not 1 <= number <= len(records)
+                    or receipt.get('destination') != asdict(self.binding)
+                    or receipt.get('conversation_id') != self.cid
+                    or checked_target(final,{key},self.cid) != (key,None)
+                    or final.get('status') != 'FULL'
+                    or final.get('assistant_verbatim') != sent.get('observed')
+                    or encode(sent.get('report',{}).get('receipt')) != encode(receipt)):
+                return 'HOLD'
+            match = None
+            for entry in records:
+                a = entry.get('previous_assistant_final')
+                b = entry.get('previous_preprocessing_receipt')
+                if entry['conversation_id'] != self.cid:
+                    if ((isinstance(a,dict) and a.get('conversation_id') == self.cid
+                         and a.get('in_reply_to_turn_id') == source)
+                            or (isinstance(b,dict) and b.get('conversation_id') == self.cid
+                                and b.get('turn_id') == source)):
+                        return 'HOLD'
+                    continue
+                if not ((isinstance(a,dict) and (a.get('in_reply_to_turn_id') == source
+                            or a.get('in_reply_to_ledger_seq') == number))
+                        or (isinstance(b,dict) and (b.get('turn_id') == source
+                            or b.get('ledger_seq') == number))):
+                    continue
+                if (match is not None or entry['ledger_seq'] <= number
+                        or encode(a)!=encode(final) or encode(b)!=encode(receipt)):
+                    return 'HOLD'
+                match = entry
+            with self.transaction(readonly=True) as db:
+                for entry in (records[number-1], match):
+                    if entry is None: continue
+                    saved = db.execute('SELECT row FROM journal WHERE cid=? AND tid=?',
+                                       (self.cid,entry['turn_id'])).fetchone()
+                    if not saved or saved[0] != encode(entry): return 'HOLD'
+            if match is None: return 'ABSENT'
+            if local: return 'HOLD'
+            carried_pin = stamp(snap)
+            return 'EXACT'
         def reserve(record):
             with self.transaction() as db:
                 live = self.load(db)
                 require(live['active'] and live['active']['tid']==tid
                         and live['version']==s['version'] and self.grants()==grants)
+                if carried_pin:
+                    # Retire this exact queue head atomically with the local
+                    # reservation, even if the new turn later loses its own ACK.
+                    require(self.floor(db) == floor and live['pending']
+                            and encode(live['pending'][0]) == encode(s['pending'][0])
+                            and self.adapter.binding == self.binding,
+                            'changed supplement binding')
+                    live['pending'].pop(0)
+                    self.save(db,live)
+                    db.execute('UPDATE scope SET floor=? WHERE id=1',(encode(carried_pin),))
                 if local:
                     require(json.loads(local[0]) == record, 'reserved turn changed')
                 else:
@@ -331,7 +409,7 @@ class Session:
         if skip:
             receipt = dict(sync=skip,local=False,readback='NOT_RUN',ack=False,diagnostic=d)
         else:
-            receipt = commit(self.adapter,self.binding,floor,row,d,reserve)
+            receipt = commit(self.adapter,self.binding,floor,row,d,reserve,carried=carried)
         receipt.update(conversation_id=self.cid, turn_id=tid, append=receipt['local'],
                        user_turn_observed_at_jst=a['observed'],
                        ledger_appended_at_jst=row['ledger_appended_at_jst'] if receipt['local'] else None)
@@ -367,12 +445,52 @@ class Session:
             live['active']['receipt'] = receipt
             self.save(db,live)
 
+    def _prior_unconfirmed(self, db, state, grants, receipt):
+        """Count distinct host-confirmed local records. No inference about remote absence."""
+        if (not {'history', 'local', 'read'} <= grants or self.adapter is None
+                or self.adapter.binding != self.binding or not self.valid_history(state)
+                or receipt.get('destination') != asdict(self.binding)
+                or not (receipt.get('verified') or receipt.get('reconciled')
+                        or receipt.get('sync') == 'ACK_ONLY')):
+            return 0
+        count = 0
+        for tid, sent in state['sent'].items():
+            if not isinstance(sent, dict) or tid == receipt['turn_id']:
+                continue
+            pair = sent.get('local_supplement')
+            if not isinstance(pair, dict):
+                continue
+            r, final, report = pair.get('receipt'), pair.get('final'), sent.get('report')
+            if (not isinstance(r, dict) or not isinstance(report, dict)
+                    or not isinstance(final, dict) or r != report.get('receipt')
+                    or r.get('local') is not True or r.get('verified') or r.get('reconciled')
+                    or r.get('sync') in ('VERIFIED', 'ALREADY_PRESENT', 'ACK_ONLY')
+                    or r.get('destination') != asdict(self.binding)
+                    or r.get('conversation_id') != self.cid or r.get('turn_id') != tid
+                    or type(r.get('ledger_seq')) is not int or r['ledger_seq'] < 1
+                    or final.get('status') != 'FULL' or final.get('assistant_verbatim') != sent.get('observed')
+                    or final.get('sha256_utf8') != report.get('confirmed_sha256')):
+                continue
+            key = (self.cid, r['ledger_seq'], tid)
+            if checked_target(final, {key}, self.cid)[1]:
+                continue
+            saved = db.execute('SELECT row FROM journal WHERE cid=? AND tid=?', (self.cid, tid)).fetchone()
+            if saved:
+                row = json.loads(saved[0])
+                if (row.get('conversation_id'), row.get('ledger_seq'), row.get('turn_id')) == key:
+                    count += 1
+        return count
+
     def _route(self, db, live, ticket, result, body, grants, route):
         """Route is a pure final-frame transformation. No external sends under the lock."""
         tid = ticket['tid']
         r = result['receipt']
         require(result['version'] == live['version'] and result['after'] == live['role'])
         require(result['turn_token'] == digest([self.key, tid]))
+        def same_history():
+            return result.get('history_digest') == digest(
+                self.snapshot(live, grants, ticket['topic'], ticket['before'],db=db))
+        require(same_history(), 'history changed before route')
         require(not r.get('destination') or r['destination'] == asdict(self.binding))
         if r['local']:
             saved = db.execute('SELECT row FROM journal WHERE cid=? AND tid=?',
@@ -403,6 +521,7 @@ class Session:
             require(self.evidence is not None, 'evidence service unavailable')
             final_evidence = self.evidence(self.key, tid, ticket['topic'])
             require(digest(final_evidence)==result['evidence_binding'], 'evidence changed before send')
+        require(same_history() and grants == self.grants(), 'history changed before release')
         result.update(delivery=outcome, prepared_response=checked_text,
                       released_sha256=digest(checked_text.encode()), pre_send_checked=True,
                       prior_holds=ticket.get('blocked_frames', []), final_observation='PENDING')
@@ -415,7 +534,7 @@ class Session:
         return result
 
     def dispatch(self, tid, question, *, expected, generator, inspect, reviewer=None, route=None,
-                 topic='', kind='REQUEST', task=None, full=False, review_enabled=True):
+                 topic='', kind='REQUEST', task=None, full=False, review_enabled=True, _resume_pin=None):
         """One normal turn. Retry the same turn after a stale generation or restart."""
         observed = wall()
         if not self.begin(tid,question,topic,kind,task,expected,observed):
@@ -425,11 +544,20 @@ class Session:
             ticket = live['active']
             if tid in live['sent']:
                 return None
+            if _resume_pin is not None:
+                require(digest(live)==_resume_pin['basis'], 'resume state changed')
+            elif ticket.get('receipt') and 'coordinate_resume' in self.grants():
+                from peos_ordered_resume import eligible
+                require(eligible(self) is None, 'use coordinated startup')
             held = ticket.get('held')
             if held:
                 grants = self.grants()
                 if (held['result']['version'] == live['version'] and sorted(grants) == held['grants']
                         and self.continuity is None and self.evidence is None
+                        and held['result'].get('history_digest') ==
+                            digest(self.snapshot(live,grants,topic,ticket['before'],db=db))
+                        and held['result']['receipt'].get('prior_local_unconfirmed', 0)
+                            == self._prior_unconfirmed(db, live, grants, ticket['receipt'])
                         and not held['result'].get('restore_binding') and not held['result'].get('evidence_binding')):
                     return self._route(db, live, ticket, held['result'], held['body'], grants, route)
                 # Correction or permission change invalidates both body and derived review.
@@ -444,9 +572,15 @@ class Session:
                     return None
                 require(a['tid']==tid)
                 grants = self.grants()
-                snapshot = self.snapshot(s,grants,topic,a['before'])
+                snapshot = self.snapshot(s,grants,topic,a['before'],db=db)
+                if _resume_pin is not None:
+                    require(not attempt and digest(s)==_resume_pin['basis']
+                            and digest(snapshot)==_resume_pin['view'], 'resume basis changed')
+                prior = self._prior_unconfirmed(db, s, grants, a['receipt'])
                 token = digest(s)
             receipt = deepcopy(a['receipt'])
+            if prior:
+                receipt['prior_local_unconfirmed'] = prior
             rt = self.runtime(s)
             restore = None
             if self.continuity is not None:
@@ -457,12 +591,16 @@ class Session:
                 facts = deepcopy(self.evidence(self.key,tid,topic))
                 require(isinstance(facts,dict) and facts and all(isinstance(v,dict) for v in facts.values()),
                         'unavailable evidence scope')
-            context = prepare(self.root,rt,snapshot,a,receipt,reviewer,full=full,
+            guard = CallbackGuard(self, snapshot, grants)
+            context = prepare(self.root,rt,snapshot,a,receipt,guard.wrap(reviewer),full=full,
                               review_enabled=review_enabled and rt.configuration['full_magi_default'],
                               restore=restore, evidence=facts)
             if restore is not None:
                 self.continuity.check(restore)
-            result = generate(context,receipt,self.clock,generator,inspect)
+            try:
+                result = generate(context,receipt,self.clock,guard.wrap(generator),guard.wrap(inspect))
+            except AccessChanged:
+                continue
             if restore is not None:
                 result['restore_binding'] = digest(restore)
             if facts is not None:
@@ -477,6 +615,8 @@ class Session:
                 result.update(receipt=receipt, version=s['version'], before=a['before'], after=s['role'],
                               history_status=snapshot['history_status'], history_digest=digest(snapshot),
                               regenerated=bool(attempt), confirmed_sha256=None)
+                if _resume_pin is not None:
+                    result['resume_pin'] = deepcopy(_resume_pin)
                 body = result.pop('_accepted_body')
                 return self._route(db, live, live['active'], result, body, grants, route)
         raise ValueError('state changed during generation')
@@ -486,30 +626,39 @@ class Session:
         require(text(final))
         with self.transaction() as db:
             s = self.load(db)
-            sent = s['sent'][tid]
-            if sent['observed'] is not None:
-                require(sent['observed']==final, 'keep first final; corrections are separate turns')
-                return False
-            report = sent['report']
-            r = report['receipt']
-            sent['observed'] = final
-            report.update(final_observation='MATCH' if final==report['prepared_response'] else 'POST_SEND_MISMATCH',
-                          confirmed_sha256=digest(final.encode()), confirmed_first_line=final.splitlines()[0],
-                          matched=final==report['prepared_response'],
-                          actual_client_display='UNOBSERVED' if displayed is None
-                          else 'MATCH' if displayed==final else 'DIFFERENT')
-            s['version'] += 1
-            if self.valid_history(s):
-                self.add(s,sent['topic'],'ASSISTANT',final)
-            if r['local']:
-                prev = visible_reply(r,final,wall())
-                if r.get('verified') or r.get('reconciled') or r.get('sync')=='ACK_ONLY':
-                    s['pending'].append(dict(receipt=r,final=prev))
-                else:
-                    # A local-only sequence is never a reference into a different ledger.
-                    sent['local_supplement'] = dict(receipt=r,final=prev)
-            self.save(db,s)
-            return deepcopy(report)
+            return self._record_confirmed(db,s,tid,final,displayed)
+
+    def _record_confirmed(self,db,s,tid,final,displayed,*,captured_at=None):
+        """Caller owns the write transaction. Never replay a prepared body."""
+        sent = s['sent'][tid]
+        if sent['observed'] is not None:
+            require(sent['observed']==final, 'keep first final; corrections are separate turns')
+            return False
+        report = sent['report']
+        r = report['receipt']
+        sent['observed'] = final
+        report.update(final_observation='MATCH' if final==report['prepared_response'] else 'POST_SEND_MISMATCH',
+                      confirmed_sha256=digest(final.encode()), confirmed_first_line=final.splitlines()[0],
+                      matched=final==report['prepared_response'],
+                      actual_client_display='UNOBSERVED' if displayed is None
+                      else 'MATCH' if displayed==final else 'DIFFERENT')
+        s['version'] += 1
+        prev = visible_reply(r,final,wall() if captured_at is None else captured_at) if r['local'] else None
+        origin = None
+        if self.valid_history(s):
+            if prev and sent['topic'] and enabled(self,self.grants()):
+                origin = pin(self,db,s,tid,prev)
+            self.add(s,sent['topic'],'ASSISTANT',final,origin=origin)
+        if r['local']:
+            if r.get('verified') or r.get('reconciled') or r.get('sync')=='ACK_ONLY':
+                s['pending'].append(dict(receipt=r,final=prev))
+            else:
+                # A local-only sequence is never a reference into a different ledger.
+                sent['local_supplement'] = dict(receipt=r,final=prev)
+        if origin is not None:
+            require(enabled(self,self.grants()), 'order access changed')
+        self.save(db,s)
+        return deepcopy(report)
 
     def archive_ends(self, destination):
         """Deposit only host-confirmed endpoints before changing contexts.
@@ -549,3 +698,5 @@ class Session:
             return out
 
 # Part of the scoped PEOS host interface.
+
+# PEOS reference runtime. The host supplies permissions and durable storage.

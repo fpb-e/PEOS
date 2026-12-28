@@ -7,6 +7,9 @@ import json, hashlib, sqlite3, unicodedata, re
 from contextlib import contextmanager
 from datetime import datetime, timezone
 
+CANON_ORDER = tuple('PEOS_CURRENT_' + name + '_JP.md' for name in
+                    ('SPEC','RUNTIME_GUARD','DESIGNDOC','PAPER','LOG_ANTHOLOGY'))
+
 class Hold(ValueError):
     """No exposure or grading credit permitted."""
 def require(v, reason):
@@ -27,8 +30,9 @@ class Coordinator:
     def __init__(self,db,docs_dir,pins,reserved,known,verify=None):
         """Only the assessment authority supplies the registry and expected document hashes."""
         self.docs = {f.name:f.read_bytes() for f in Path(docs_dir).glob('*.md')}
-        require(len(self.docs)==5 and {k:digest(b) for k,b in self.docs.items()}==pins, 'canon mismatch')
+        require(set(self.docs)==set(CANON_ORDER) and {k:digest(b) for k,b in self.docs.items()}==pins, 'canon mismatch')
         require(reserved and known and all(valid(s) for s in (*reserved,*known)), 'registry unavailable')
+        self.docs = {k: self.docs[k] for k in CANON_ORDER}
         self.reserved = frozenset(reserved)
         self.known = {norm(s) for s in known if norm(s)}
         require(self.known, 'empty exposure list')

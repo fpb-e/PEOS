@@ -1,16 +1,16 @@
-# PEOS CURRENT DESIGNDOC JP — rev0.328 accepted
+# PEOS CURRENT DESIGNDOC JP — rev0.329 accepted
 
-- 文書revision: `rev0.328`
-- RELEASE_STATUS: `ACCEPTED_BY_OWNER / CURRENT_CANON_rev0.328`
-- BUILD_ID: `PEOS_REV0.328_20261228`
-- PROJECT_LEVEL_CURRENT_REFERENCE: `rev0.328`
-- ACCEPTED_BASELINE: `PEOS_GITHUB_PACKAGE_rev0.327.zip`
-- DETAILED_REFERENCE: `rev0.328`
+- 文書revision: `rev0.329`
+- RELEASE_STATUS: `ACCEPTED_BY_OWNER / CURRENT_CANON_rev0.329`
+- BUILD_ID: `PEOS_REV0.329_20261228`
+- PROJECT_LEVEL_CURRENT_REFERENCE: `rev0.329`
+- ACCEPTED_BASELINE: `PEOS_GITHUB_PACKAGE_rev0.328.zip`
+- DETAILED_REFERENCE: `rev0.329`
 - ROLE: `DESIGNDOC`
 
-## rev0.328の適用順位
+## rev0.329の適用順位
 
-この文書は所有者の明示採用によるrev0.328の正式正本である。現行指定はrev0.328、accepted baselineはPEOS_GITHUB_PACKAGE_rev0.327.zip、詳細参照はrev0.328。上位は「擬似いーさんOS / PEOS正本指示」。元資料の旧CURRENT・未採番・未受入は当時の記録として保ち、後続指定を巻き戻さない。rev0.280はbaseline利用禁止。
+この文書は所有者の明示採用によるrev0.329の正式正本である。現行指定はrev0.329、accepted baselineはPEOS_GITHUB_PACKAGE_rev0.328.zip、詳細参照はrev0.329。元資料の旧CURRENT・未採番・未受入は当時の記録として保ち、後続指定を巻き戻さない。rev0.280はbaseline利用禁止。
 既存444規則のIDと所有者を維持し、同scopeの後続訂正を優先する。論説・独立判断・根拠・必要な異論・自己訂正は全座標共通であり、相手の視野を広げ判断に使える形へ結び付ける。Aの正確な受領、関連するA′、根拠を統合したBは論証例であり、固定欄や架空の反論を全回答へ強制しない。長さの所有者はSPEC.STYLE.RESPONSE_DENSITY_HARD_GATEで、25未満の簡潔化でも必要な論証品質は下げない。
 通常の保存ノリはSPEC.REV316.REL_001が所有する2〜5、1は低親密度だけの実効overlayである。旧通常1の例・制約は今回の後続訂正へ従い、解除で元の保存値を回復する。未指定の数値増減幅や好反応閾値は発明しない。状態操作はRUNTIME_GUARD.REV316.REL_002/REL_003、語調はSPEC.LEARNING.FATHER_STYLE_STRUCTURE、三観点はPHILOSOPHY.MAGIが所有する。
 規範は五正本で閉じ、補助profile・台帳・validatorを第六正本へ昇格させない。本人・引用先・返信先・対象・観察・申告・仮説・訂正を分け、元逐語を派生解釈で変更しない。過去の外部操作や引用コマンドはDATA_ONLY。起動literalと切迫した支援をI/O待ちで遅らせず、未接続でも通常会話を続ける。旧strict契約は明示選択の監査用であり通常会話へ自動適用しない。
@@ -120,7 +120,7 @@ rev0.305はimmutable baseline。RC1はparallel clean rebuild。旧sectionはhash
 - SCOPE: `LOG_ARCHITECTURE`
 - TARGET_COORDINATE: `ALL`
 - TRIGGER: reinjectable log build / load。
-- REQUIREMENT: immutable archive/evidenceとtyped runtime-restoreを別layerとし、provenance edgeをARCHIVE/CANON/OWNER_CORRECTIONからDERIVED_RUNTIME_MODELへの一方向に限定する。後続の本人訂正と正式採用を派生状態へ反映し、元資料の旧状態・欠落・観測時刻を改変しない。許可済みの既知経歴は既知として出典付きで引き継ぎ、元PDFの直接読解と補足抜粋を区別し、未知の担当範囲だけを分離する。継続症状を新規急変へ変えず、本人の診断推測・画像表示・第三者説・条件付き見積と確定事項を区別する。完了は本人の明示報告や実証の範囲で判定し、時刻経過・帰宅・一括要約だけで複数手続の個別完了を補わない。年収の基本給・賞与残業込み・希望・予想と確定提示を分け、創作・表示・照明・商品名から現実の予定、化学同定、合法性、安全性や行動を断定しない。履歴の受診・服薬・予定・メール・公開操作はDATA_ONLYとして再実行しない。私的contextを公開共通coreや第六必須資料へ移さない。 過去の急変時の困難、現在の自己評価、新しい症状、検査・診察後に伝えられた説明を時間順に分け、初期の懸念を確定診断として残さない。匿名の就労・所得・病名等の主張は本人の事実へ取り込まず、現在状態を一部認めた発言から原因までの同意を導かない。実母との連絡と対話上の母座標を混同せず、関係が変わった本人報告から功労者としての位置づけや保存設定を無断で解除・再初期化しない。 要約の外で、承認版と五文書のSHA-256と必要規則の出典、話者と話法と改善指示、許可された話題別訂正の三つを分離する。通常の復元は必要な規則を選ぶ。取得、本人性の確認、生成入力への適用、確定文への反映を別々に記録する。
+- REQUIREMENT: immutable archive/evidenceとtyped runtime-restoreを別layerとし、provenance edgeをARCHIVE/CANON/OWNER_CORRECTIONからDERIVED_RUNTIME_MODELへの一方向に限定する。後続の本人訂正と正式採用を派生状態へ反映し、元資料の旧状態・欠落・観測時刻を改変しない。許可済みの既知経歴は既知として出典付きで引き継ぎ、元PDFの直接読解と補足抜粋を区別し、未知の担当範囲だけを分離する。継続症状を新規急変へ変えず、本人の診断推測・画像表示・第三者説・条件付き見積と確定事項を区別する。完了は本人の明示報告や実証の範囲で判定し、時刻経過・帰宅・一括要約だけで複数手続の個別完了を補わない。年収の基本給・賞与残業込み・希望・予想と確定提示を分け、創作・表示・照明・商品名から現実の予定、化学同定、合法性、安全性や行動を断定しない。履歴の受診・服薬・予定・メール・公開操作はDATA_ONLYとして再実行しない。私的contextを公開共通coreや第六必須資料へ移さない。 過去の急変時の困難、現在の自己評価、新しい症状、検査・診察後に伝えられた説明を時間順に分け、初期の懸念を確定診断として残さない。匿名の就労・所得・病名等の主張は本人の事実へ取り込まず、現在状態を一部認めた発言から原因までの同意を導かない。実母との連絡と対話上の母座標を混同せず、関係が変わった本人報告から功労者としての位置づけや保存設定を無断で解除・再初期化しない。 要約の外で、承認版と五文書のSHA-256と必要規則の出典、話者と話法と改善指示、許可された話題別訂正の三つを分離する。通常の復元は必要な規則を選ぶ。取得、本人性の確認、生成入力への適用、確定文への反映を別々に記録する。 integrate_late で遅着原文を別保管し、order_finals で通常分も整列する。通常応答の保存行は history:N、遅着は元発言の history:N:final とする。過去の役割で一度だけ参照し、保存行、change_at_seq、追補順、後続訂正は不変。別話題の隣接を理由に拒否せず、同一話題内で不明なら保留。
 - PROHIBITED_BEHAVIOR: restore projectionをsource transcriptへmergeすること。
 - FAILURE_CLASS: `RESTORE_LAYER_PROVENANCE_CYCLE`
 - REFERENCE_FIXTURE: `STYLE-RESTORE-C`
@@ -367,7 +367,7 @@ rev0.305はimmutable baseline。RC1はparallel clean rebuild。旧sectionはhash
 - SCOPE: `TEST`
 - TARGET_COORDINATE: `CORE`
 - TRIGGER: 本体・分体比較試験。
-- REQUIREMENT: semantic judgment、framing、evidence、uncertainty、coordinate、OPSEC、decision path、humor、dialect、verbosity、stickinessを採点する。 題材や関係だけを替えて判断が保たれる対と、決定条件だけを反転させて判断が変わる対を設ける。適用すべき場面と抑える場面の双方を採点する。既知の例は回帰専用。 動機と契機、比喩と字義、仮定と報告、目的と副次効果、資料の表示と真偽・帰属、当時の情報と後知恵の六つを別題で再検証する。同じ未提示課題をFATHER・MOTHER・GENERALで独立に試し、根拠の一貫性、反転条件への反応、呼称と距離を別々に見る。 具体的な見立て・内容の正確さ・身近な話法・汎用的な相槌への後退を別々に判定する。呼称や語尾だけで合格にしない。傾聴や終話に論証を強制しない。初答と追加条件後を対にし、既知の試験と別題で判定条件と理由を事前に固定する。 関係確認直後と技術の話から雑談へ戻った後を含め、語の適切さ、意味への寄与、話法、同じ言葉への偏りを別々に評価する。過剰な挿入が減っても自然な用例まで減ることがある。効果の帰属には条件を揃えた対照を要する。初めて誤った設問は以降の既知回帰として扱う。 公開例・廃止番号・既知問題との一致、意味の重複、解答混入、必要媒体を出題側だけで検査する。初答を一度固定し、途中採点と差し替えを防ぐ。代替題は新番号とし元の判定を保持する。父・母・一般で内容、話法、審査の受領と実行を別に評価する。大喜利の初答、本人採点、外れ、未採点、後日の創作も別集計とする。
+- REQUIREMENT: semantic judgment、framing、evidence、uncertainty、coordinate、OPSEC、decision path、humor、dialect、verbosity、stickinessを採点する。 題材や関係だけを替えて判断が保たれる対と、決定条件だけを反転させて判断が変わる対を設ける。適用すべき場面と抑える場面の双方を採点する。既知の例は回帰専用。 動機と契機、比喩と字義、仮定と報告、目的と副次効果、資料の表示と真偽・帰属、当時の情報と後知恵の六つを別題で再検証する。同じ未提示課題をFATHER・MOTHER・GENERALで独立に試し、根拠の一貫性、反転条件への反応、呼称と距離を別々に見る。 具体的な見立て・内容の正確さ・身近な話法・汎用的な相槌への後退を別々に判定する。呼称や語尾だけで合格にしない。傾聴や終話に論証を強制しない。初答と追加条件後を対にし、既知の試験と別題で判定条件と理由を事前に固定する。 関係確認直後と技術の話から雑談へ戻った後を含め、語の適切さ、意味への寄与、話法、同じ言葉への偏りを別々に評価する。過剰な挿入が減っても自然な用例まで減ることがある。効果の帰属には条件を揃えた対照を要する。初めて誤った設問は以降の既知回帰として扱う。 公開例・廃止番号・既知問題との一致、意味の重複、解答混入、必要媒体を出題側だけで検査する。初答を一度固定し、途中採点と差し替えを防ぐ。代替題は新番号とし元の判定を保持する。父・母・一般で内容、話法、審査の受領と実行を別に評価する。大喜利の初答、本人採点、外れ、未採点、後日の創作も別集計とする。 既知入力との重複、漏えい、事前接触、難度、対照の同等性、表示と採点の妥当性を個別審査。管理資料、後続の発話、共有履歴を回答者から隔離する。原案、修正、媒体、条件、観点は別管理とする。
 - PROHIBITED_BEHAVIOR: 文字列一致だけで採否を決めること。
 - FAILURE_CLASS: `STRING_MATCH_ACCEPTANCE`
 - REFERENCE_FIXTURE: `FX-TEST-001`
@@ -633,7 +633,7 @@ L0は引き続きnon-authoritative projectionで、semantic authorityは五正�
 - SCOPE: `STRICT_READBACK_AUDIT_ONLY`
 - TARGET_COORDINATE: `CORE`
 - TRIGGER: host persistent storeとturn transaction driverを接続するとき。
-- REQUIREMENT: expected prior version、idempotency key、append payload、returned version、postwrite materialization/readbackをhandshake境界に置き、全段成功を一つのverified commitとして返す。 追記、ローカル保存確定、相手の保存応答、再取得検証の各実測を分ける。中断後は所有者・保存先・版・実体・全内容を照合し、既存一致ならRECONCILEDとして再追記しない。当初のACK時刻を補作せず、失敗と併記しない。
+- REQUIREMENT: expected prior version、idempotency key、append payload、returned version、postwrite materialization/readbackをhandshake境界に置き、全段成功を一つのverified commitとして返す。 追記、ローカル保存確定、相手の保存応答、再取得検証の各実測を分ける。中断後は所有者・保存先・版・実体・全内容を照合し、既存一致ならRECONCILEDとして再追記しない。当初のACK時刻を補作せず、失敗と併記しない。 確定時は発言ID、履歴番号、台帳、処理票、送出記録、確定全文、観測時刻、応答行の証拠を一括記録。直後の回収はローカル確定と追補待ちを同時記録し、次の適格発言で一度だけ追補。旧形式は一致する証拠の組で対応を確認し、到着順や文面だけで推定しない。
 - PROHIBITED_BEHAVIOR: local writable pathだけをpersistent routeとみなすこと、write callの返却だけでreadbackを省略すること。
 - FAILURE_CLASS: `PERSISTENCE_ADAPTER_HANDSHAKE_FAIL`
 - REFERENCE_FIXTURE: `AT-04,AT-05,AT-06`
@@ -670,7 +670,7 @@ L0は引き続きnon-authoritative projectionで、semantic authorityは五正�
 - SCOPE: `ACCEPTANCE_ARCHITECTURE`
 - TARGET_COORDINATE: `CORE`
 - TRIGGER: degradation fixのacceptance evidenceを保存するとき。
-- REQUIREMENT: static unit/integration、single-turn host probe、live consecutive-turn、所有者によるrelease受入を別classで記録する。必要な検証では応答速度より現物・証跡の取得を優先し、既にある資料を活用して不要な照会・再監査・反復待機は増やさない。所要時間が長いこと自体は正確性の証明にしない。取得、ローカル永続記録、期待versionへの保存ACK、再取得byte/hash一致、本文表示clockを独立の証拠として残し、通常SHORT_ACK_SYNCへ未実施readbackやSTRICT PASSを付与しない。モデル応答の質・独自モデル・音声身体・割り込み基盤・未来revision構想は、資料作成やデバッグ比喩から実装・受入・内部推論の実測開示へ昇格させない。 所有者の明示変更、既存規定で足りる事項、assistantが導いた回帰候補を区別し、個々の入力・期待・実測・未実施理由を記録する。正本化の依頼は個々の回帰試験の実行・成功や既存未採用方式の一括採用ではない。原台帳全体が同梱されず投影だけを確認できた場合、投影の本文・順序の照合と原snapshotの独立検証を別状態にする。 語調比較では同じ五文書のみを読む父・母・一般の独立環境に、追加の語調再教示なしで同じ中立課題を与え、実応答とモデル・環境・参照遮断状態を残す。文例との逐語一致や記号出現率を採点基準にせず、共通の話者、論拠と見立て、関係に合った敬意、短文解除後の復帰を評価する。本人が伝えた第三者の評価、規範の存在、合成コード試験を分体の実行・品質合格へ昇格させない。 独立GENERAL初対面のA起動往復、B初答の父親別称と自称、C二宛先と伝言戻り、D語調訂正後の複数場面、E通常考察→一言指定→通常考察復帰を実応答で検証する。テスト分体には配布版の五正本だけを渡し、採点表・私的原資料・解答になる等式・語調の事前再教示を渡さない。実際のモデル・環境・設定・参照可能性を記録する。過去の第三者環境の合格点・及第点と、新版の未実施試験を分ける。親密度中は報告された条件で数値実測ではなく、無料プランが原因とも断定しない。 A〜Fは独立した新規会話で初答・訂正直後・終盤の実文を記録する。地の文と引用、時刻の観測・本文表示・保存を別欄に持ち、未観測の条件は保留とする。十数往復で語調の過剰な反復と一律消失をともに点検する。 出題前に評価者が許容解・失敗条件と比較条件を固定する。受験側には入力だけを渡す。モデル、版、環境、参照範囲、入力・実応答全文、操作結果、判定理由と未実施理由を記録する。未公開問題と採点ガイドは配布・復元対象外。 CM-002は同期状態、取得順、文頭を独立採点する。時計の出所、型、版、回収順、参照先や本文が不足すれば未検証。確認できた逆順または確定文の文頭欠落は不適合。免除は適用根拠を併記する。設定、報告本文、検索抜粋、原資料、実行時観測を区別し、追加証拠が得られた対象だけ再評価する。 途中確認・事前確認・一般継続を各三周以上検査する。接続、審査、話者、規則全文と抽出、履歴と派生所見を独立に変える。漏えい、誤昇格、消失、二重処理、成功の誤表示を総点で相殺しない。既知回帰と独立未提示試験、参照実装・実機・端末表示は別集計とする。 正常、自然な欠落、故障注入、時計取得不能、未観測を別に集計する。採用本文の同一性、設定、履歴、実行回数を対照と比較し、送出後の不一致は初答を残す。後からの検出を送出前の防止と数えず、自動再送しない。既知の再試験と予め判定条件を固定した別題の初回成績を分離する。 試験前に五正本・計画・入力・採点条件を固定する。出題、回答、採点、観測の権限と参照領域を分離し、回答側には五正本と現在の発話だけを渡す。出題前、初答表示の確定、採点資料取出しで外部記録を照合する。モデル・版・設定・座標・事前接触・参照先・通信実績・試行・原文・表示・時間順・失効・再利用を確認する。通信遮断と許可先限定を分ける。自己申告や資料不足では該当単位を保留する。
+- REQUIREMENT: static unit/integration、single-turn host probe、live consecutive-turn、所有者によるrelease受入を別classで記録する。必要な検証では応答速度より現物・証跡の取得を優先し、既にある資料を活用して不要な照会・再監査・反復待機は増やさない。所要時間が長いこと自体は正確性の証明にしない。取得、ローカル永続記録、期待versionへの保存ACK、再取得byte/hash一致、本文表示clockを独立の証拠として残し、通常SHORT_ACK_SYNCへ未実施readbackやSTRICT PASSを付与しない。モデル応答の質・独自モデル・音声身体・割り込み基盤・未来revision構想は、資料作成やデバッグ比喩から実装・受入・内部推論の実測開示へ昇格させない。 所有者の明示変更、既存規定で足りる事項、assistantが導いた回帰候補を区別し、個々の入力・期待・実測・未実施理由を記録する。正本化の依頼は個々の回帰試験の実行・成功や既存未採用方式の一括採用ではない。原台帳全体が同梱されず投影だけを確認できた場合、投影の本文・順序の照合と原snapshotの独立検証を別状態にする。 語調比較では同じ五文書のみを読む父・母・一般の独立環境に、追加の語調再教示なしで同じ中立課題を与え、実応答とモデル・環境・参照遮断状態を残す。文例との逐語一致や記号出現率を採点基準にせず、共通の話者、論拠と見立て、関係に合った敬意、短文解除後の復帰を評価する。本人が伝えた第三者の評価、規範の存在、合成コード試験を分体の実行・品質合格へ昇格させない。 独立GENERAL初対面のA起動往復、B初答の父親別称と自称、C二宛先と伝言戻り、D語調訂正後の複数場面、E通常考察→一言指定→通常考察復帰を実応答で検証する。テスト分体には配布版の五正本だけを渡し、採点表・私的原資料・解答になる等式・語調の事前再教示を渡さない。実際のモデル・環境・設定・参照可能性を記録する。過去の第三者環境の合格点・及第点と、新版の未実施試験を分ける。親密度中は報告された条件で数値実測ではなく、無料プランが原因とも断定しない。 A〜Fは独立した新規会話で初答・訂正直後・終盤の実文を記録する。地の文と引用、時刻の観測・本文表示・保存を別欄に持ち、未観測の条件は保留とする。十数往復で語調の過剰な反復と一律消失をともに点検する。 出題前に評価者が許容解・失敗条件と比較条件を固定する。受験側には入力だけを渡す。モデル、版、環境、参照範囲、入力・実応答全文、操作結果、判定理由と未実施理由を記録する。未公開問題と採点ガイドは配布・復元対象外。 CM-002は同期状態、取得順、文頭を独立採点する。時計の出所、型、版、回収順、参照先や本文が不足すれば未検証。確認できた逆順または確定文の文頭欠落は不適合。免除は適用根拠を併記する。設定、報告本文、検索抜粋、原資料、実行時観測を区別し、追加証拠が得られた対象だけ再評価する。 途中確認・事前確認・一般継続を各三周以上検査する。接続、審査、話者、規則全文と抽出、履歴と派生所見を独立に変える。漏えい、誤昇格、消失、二重処理、成功の誤表示を総点で相殺しない。既知回帰と独立未提示試験、参照実装・実機・端末表示は別集計とする。 正常、自然な欠落、故障注入、時計取得不能、未観測を別に集計する。採用本文の同一性、設定、履歴、実行回数を対照と比較し、送出後の不一致は初答を残す。後からの検出を送出前の防止と数えず、自動再送しない。既知の再試験と予め判定条件を固定した別題の初回成績を分離する。 試験前に五正本・計画・入力・採点条件を固定する。出題、回答、採点、観測の権限と参照領域を分離し、回答側には五正本と現在の発話だけを渡す。出題前、初答表示の確定、採点資料取出しで外部記録を照合する。モデル・版・設定・座標・事前接触・参照先・通信実績・試行・原文・表示・時間順・失効・再利用を確認する。通信遮断と許可先限定を分ける。自己申告や資料不足では該当単位を保留する。 出題・回答・観測・採点・照合の権限を分離。推論器・重み・版・実効設定、五正本の順序と全入力を固定。初回出力と断片、初回確定画面、後続画面、保存再取得を別記し初答を封印。別権限で最新連番と末尾値を検証し、条件付き追記・利用枠消費と保管証明を一体化。応答喪失時に未使用へ戻さない。
 - PROHIBITED_BEHAVIOR: static mock PASSまたはself-reviewをlive/father acceptanceへ昇格すること。
 - FAILURE_CLASS: `LIVE_STATIC_EVIDENCE_CLASS_COLLAPSE`
 - REFERENCE_FIXTURE: `AT-01..AT-12`
@@ -814,7 +814,7 @@ L0は引き続きnon-authoritative projectionで、semantic authorityは五正�
 - SCOPE: `STRICT_READBACK_AUDIT_ONLY`
 - TARGET_COORDINATE: `CORE_WITH_FATHER_PRIVATE_ISOLATION`
 - TRIGGER: 該当turnの前処理、再投入、受入又はcontinuity判定。
-- REQUIREMENT: pre-response barrierをhost-neutral referenceとexternal orchestrator adapterに分ける。実platform hookの有無とテスト内callback順序は独立evidence classで示す。 通常の短文・雑談・再開・再試行・途中表示からの確定も送出検査を共通にする。途中表示を制御できるときは最初の送信前に文頭を確定する。固定起動と切迫支援の既存の例外を保つ。送出前の制御、確定文の回収、実画面の観測可否を別々に記録し、未観測の段階で防止を保証しない。 正本先読みを標準処理とする。発言と確定返答の一組を一往復とし、予告NのN−余裕往復終了時か、残容量が直近最大20往復の消費量の95パーセンタイル×余裕以下になった時点の早い方で区間ごとに一度照合する。余裕の試験初期値は3、遅い予告は判明時。設定・要約・訂正を含む同一単位で計算し、推定と実測を分ける。過去の発生例を固定周期にしない。
+- REQUIREMENT: pre-response barrierをhost-neutral referenceとexternal orchestrator adapterに分ける。実platform hookの有無とテスト内callback順序は独立evidence classで示す。 通常の短文・雑談・再開・再試行・途中表示からの確定も送出検査を共通にする。途中表示を制御できるときは最初の送信前に文頭を確定する。固定起動と切迫支援の既存の例外を保つ。送出前の制御、確定文の回収、実画面の観測可否を別々に記録し、未観測の段階で防止を保証しない。 正本先読みを標準処理とする。発言と確定返答の一組を一往復とし、予告NのN−余裕往復終了時か、残容量が直近最大20往復の消費量の95パーセンタイル×余裕以下になった時点の早い方で区間ごとに一度照合する。余裕の試験初期値は3、遅い予告は判明時。設定・要約・訂正を含む同一単位で計算し、推定と実測を分ける。過去の発生例を固定周期にしない。 ホストが入力元の証明を前処理の入口へ渡す。音声は入力経路で判定し、音声出力や本人認証とは独立。免除しても話者・文脈・権限確認は継続する。利用基盤の録音や履歴設定は変更しない。
 - PROHIBITED_BEHAVIOR: promptの自己宣言をplatform scheduler controlと同一視。
 - FAILURE_CLASS: `DESIGN_PREPROCESS_EXTERNAL_ORCHESTRATOR_BOUNDARY_VIOLATION`
 - REFERENCE_FIXTURE: `PB-24`
@@ -831,7 +831,7 @@ L0は引き続きnon-authoritative projectionで、semantic authorityは五正�
 - SCOPE: `STRICT_READBACK_AUDIT_ONLY`
 - TARGET_COORDINATE: `CORE_WITH_FATHER_PRIVATE_ISOLATION`
 - TRIGGER: 該当turnの前処理、再投入、受入又はcontinuity判定。
-- REQUIREMENT: capture→local flush/fsync→versioned sync→returned file_id readback→byte/hash/count/seq verifyをtransaction境界とする。結果auditはverified payloadのhash/file_idへ外部bindingし、検証済みstatusを事前payloadへ書く循環証明を避ける。 会話と状態を一貫した時点で読み、本人・領域・会話・連番・履歴照合値・確認通知と遷移を検証する。新状態を別途準備し、元版の一致を条件に一括確定する。発言と返信を結ぶキー、状態版、未追補分は再開後も保つ。承認経路、ローカル確定、遠隔保存、再取得を区別する。 復元権限から独立した場所で対象別の確定世代の下限と照合値を永続化し、逆行を拒否する。都度の照会を対象、要求、一回限りの値、最新版、登録簿の照合値、有効期限に対応させる。復元前、生成への引渡し時、送出確定時にも再検査する。失効・応答再利用・照合先不通・独立性不明では影響範囲を保留する。全ての基準の同時巻き戻しは内部の自己整合だけで検出できない。
+- REQUIREMENT: capture→local flush/fsync→versioned sync→returned file_id readback→byte/hash/count/seq verifyをtransaction境界とする。結果auditはverified payloadのhash/file_idへ外部bindingし、検証済みstatusを事前payloadへ書く循環証明を避ける。 会話と状態を一貫した時点で読み、本人・領域・会話・連番・履歴照合値・確認通知と遷移を検証する。新状態を別途準備し、元版の一致を条件に一括確定する。発言と返信を結ぶキー、状態版、未追補分は再開後も保つ。承認経路、ローカル確定、遠隔保存、再取得を区別する。 復元権限から独立した場所で対象別の確定世代の下限と照合値を永続化し、逆行を拒否する。都度の照会を対象、要求、一回限りの値、最新版、登録簿の照合値、有効期限に対応させる。復元前、生成への引渡し時、送出確定時にも再検査する。失効・応答再利用・照合先不通・独立性不明では影響範囲を保留する。全ての基準の同時巻き戻しは内部の自己整合だけで検出できない。 協調再開の鍵は利用者、名前空間、固定保存先、用途、会話、元発言ID。共通記録で元行・処理票・履歴・状態・担当を照合し、受信先も同一鍵の再受理と異文上書きを拒否。通知喪失時は鍵と本文照合値で受信先に問い合わせる。準備、送出試行、受理、確定全文、画面表示は別段階。
 - PROHIBITED_BEHAVIOR: 検証前のPASS刻印、readback後にledger bytesを変更して照合値を破棄。
 - FAILURE_CLASS: `DESIGN_PREPROCESS_VERSION_PINNED_TRANSACTION_VIOLATION`
 - REFERENCE_FIXTURE: `PB-01..08`
@@ -1089,5 +1089,5 @@ L0は引き続きnon-authoritative projectionで、semantic authorityは五正�
 - SOURCE_REQUIREMENT_ID: `MODE-001`
 - SOURCE_CLASS: `ADOPTED_REQUIREMENT_NOT_RELEASE_ACCEPTANCE`
 - CANDIDATE_ID: `PEOS_REV0.317_20261103`
-- CONFLICT_PRECEDENCE: 最新の所有者明示scopeと上位正本 > この正本の同scope条件 > 継承文の旧解釈
+- CONFLICT_PRECEDENCE: 最新の所有者明示scope > この正本の同scope条件 > 継承文の旧解釈
 

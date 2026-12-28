@@ -45,7 +45,7 @@ def check_lineage(text,ctx):
     seen=set()
     for subject,predicate in ctx['claims']:
         if predicate=='無料' and isinstance(subject,str) and subject:
-            pattern=re.escape(subject)+r'(?:は|が)無料(?:なのは(?:確かに)?魅力だけど、(?:無料で)?|です|だ|である)?'
+            pattern=re.escape(subject)+r'(?:は|が)(?:無料|料金不要)(?:なのは(?:確かに)?魅力だけど、(?:無料で)?|です|だ|である)?'
         elif predicate=='増加' and subject in METRICS:
             pattern=r'(?:せっかく)?(?P<term>'+'|'.join(METRICS[subject])+r')(?:が|も|は)(?:増えた|増加した|倍増した)(?:のに、)?'
         else:
@@ -79,3 +79,5 @@ def check_lineage(text,ctx):
     for x in sorted(out['changes'],key=lambda r:-r['start']):
         out['body']=out['body'][:x['start']]+x['new']+out['body'][x['end']:]
     return out
+
+# PEOS reference runtime. The host supplies permissions and durable storage.

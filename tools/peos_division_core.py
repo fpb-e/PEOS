@@ -41,7 +41,7 @@ def load_profile(root):
     value = json.loads((root / PROFILE).read_text(encoding='utf-8'))
     if value['kind'] != 'DERIVED_DEPLOYMENT_PROFILE_NOT_CANON':
         raise ValueError('a deployment profile cannot promote itself to a canon')
-    restore = json.loads((root / 'runtime/PEOS_SESSION_RESTORE_rev0.328.json').read_text())
+    restore = json.loads((root / 'runtime/PEOS_SESSION_RESTORE_rev0.329.json').read_text())
     if value['authority'] != restore['authority']:
         raise ValueError('profile authority must match the explicit public authority')
     expected = {f'prompt/PEOS_CURRENT_{owner}_JP.md' for owner in
@@ -96,14 +96,20 @@ def compile_core(root, coordinate='GENERAL', adapter=None):
 
 
 def generated_prose(text):
-    """Ignore Markdown code and URLs when checking generated surface marks.
-
-    Callers pass quoted original material separately with verbatim=True.
-    This is a narrow surface lint, not a parser or a semantic style score.
-    """
-    text = re.sub(r'(?ms)^\s*(`{3,}|~{3,})[^\n]*\n.*?^\s*\1\s*$', '', text)
-    text = re.sub(r'(`+)[^\n]*?\1', '', text)
-    return re.sub(r'https?://[^\s<>]+', '', text)
+    """Build a disposable lint view. A protected span keeps a word boundary."""
+    protected = '\ufffc'
+    text = re.sub(r'(?ms)^[ \t]*((`|~)\2{2,})[^\n]*\n.*?^[ \t]*\1\2*[ \t]*(?=\r?$)',
+                  protected, text)
+    text = re.sub(r'(?<!`)(`+)(?!`)[^\n]*?(?<!`)\1(?!`)', protected, text)
+    text = re.sub(r'\(https?://[^\s<>)]+\)|https?://[^\s<>]+', protected, text)
+    text = re.sub(r'[\u200b\u2060\ufeff]', '', text)
+    # Remove paired presentation delimiters only after protecting literals.
+    # Keep underscores in ordinary identifiers, including a variable named w.
+    for pattern in (r'(?<!\\)(\*{1,3})([^*\n]+)\1',
+                    r'(?<![\\a-zA-Z0-9_])(_{1,3})([^_\n]+)\1(?![a-zA-Z0-9_])',
+                    r'(?<!\\)(~~)([^~\n]+)\1'):
+        text = re.sub(pattern, r'\2', text)
+    return text
 
 
 def surface_violations(text, *, tone='NEUTRAL', genuine_laughter=False, verbatim=False):
@@ -112,7 +118,7 @@ def surface_violations(text, *, tone='NEUTRAL', genuine_laughter=False, verbatim
     if tone not in {'NEUTRAL', 'LIGHT_EXASPERATION', 'LIGHT_JOKE', 'LIGHT_TEASE', 'SERIOUS'}:
         raise ValueError('unknown tone')
     text = generated_prose(text)
-    errors = []
+    errors = set()
     laughs = []
     for match in re.finditer(r'[wｗ]+', text):
         before = text[match.start() - 1:match.start()] if match.start() else ''
@@ -120,32 +126,41 @@ def surface_violations(text, *, tone='NEUTRAL', genuine_laughter=False, verbatim
         if 'ｗ' not in match[0] and (re.fullmatch(r'[A-Za-z0-9_]', before)
                                       or re.fullmatch(r'[A-Za-z0-9_]', after)):
             continue
+        left, right = text[:match.start()].rstrip(), text[match.end():].lstrip()
+        if (left.endswith('草') or re.match(r'草(?:$|\W)', right)
+                or (laughs and text[laughs[-1].end():match.start()].isspace())):
+            errors.add('STACKED_LAUGHTER_FORBIDDEN')
+        if left.endswith(('♨', '♨️')) or right.startswith('♨'):
+            errors.add('STACKED_HUMOR_MARK')
         laughs.append(match)
         if len(match[0]) < 2:
-            errors.append('SINGLE_W_FORBIDDEN')
-        if re.search(r'[。｡．.]\s*$', text[:match.start()]):
-            errors.append('PERIOD_BEFORE_LAUGHTER_FORBIDDEN')
-    if laughs and not genuine_laughter:
-        errors.append('LAUGHTER_WITHOUT_CONTEXT')
+            errors.add('SINGLE_W_FORBIDDEN')
+        if left.endswith(('。', '｡', '．', '.')):
+            errors.add('PERIOD_BEFORE_LAUGHTER_FORBIDDEN')
+    if laughs and genuine_laughter is not True:
+        errors.add('LAUGHTER_WITHOUT_CONTEXT')
     if re.search(r'[（(]\s*笑\s*[)）]', text):
-        errors.append('PARENTHETICAL_LAUGHTER_FORBIDDEN')
-    if re.search(r'草\s*[wｗ]+', text):
-        errors.append('STACKED_LAUGHTER_FORBIDDEN')
+        errors.add('PARENTHETICAL_LAUGHTER_FORBIDDEN')
     marks = list(re.finditer('♨\ufe0f?', text))
     if marks and tone not in ('LIGHT_JOKE','LIGHT_TEASE','LIGHT_EXASPERATION'):
-        errors.append('EXASPERATION_MARK_WITHOUT_CONTEXT')
+        errors.add('EXASPERATION_MARK_WITHOUT_CONTEXT')
     for mark in marks:
-        if re.search(r'[、,ｗw]\s*$',text[:mark.start()]) or re.match(r'\s*[、,ｗw]',text[mark.end():]):
-            errors.append('STACKED_HUMOR_MARK')
-        if re.search(r'[。｡．.]\s*$', text[:mark.start()]):
-            errors.append('PERIOD_BEFORE_EXASPERATION_MARK_FORBIDDEN')
-        if re.match(r'\s*[。｡．.]', text[mark.end():]):
-            errors.append('EXASPERATION_MARK_MUST_REPLACE_PERIOD')
-        if mark[0] != '♨️' or not re.match(r'(?:\s|[。！？!?」』）)]|$)', text[mark.end():]):
-            errors.append('EXASPERATION_MARK_NOT_SENTENCE_FINAL')
+        before, after = text[:mark.start()], text[mark.end():]
+        left, right = before.rstrip(), after.lstrip()
+        if not before or before[-1].isspace():
+            errors.add('EXASPERATION_MARK_NOT_ATTACHED')
+        if (left.endswith(('♨', '♨️', '草')) or right.startswith('♨')
+                or re.search(r'[、､,，!?！？]$', left) or re.match(r'[、､,，!?！？]', right)):
+            errors.add('STACKED_HUMOR_MARK')
+        if left.endswith(('。', '｡', '．', '.')):
+            errors.add('PERIOD_BEFORE_EXASPERATION_MARK_FORBIDDEN')
+        if right.startswith(('。', '｡', '．', '.')):
+            errors.add('EXASPERATION_MARK_MUST_REPLACE_PERIOD')
+        if mark[0] != '♨️' or not re.match(r'(?:\s|[。！？!?」』）)]|$)', after):
+            errors.add('EXASPERATION_MARK_NOT_SENTENCE_FINAL')
     if tone == 'SERIOUS' and laughs:
-        errors.append('LAUGHTER_IN_SERIOUS_CONTEXT')
-    return sorted(set(errors))
+        errors.add('LAUGHTER_IN_SERIOUS_CONTEXT')
+    return sorted(errors)
 
 
 def verify_durable_binding(marker, expected):
@@ -391,3 +406,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+# PEOS reference runtime. The host supplies permissions and durable storage.

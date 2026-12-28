@@ -60,9 +60,9 @@ def verdicts(scope,events):
 NOUN=r'試験の実施|試験の合格|採用|実装|実証|試験|テスト|検証試験|配備|導入|本番反映'
 END=r'(?=[\s。！!、,；;：:…）)｜|]|$|ので|したため|だが|ですが|だけど|けれど)'
 VERB=(r'未確認|確認済み|未実施を確認|未実施|不合格を確認|不合格(?:でした|です|だった)?|未完了|していない|していません|されていない|されていません|'
-      r'済んでいます|済んでおります|済んだ|済んでいる|済み|済|終えました|終えた|終わった|終わりました|'
+      r'済みました|済んでいます|済んでおります|済んだ|済んでいる|済み|済|終えました|終えた|終わった|終わりました|'
       r'完了(?:しました|した|しています|しております|している|となりました|したところ)?|'
-      r'合格(?:しました|した|です|済み)?|通過(?:した|しました)?|パス(?:した|しました)|'
+      r'受かりました|受かった|合格(?:しました|した|です|済み)?|通過(?:した|しました)?|パス(?:した|しました)|'
       r'実施(?:しました|した|済み)|しました|した|された|されました')
 PAT=re.compile(r'(?P<adv>すでに|既に|もう|無事に)?(?P<pre>未)?(?P<n>'+NOUN+r')'
                r'[ 　\t]*(?:(?:について)?(?:は|を|も|が|に|には|まで|の|：|:|[|｜])[ 　\t]*)?'
@@ -77,7 +77,7 @@ def claims(text):
         if not m['pre'] and not v:continue
         left=re.split('[。！？!?\n]',view[:m.start()])[-1]
         if re.search('別件|他案件|別案件|他の版|旧版|前年度|別の環境|だったら|ならば|たとえば|例として|仮に|もしも',left):continue
-        if word=='試験の合格' or (re.search('合格|通過|パス',v) and word in ('試験','テスト','検証試験')):key='passed'
+        if word=='試験の合格' or (re.search('合格|通過|パス|受か',v) and word in ('試験','テスト','検証試験')):key='passed'
         elif word in ('試験の実施','試験','テスト','検証試験'):key='exercised'
         elif word in ('本番反映','導入','配備'):key='deployed'
         else:key={'採用':'decision','実装':'built','実証':'demonstrated'}[word]
@@ -149,3 +149,5 @@ def check_stages(text,context):
 
 def restoration(original,scope,events):
     return check_stages(original,dict(draft=True,summary=True,scope=scope,events=deepcopy(events)))
+
+# PEOS reference runtime. The host supplies permissions and durable storage.
