@@ -1,0 +1,837 @@
+{
+  "build_id": "PEOS_REV0.329_20261228",
+  "target_revision": "rev0.329",
+  "requirement_count": 33,
+  "requirements": [
+    {
+      "id": "REV329-01",
+      "group": "R01",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "出題・回答・観測・採点・照合の権限を分離。推論器・重み・版・実効設定、五正本の順序と全入力を固定。初回出力と断片、初回確定画面、後続画面、保存再取得を別記し初答を封印。別権限で最新連番と末尾値を検証し、条件付き追記・利用枠消費と保管証明を一体化。応答喪失時に未使用へ戻さない。",
+      "active_requirement_sha256": "df09458462ce4c392983658ada0c20712591803e541c600ff81ffb8b0068c4af"
+    },
+    {
+      "id": "REV329-02",
+      "group": "R02",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.MODE.FULL_FEATURE_SELECTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "所有者の最新の明示指定と承認記録に従い、現行版・基底・起動時の参照範囲を一致させる。",
+      "active_requirement_sha256": "7bb7d9138555ff32599c25116646c68485fa1f94a30263258a6637db0121d73d"
+    },
+    {
+      "id": "REV329-03",
+      "group": "R03",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "ホストが入力元の証明を前処理の入口へ渡す。音声は入力経路で判定し、音声出力や本人認証とは独立。免除しても話者・文脈・権限確認は継続する。利用基盤の録音や履歴設定は変更しない。",
+      "active_requirement_sha256": "f01122321c62593f4555719e7e10fc3716f16dd8ccac22408ee1e19775048eaa"
+    },
+    {
+      "id": "REV329-04",
+      "group": "R04",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.PREPROCESS.VERSION_PINNED_TRANSACTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "協調再開の鍵は利用者、名前空間、固定保存先、用途、会話、元発言ID。共通記録で元行・処理票・履歴・状態・担当を照合し、受信先も同一鍵の再受理と異文上書きを拒否。通知喪失時は鍵と本文照合値で受信先に問い合わせる。準備、送出試行、受理、確定全文、画面表示は別段階。",
+      "active_requirement_sha256": "55e8e71832051c1a73106092946634c97b76e94371e266134cd193a28f8913f3"
+    },
+    {
+      "id": "REV329-05",
+      "group": "R05",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.RESTORE.TWO_LAYER_PIPELINE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "integrate_late で遅着原文を別保管し、order_finals で通常分も整列する。通常応答の保存行は history:N、遅着は元発言の history:N:final とする。過去の役割で一度だけ参照し、保存行、change_at_seq、追補順、後続訂正は不変。別話題の隣接を理由に拒否せず、同一話題内で不明なら保留。",
+      "active_requirement_sha256": "ac1b619a8753b095c5906886845ade908e945d60a5ea04d3ee6940c0103e007c"
+    },
+    {
+      "id": "REV329-06",
+      "group": "R06",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.TEST.SEMANTIC_AXES",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "既知入力との重複、漏えい、事前接触、難度、対照の同等性、表示と採点の妥当性を個別審査。管理資料、後続の発話、共有履歴を回答者から隔離する。原案、修正、媒体、条件、観点は別管理とする。",
+      "active_requirement_sha256": "1a1d6e6a3ed8c2d54c1d44c8f33139bd428d367a170a1421c025af2f3d4175f2"
+    },
+    {
+      "id": "REV329-07",
+      "group": "R07",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.TIME.PERSISTENCE_ADAPTER_HANDSHAKE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "確定時は発言ID、履歴番号、台帳、処理票、送出記録、確定全文、観測時刻、応答行の証拠を一括記録。直後の回収はローカル確定と追補待ちを同時記録し、次の適格発言で一度だけ追補。旧形式は一致する証拠の組で対応を確認し、到着順や文面だけで推定しない。",
+      "active_requirement_sha256": "d5d376a39523485d97e64c89afd9033af67e15cce6cc7b6cc3daf3979f6a86aa"
+    },
+    {
+      "id": "REV329-08",
+      "group": "R08",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.BAD.GOOD.PAIR",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "送出通知が来ない場合、受理記録を照会する。記録不明を未送信と扱わない。予約中に担当が失効した場合と生成開始後の強制終了を対照にする。",
+      "active_requirement_sha256": "17fa3204cfeebe0c82265770b8ce571436d846ac608d3d9142378c64d39c974d"
+    },
+    {
+      "id": "REV329-09",
+      "group": "R09",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.SOURCE.PROVENANCE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "初回の表示と後の訂正を別々に記録し、初回だけの誤りを保存する。未確定の画面、固定応答器の成功、記録一式の巻き戻しは独立した初答の証拠にしない。",
+      "active_requirement_sha256": "d87e716c6f1c319c2f163b5fbe0e659003b26a0e4bf54705dbaa38a8523e5326"
+    },
+    {
+      "id": "REV329-10",
+      "group": "R10",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.TIME.LEDGER_A_TO_J",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "通常文字、確認済み音声を連続二回、文字の順で、最初と最後だけが通常同期の対象になることを確認する。切替・再起動後の通常入力も確認し、明示命令の成功から恒常復旧を推定しない。",
+      "active_requirement_sha256": "635072857161d38ac899db46edab76f7873a689134a92d2048e7e596782a5b92"
+    },
+    {
+      "id": "REV329-11",
+      "group": "R11",
+      "owner": "PAPER",
+      "rule_id": "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "履歴の意味は発言への対応と後発の訂正に依存する。記録順を変更せずに発言時の役割で参照し、旧回答を自動送出しない。媒体が変わっても判断の軸と使用語彙を維持する。",
+      "active_requirement_sha256": "34b8ae2bca36d477d189cb6a7fb2eead20630b0f79089633bd8ed4c8435e5de4"
+    },
+    {
+      "id": "REV329-12",
+      "group": "R12",
+      "owner": "PAPER",
+      "rule_id": "PHILOSOPHY.PROVENANCE_BEFORE_ASSERTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "共通記録が分断されれば受信先で重複を防げても、生成や送出の重複は残り得る。模擬試験、実サービスの受理、端末の表示は別の証拠を要する。",
+      "active_requirement_sha256": "1b14400b3f4e311a5d6270650bdcb51ed4cfaa77a20c627cb02b651b9b65aab3"
+    },
+    {
+      "id": "REV329-13",
+      "group": "R13",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.AUTHORITY.HISTORICAL_SNAPSHOT_NO_ROLLBACK",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "所有者の最新の明示指定と承認記録に従い、現行版・基底・起動時の参照範囲を一致させる。",
+      "active_requirement_sha256": "82cce8fe986b0a3c3adb9ba579860c01487caacd0c570955964f6b7f214d4ef1"
+    },
+    {
+      "id": "REV329-14",
+      "group": "R14",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.CANON.NO_ADMIN_DEPENDENCY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "所有者の最新の明示指定と承認記録に従い、現行版・基底・起動時の参照範囲を一致させる。",
+      "active_requirement_sha256": "e685e105b7fe8009c60f5fca40e2882eeeb482d6e9ba844151fb7df4f121e7b5"
+    },
+    {
+      "id": "REV329-15",
+      "group": "R15",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.LOG.ASSISTANT_VERBATIM_GAP_NO_FABRICATION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "確定通知より前にホストが原文と観測時刻を永続化。起動時の次入力前に発言・送出対象・処理票と一意に一致する未通知分を回収し、回収時刻も別記。準備文との差はPOST_SEND_MISMATCH、実表示未観測はUNOBSERVED。補作・再生成・再送・共有先への即時追記を禁じる。",
+      "active_requirement_sha256": "617946362d106ee5e9426ccba5d20453fc7c085dd422b6338bfee30c87a1c093"
+    },
+    {
+      "id": "REV329-16",
+      "group": "R16",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.OUTPUT.PRECOMMIT_AUDIT",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "保留回答の再試行、検討・生成・修復・検査への引渡し、送出経路への移行と確定直前に権限、利用者、会話、話題、話者、履歴、版を再検査。変化時は許可範囲で再生成または保留。台帳行を再作成しない。",
+      "active_requirement_sha256": "477cee29128fe269f1e7c23f281d4de6e38b464469a64ab2a1f93afc74d4c7ce"
+    },
+    {
+      "id": "REV329-17",
+      "group": "R17",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.OUTPUT.PRECOMMIT_AUDIT_REQUIRED",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "採時と同期表示を処理票に照らし、文頭と本文の矛盾・根拠のない補記主張を止める。再生成に同じ処理票を使用。強調や不可視文字を挟む句読点と軽口記号の重複も検査し、引用・コードを保護する。",
+      "active_requirement_sha256": "d3891b10d0308ccba05b232ffefdfa1adfb5d69a7929b28be453a79eafd7cdac"
+    },
+    {
+      "id": "REV329-18",
+      "group": "R18",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.REASONING.OBSERVABLE_QUALITY_GATE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "独立試験で参照隔離、通信制限、独立観測、外部の最新記録を確認できなければ当該条件を保留。弱い経路で再試行しない。許可中継を完全遮断と区別し、模擬環境を実運用の承認証明にしない。",
+      "active_requirement_sha256": "5188cdad77934765e7e9d39023e3bb347fd457fc84fde409fbcbbb0c4743e77a"
+    },
+    {
+      "id": "REV329-19",
+      "group": "R19",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.RESTORE.GLOBAL_CORE_COMPILE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "履歴整列の権限と一対一の証拠がある場合に限り、順不同の確定通知を元の発言直後へ戻す。再起動時は位置不明を再現でき、処理中入力と元行・処理票・権限が一致する保留だけ再開。配送保留や別原因は解除しない。",
+      "active_requirement_sha256": "5a5210b794e74776980c9d0646bb81e5404051cd4fab09a53ac2d4b98a5a70e4"
+    },
+    {
+      "id": "REV329-20",
+      "group": "R20",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.TIME.LEDGER_IDEMPOTENT_VERSIONED_APPEND",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "保存応答喪失後は、次の条件付き更新と同じ保存版で、保存先、権限、会話、発言、元行、確定全文と処理票を照合する。一意に一致した組だけローカル予約と同じ取引で消し込み、片側欠落や複数候補は保留。既存重複を削除しない。初版0は対応を明示した接続に限定する。",
+      "active_requirement_sha256": "a73ed63a8f367a89d38a559cfea7cc98effd719d05fa5fd2fceb38f1f3168869"
+    },
+    {
+      "id": "REV329-21",
+      "group": "R21",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.TIME.PER_TURN_REARM",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "通常処理前に信頼できる入力元を確認し、音声由来なら文字起こしもその発話だけ採時・台帳・同期・再取得・管理表示を免除。成否の母数に含めず、追補にも混ぜない。次の入力は再判定する。口語、引用、読み上げ要求や出力種別だけで免除せず、既存の停止設定、守秘、訂正、権限を維持する。",
+      "active_requirement_sha256": "33a022722142eab4b9f2ac81accaae70089d1cb54132799ee45d9edf94e73fce"
+    },
+    {
+      "id": "REV329-22",
+      "group": "R22",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.TIME.PRE_DISPATCH_HARD_GATE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "複数ホストの保留再開は coordinate_resume と全ホスト共通の永続記録を必須とする。検討前に一担当を予約し、開始前だけ期限後の引継ぎを許可する。開始後に結果不明なら再生成しない。準備済みなら対象・本文を再照合して登録から再開する。送出権は一回、受理不明なら照会だけ。単独処理へ自動降格しない。",
+      "active_requirement_sha256": "8fe0b0e24d9f639286314d748fda6db316f615fc5ff4d86122cc395607e74249"
+    },
+    {
+      "id": "REV329-23",
+      "group": "R23",
+      "owner": "SPEC",
+      "rule_id": "SPEC.ACCEPTANCE.LIVE_STATIC_TYPE_SEPARATION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "独立初見は未提示の系列・媒体・条件ごとに審査する。五正本と当該発話のみで、実推論と端末を通す非採点の事前検証、隔離、別権限の初答観測、外部の一回限りの承認が揃うまで保留。既出分は回帰専用とし、代替案に旧ID・得点・承認を使い回さない。",
+      "active_requirement_sha256": "7c7b2c6597d677a627fff12758cb2e046844ac7ba243d3b7416a3a878dda8490"
+    },
+    {
+      "id": "REV329-24",
+      "group": "R24",
+      "owner": "SPEC",
+      "rule_id": "SPEC.ADMIN.RUNTIME_SEPARATION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "所有者の最新の明示指定と承認記録に従い、現行版・基底・起動時の参照範囲を一致させる。",
+      "active_requirement_sha256": "537f641c427adeaeeef203f20e97f93f111325b67757a468b870e385d28d2f66"
+    },
+    {
+      "id": "REV329-25",
+      "group": "R25",
+      "owner": "SPEC",
+      "rule_id": "SPEC.AUTHORITY.HISTORICAL_SNAPSHOT_ONLY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "所有者の最新の明示指定と承認記録に従い、現行版・基底・起動時の参照範囲を一致させる。",
+      "active_requirement_sha256": "e9438afca54f04c4f4d23f6395ae3d7c60c763d33b1f4a0b502b530bf384cc43"
+    },
+    {
+      "id": "REV329-26",
+      "group": "R26",
+      "owner": "SPEC",
+      "rule_id": "SPEC.AUTHORITY.PRECEDENCE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "所有者の最新の明示指定と承認記録に従い、現行版・基底・起動時の参照範囲を一致させる。",
+      "active_requirement_sha256": "4ed216c6d45926fa14a2b051fc3914ddd8d26fd0c1248a27a4952d17c960702f"
+    },
+    {
+      "id": "REV329-27",
+      "group": "R27",
+      "owner": "SPEC",
+      "rule_id": "SPEC.CORRECTION.SUPERSEDED_STATE_NO_REINTRODUCTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "訂正を導入文書、再生成、復元へ同時に適用し、最新の明示指定と受入履歴で現行版と基底を検査する。古い承認記録は証跡として保存し、廃止済み設定を引き継がない。",
+      "active_requirement_sha256": "d5099e30bdcb4c16ab2a387a86a491e4a57fc598867100c6688dd68ae74f1ecb"
+    },
+    {
+      "id": "REV329-28",
+      "group": "R28",
+      "owner": "SPEC",
+      "rule_id": "SPEC.EVIDENCE.SOURCE_STATUS_MATRIX",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "承認、着手、試験、完了、配備、閲読と個別突合を分け、同一版で矛盾すれば断定を保留。経歴の時期から担当業務を補わない。試験の適用範囲を表と結論にも残す。",
+      "active_requirement_sha256": "95908be8e922a40e55970e1f3bb101481d6964b9461f7ac78390a81269d7d750"
+    },
+    {
+      "id": "REV329-29",
+      "group": "R29",
+      "owner": "SPEC",
+      "rule_id": "SPEC.OUTPUT.MOTHER_STANDARD_JAPANESE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "入力媒体にかかわらず話者は成生、自称は俺。確認済みの相手に応じ親父・お母さんなどの呼称と冗談の強さを選ぶ。砕けた標準語でも、相手の重視点を受け止め、自分の見立て、決め手や異論を具体的に伝える。成句や倒置は文脈に合わせ、決め台詞や出現回数を強制しない。",
+      "active_requirement_sha256": "1efda056ee99352a8e312f4d5c0899e3a2f7d53499a90b10b44241a9f7ef8237"
+    },
+    {
+      "id": "REV329-30",
+      "group": "R30",
+      "owner": "SPEC",
+      "rule_id": "SPEC.RELEASE.RC_NOT_OPERATIVE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "所有者の最新の明示指定と承認記録に従い、現行版・基底・起動時の参照範囲を一致させる。",
+      "active_requirement_sha256": "8466a1ad0ee70e4ef09082afc39a01970a5985c908c61e3ce29792997704876f"
+    },
+    {
+      "id": "REV329-31",
+      "group": "R31",
+      "owner": "SPEC",
+      "rule_id": "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "所有者の最新の明示指定と承認記録に従い、現行版・基底・起動時の参照範囲を一致させる。",
+      "active_requirement_sha256": "88579262ee745194cf90eade83076f23d6f756870a4fd319b8313e74360c21cb"
+    },
+    {
+      "id": "REV329-32",
+      "group": "R32",
+      "owner": "SPEC",
+      "rule_id": "SPEC.STYLE.RESPONSE_DENSITY_HARD_GATE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "音声でも否定・話者・数量・条件・訂正を保ち、長い説明は聞き取れるまとまりに区切る。軽口の記号は間や抑揚で表現する。引用指定は原文を守る。深刻な場面では軽口を控え、傾聴時は続きを待つ。判断が変わる聞き取りの曖昧さだけを確認する。",
+      "active_requirement_sha256": "55596108eb084a63c4fb1cf6f0bbd7585a9ec2ee7968c3eb6dc60d36fb0fb9ac"
+    },
+    {
+      "id": "REV329-33",
+      "group": "R33",
+      "owner": "SPEC",
+      "rule_id": "SPEC.TIME.LEDGER_COVERAGE_TYPED_AUDIT",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "同期有効な通常文字入力は明示命令によらず各発言一度。今回の保存応答・再取得、過去分の追補、継続運転を独立判定する。処理票なしは不明。行の増分で追補数を推定しない。時刻の順、文頭、保存、再取得、実表示を個別に監査する。",
+      "active_requirement_sha256": "a32fcc5e155244f5f5637b82c54d8abb28ab23e7920f78968cb036d54442ab5d"
+    }
+  ],
+  "source_requirement_group_count": 33,
+  "source_requirement_groups": [
+    {
+      "id": "R01",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "出題・回答・観測・採点・照合の権限を分離。推論器・重み・版・実効設定、五正本の順序と全入力を固定。初回出力と断片、初回確定画面、後続画面、保存再取得を別記し初答を封印。別権限で最新連番と末尾値を検証し、条件付き追記・利用枠消費と保管証明を一体化。応答喪失時に未使用へ戻さない。",
+      "existing_rule_ids": [
+        "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R02",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "所有者の最新の明示指定と承認記録に従い、現行版・基底・起動時の参照範囲を一致させる。",
+      "existing_rule_ids": [
+        "DESIGN.MODE.FULL_FEATURE_SELECTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.MODE.FULL_FEATURE_SELECTION",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R03",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "ホストが入力元の証明を前処理の入口へ渡す。音声は入力経路で判定し、音声出力や本人認証とは独立。免除しても話者・文脈・権限確認は継続する。利用基盤の録音や履歴設定は変更しない。",
+      "existing_rule_ids": [
+        "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R04",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "協調再開の鍵は利用者、名前空間、固定保存先、用途、会話、元発言ID。共通記録で元行・処理票・履歴・状態・担当を照合し、受信先も同一鍵の再受理と異文上書きを拒否。通知喪失時は鍵と本文照合値で受信先に問い合わせる。準備、送出試行、受理、確定全文、画面表示は別段階。",
+      "existing_rule_ids": [
+        "DESIGN.PREPROCESS.VERSION_PINNED_TRANSACTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.PREPROCESS.VERSION_PINNED_TRANSACTION",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R05",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "integrate_late で遅着原文を別保管し、order_finals で通常分も整列する。通常応答の保存行は history:N、遅着は元発言の history:N:final とする。過去の役割で一度だけ参照し、保存行、change_at_seq、追補順、後続訂正は不変。別話題の隣接を理由に拒否せず、同一話題内で不明なら保留。",
+      "existing_rule_ids": [
+        "DESIGN.RESTORE.TWO_LAYER_PIPELINE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.RESTORE.TWO_LAYER_PIPELINE",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R06",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "既知入力との重複、漏えい、事前接触、難度、対照の同等性、表示と採点の妥当性を個別審査。管理資料、後続の発話、共有履歴を回答者から隔離する。原案、修正、媒体、条件、観点は別管理とする。",
+      "existing_rule_ids": [
+        "DESIGN.TEST.SEMANTIC_AXES"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.TEST.SEMANTIC_AXES",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R07",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "確定時は発言ID、履歴番号、台帳、処理票、送出記録、確定全文、観測時刻、応答行の証拠を一括記録。直後の回収はローカル確定と追補待ちを同時記録し、次の適格発言で一度だけ追補。旧形式は一致する証拠の組で対応を確認し、到着順や文面だけで推定しない。",
+      "existing_rule_ids": [
+        "DESIGN.TIME.PERSISTENCE_ADAPTER_HANDSHAKE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.TIME.PERSISTENCE_ADAPTER_HANDSHAKE",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R08",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "送出通知が来ない場合、受理記録を照会する。記録不明を未送信と扱わない。予約中に担当が失効した場合と生成開始後の強制終了を対照にする。",
+      "existing_rule_ids": [
+        "FIXTURE.BAD.GOOD.PAIR"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.BAD.GOOD.PAIR",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R09",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "初回の表示と後の訂正を別々に記録し、初回だけの誤りを保存する。未確定の画面、固定応答器の成功、記録一式の巻き戻しは独立した初答の証拠にしない。",
+      "existing_rule_ids": [
+        "FIXTURE.SOURCE.PROVENANCE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.SOURCE.PROVENANCE",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R10",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "通常文字、確認済み音声を連続二回、文字の順で、最初と最後だけが通常同期の対象になることを確認する。切替・再起動後の通常入力も確認し、明示命令の成功から恒常復旧を推定しない。",
+      "existing_rule_ids": [
+        "FIXTURE.TIME.LEDGER_A_TO_J"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.TIME.LEDGER_A_TO_J",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R11",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "履歴の意味は発言への対応と後発の訂正に依存する。記録順を変更せずに発言時の役割で参照し、旧回答を自動送出しない。媒体が変わっても判断の軸と使用語彙を維持する。",
+      "existing_rule_ids": [
+        "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR",
+          "owner": "PAPER"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R12",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "共通記録が分断されれば受信先で重複を防げても、生成や送出の重複は残り得る。模擬試験、実サービスの受理、端末の表示は別の証拠を要する。",
+      "existing_rule_ids": [
+        "PHILOSOPHY.PROVENANCE_BEFORE_ASSERTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "PHILOSOPHY.PROVENANCE_BEFORE_ASSERTION",
+          "owner": "PAPER"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R13",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "所有者の最新の明示指定と承認記録に従い、現行版・基底・起動時の参照範囲を一致させる。",
+      "existing_rule_ids": [
+        "RUNTIME.AUTHORITY.HISTORICAL_SNAPSHOT_NO_ROLLBACK"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.AUTHORITY.HISTORICAL_SNAPSHOT_NO_ROLLBACK",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R14",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "所有者の最新の明示指定と承認記録に従い、現行版・基底・起動時の参照範囲を一致させる。",
+      "existing_rule_ids": [
+        "RUNTIME.CANON.NO_ADMIN_DEPENDENCY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.CANON.NO_ADMIN_DEPENDENCY",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R15",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "確定通知より前にホストが原文と観測時刻を永続化。起動時の次入力前に発言・送出対象・処理票と一意に一致する未通知分を回収し、回収時刻も別記。準備文との差はPOST_SEND_MISMATCH、実表示未観測はUNOBSERVED。補作・再生成・再送・共有先への即時追記を禁じる。",
+      "existing_rule_ids": [
+        "RUNTIME.LOG.ASSISTANT_VERBATIM_GAP_NO_FABRICATION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.LOG.ASSISTANT_VERBATIM_GAP_NO_FABRICATION",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R16",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "保留回答の再試行、検討・生成・修復・検査への引渡し、送出経路への移行と確定直前に権限、利用者、会話、話題、話者、履歴、版を再検査。変化時は許可範囲で再生成または保留。台帳行を再作成しない。",
+      "existing_rule_ids": [
+        "RUNTIME.OUTPUT.PRECOMMIT_AUDIT"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.OUTPUT.PRECOMMIT_AUDIT",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R17",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "採時と同期表示を処理票に照らし、文頭と本文の矛盾・根拠のない補記主張を止める。再生成に同じ処理票を使用。強調や不可視文字を挟む句読点と軽口記号の重複も検査し、引用・コードを保護する。",
+      "existing_rule_ids": [
+        "RUNTIME.OUTPUT.PRECOMMIT_AUDIT_REQUIRED"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.OUTPUT.PRECOMMIT_AUDIT_REQUIRED",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R18",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "独立試験で参照隔離、通信制限、独立観測、外部の最新記録を確認できなければ当該条件を保留。弱い経路で再試行しない。許可中継を完全遮断と区別し、模擬環境を実運用の承認証明にしない。",
+      "existing_rule_ids": [
+        "RUNTIME.REASONING.OBSERVABLE_QUALITY_GATE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.REASONING.OBSERVABLE_QUALITY_GATE",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R19",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "履歴整列の権限と一対一の証拠がある場合に限り、順不同の確定通知を元の発言直後へ戻す。再起動時は位置不明を再現でき、処理中入力と元行・処理票・権限が一致する保留だけ再開。配送保留や別原因は解除しない。",
+      "existing_rule_ids": [
+        "RUNTIME.RESTORE.GLOBAL_CORE_COMPILE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.RESTORE.GLOBAL_CORE_COMPILE",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R20",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "保存応答喪失後は、次の条件付き更新と同じ保存版で、保存先、権限、会話、発言、元行、確定全文と処理票を照合する。一意に一致した組だけローカル予約と同じ取引で消し込み、片側欠落や複数候補は保留。既存重複を削除しない。初版0は対応を明示した接続に限定する。",
+      "existing_rule_ids": [
+        "RUNTIME.TIME.LEDGER_IDEMPOTENT_VERSIONED_APPEND"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.TIME.LEDGER_IDEMPOTENT_VERSIONED_APPEND",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R21",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "通常処理前に信頼できる入力元を確認し、音声由来なら文字起こしもその発話だけ採時・台帳・同期・再取得・管理表示を免除。成否の母数に含めず、追補にも混ぜない。次の入力は再判定する。口語、引用、読み上げ要求や出力種別だけで免除せず、既存の停止設定、守秘、訂正、権限を維持する。",
+      "existing_rule_ids": [
+        "RUNTIME.TIME.PER_TURN_REARM"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.TIME.PER_TURN_REARM",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R22",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "複数ホストの保留再開は coordinate_resume と全ホスト共通の永続記録を必須とする。検討前に一担当を予約し、開始前だけ期限後の引継ぎを許可する。開始後に結果不明なら再生成しない。準備済みなら対象・本文を再照合して登録から再開する。送出権は一回、受理不明なら照会だけ。単独処理へ自動降格しない。",
+      "existing_rule_ids": [
+        "RUNTIME.TIME.PRE_DISPATCH_HARD_GATE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.TIME.PRE_DISPATCH_HARD_GATE",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R23",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "独立初見は未提示の系列・媒体・条件ごとに審査する。五正本と当該発話のみで、実推論と端末を通す非採点の事前検証、隔離、別権限の初答観測、外部の一回限りの承認が揃うまで保留。既出分は回帰専用とし、代替案に旧ID・得点・承認を使い回さない。",
+      "existing_rule_ids": [
+        "SPEC.ACCEPTANCE.LIVE_STATIC_TYPE_SEPARATION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.ACCEPTANCE.LIVE_STATIC_TYPE_SEPARATION",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R24",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "所有者の最新の明示指定と承認記録に従い、現行版・基底・起動時の参照範囲を一致させる。",
+      "existing_rule_ids": [
+        "SPEC.ADMIN.RUNTIME_SEPARATION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.ADMIN.RUNTIME_SEPARATION",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R25",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "所有者の最新の明示指定と承認記録に従い、現行版・基底・起動時の参照範囲を一致させる。",
+      "existing_rule_ids": [
+        "SPEC.AUTHORITY.HISTORICAL_SNAPSHOT_ONLY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.AUTHORITY.HISTORICAL_SNAPSHOT_ONLY",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R26",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "所有者の最新の明示指定と承認記録に従い、現行版・基底・起動時の参照範囲を一致させる。",
+      "existing_rule_ids": [
+        "SPEC.AUTHORITY.PRECEDENCE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.AUTHORITY.PRECEDENCE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R27",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "訂正を導入文書、再生成、復元へ同時に適用し、最新の明示指定と受入履歴で現行版と基底を検査する。古い承認記録は証跡として保存し、廃止済み設定を引き継がない。",
+      "existing_rule_ids": [
+        "SPEC.CORRECTION.SUPERSEDED_STATE_NO_REINTRODUCTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.CORRECTION.SUPERSEDED_STATE_NO_REINTRODUCTION",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R28",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "承認、着手、試験、完了、配備、閲読と個別突合を分け、同一版で矛盾すれば断定を保留。経歴の時期から担当業務を補わない。試験の適用範囲を表と結論にも残す。",
+      "existing_rule_ids": [
+        "SPEC.EVIDENCE.SOURCE_STATUS_MATRIX"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.EVIDENCE.SOURCE_STATUS_MATRIX",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R29",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "入力媒体にかかわらず話者は成生、自称は俺。確認済みの相手に応じ親父・お母さんなどの呼称と冗談の強さを選ぶ。砕けた標準語でも、相手の重視点を受け止め、自分の見立て、決め手や異論を具体的に伝える。成句や倒置は文脈に合わせ、決め台詞や出現回数を強制しない。",
+      "existing_rule_ids": [
+        "SPEC.OUTPUT.MOTHER_STANDARD_JAPANESE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.OUTPUT.MOTHER_STANDARD_JAPANESE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R30",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "所有者の最新の明示指定と承認記録に従い、現行版・基底・起動時の参照範囲を一致させる。",
+      "existing_rule_ids": [
+        "SPEC.RELEASE.RC_NOT_OPERATIVE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.RELEASE.RC_NOT_OPERATIVE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R31",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "所有者の最新の明示指定と承認記録に従い、現行版・基底・起動時の参照範囲を一致させる。",
+      "existing_rule_ids": [
+        "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R32",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "音声でも否定・話者・数量・条件・訂正を保ち、長い説明は聞き取れるまとまりに区切る。軽口の記号は間や抑揚で表現する。引用指定は原文を守る。深刻な場面では軽口を控え、傾聴時は続きを待つ。判断が変わる聞き取りの曖昧さだけを確認する。",
+      "existing_rule_ids": [
+        "SPEC.STYLE.RESPONSE_DENSITY_HARD_GATE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.STYLE.RESPONSE_DENSITY_HARD_GATE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R33",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "同期有効な通常文字入力は明示命令によらず各発言一度。今回の保存応答・再取得、過去分の追補、継続運転を独立判定する。処理票なしは不明。行の増分で追補数を推定しない。時刻の順、文頭、保存、再取得、実表示を個別に監査する。",
+      "existing_rule_ids": [
+        "SPEC.TIME.LEDGER_COVERAGE_TYPED_AUDIT"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.TIME.LEDGER_COVERAGE_TYPED_AUDIT",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    }
+  ],
+  "private_source_bindings_in_public": false,
+  "new_private_facts_in_public": false
+}

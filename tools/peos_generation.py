@@ -3,7 +3,6 @@
 No authentication, language model, or semantic grader is provided here.
 The host supplies the current utterance separately from quotes/attachments.
 """
-import re
 from copy import deepcopy
 from pathlib import Path
 from peos_request import classify, resolve
@@ -132,21 +131,24 @@ def checked(context, reply, inspect):
     if not isinstance(body, str) or not body.strip():
         raise ValueError('empty candidate')
     quotes = reply.get('quotes', [])
+    if type(quotes) is not list:
+        raise ValueError('invalid quotation list')
     originals = [context['question']] + [x['text'] for x in context['history']]
     prose = body
     for quote in quotes:
-        if (not isinstance(quote, str) or not quote or not any(quote in x for x in originals)
-                or '「'+quote+'」' not in prose):
+        if type(quote) is not str or not quote or not any(quote in x for x in originals):
             raise ValueError('unbound quotation')
-        prose = prose.replace('「'+quote+'」', '', 1)
-    # Validate only generated prose before the host accepts it. A bound
-    # quotation, URL or code sample must never be silently rewritten.
+        spans = [opening + quote + closing for opening, closing in ('「」', '『』', '｢｣', '“”', '""')]
+        matches = [(prose.index(span), span) for span in spans if span in prose]
+        if not matches:
+            raise ValueError('unbound quotation')
+        # Hide only the declared occurrence. Deleting it could join standalone
+        # laughter on either side into a newly permissible run.
+        start, span = min(matches)
+        prose = prose[:start] + '\ufffc' + prose[start + len(span):]
     tone=reply.get('tone', 'NEUTRAL')
     if not isinstance(tone,str):raise ValueError('invalid tone')
-    # Markdown strong emphasis is visual formatting, not punctuation. Strip
-    # the delimiters only in the temporary view used by the existing lint.
-    visible=re.sub(r'(?<!\\)\*\*([^*\n]+)\*\*',r'\1',prose)
-    failures = surface_violations(visible,tone=tone,
+    failures = surface_violations(prose, tone=tone,
                                   genuine_laughter=reply.get('laughter') is True)
     if failures:
         raise SurfaceError(failures)
@@ -174,6 +176,8 @@ def generate(context, receipt, clock, generator, inspect):
                     raise Hold('draft requires evidence or local realignment')
                 reply = dict(reply,body=report['body'])
             body = checked(context, reply, inspect)
+            from peos_sync_claims import inspect_prose
+            inspect_prose(body,receipt.get('sync'))
             break
         except SurfaceError as exc:
             errors.append(exc.retry)
@@ -201,3 +205,5 @@ def generate(context, receipt, clock, generator, inspect):
                 actual_client_display='UNOBSERVED', generator_started_at='UNOBSERVED')
 
 # Part of the scoped PEOS host interface.
+
+# PEOS reference runtime. The host supplies permissions and durable storage.

@@ -16,6 +16,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from typing import Protocol
 from peos_reply_evidence import attachment_for_append, is_observation
+from peos_scoped_ledger import valid_version
 
 class PreprocessError(ValueError): pass
 class VersionConflict(PreprocessError): pass
@@ -99,6 +100,7 @@ class SyncAdapter(Protocol):
 
 class SyntheticAckStore:
     """Test-only store, explicitly not a live Library implementation."""
+    zero_based_versions = True
     def __init__(self,identity='SYNTHETIC_LEDGER',version=0,fail=False):
         self.identity=identity;self.version=version;self.fail=fail;self.sync_calls=[];self.readback_calls=0;self.data=b''
     def replace(self,identity,expected_version,payload):
@@ -142,7 +144,7 @@ class ShortPreprocessor:
         if not special and exempt:special='ONE_TURN_EXEMPT'
         if not special and self.mode=='PAUSED':special='PAUSED'
         if special:return {'status':special,'receipt':None,'prefix':'','work_result':work(),'sync_performed':False,'legacy_streak_credit':0}
-        result={'status':'FAIL','receipt':None,'sync_performed':False,'readback_performed':False,
+        result={'status':'FAIL','receipt':None,'sync_performed':False,'write_attempted':False,'readback_performed':False,
                 'readback_verified':False,'legacy_streak_credit':0,'verified_live_streak':None,'work_authorized':False}
         row=None
         try:
@@ -164,20 +166,29 @@ class ShortPreprocessor:
             result['clock_status']='OBSERVED' if stamp else 'MISSING'
             result.update(receipt=stamp,local_sha256=digest(payload),local_seq=row['seq'],local_lines=len(payload.splitlines()),local_append_added=added)
             result['status']='DEGRADED'
+            if self.version_basis!='CURRENT_ENVIRONMENT_RESOLVED' or type(self.version) is not int or self.version<0:
+                raise PreprocessError('resolve current identity/version before normal sync; captured version is historical')
             cached=self._cached(turn_id)
             if cached:
                 if cached['local_sha256']!=digest(payload):raise PreprocessError('retry payload changed')
-                ack=cached['ack'];result['duplicate_retry']=True;result['ack_time']=cached.get('ack_time')
+                ack=cached['ack']
+                if (not isinstance(ack,dict) or ack.get('status')!='succeeded'
+                        or ack.get('library_file_id')!=self.identity or type(ack.get('version')) is not int
+                        or ack['version']<=0 or ack['version']!=self.version
+                        or type(ack.get('file_id')) is not str or not ack['file_id'].strip()):
+                    raise PreprocessError('cached ACK does not match current destination/version')
+                result['duplicate_retry']=True;result['ack_time']=cached.get('ack_time')
             else:
-                if self.version_basis!='CURRENT_ENVIRONMENT_RESOLVED' or isinstance(self.version,bool) or not isinstance(self.version,int) or self.version<0:
-                    raise PreprocessError('resolve current identity/version before normal sync; captured version is historical')
                 if self.adapter is None:
                     result['sync_state']='OFFLINE'
                     raise PreprocessError('no adapter')
+                if not valid_version(self.adapter,self.version):
+                    raise PreprocessError('adapter must declare zero-based versions')
+                result['write_attempted']=True
                 ack=self.adapter.replace(self.identity,self.version,payload)
                 if isinstance(ack,dict) and ack.get('status')=='conflict':
                     result['sync_state']='CONFLICT'
-                if not isinstance(ack,dict) or type(ack.get('version')) is not int or ack.get('status')!='succeeded' or ack.get('library_file_id')!=self.identity or ack.get('version')!=self.version+1 or not ack.get('file_id'):
+                if not isinstance(ack,dict) or type(ack.get('version')) is not int or ack.get('status')!='succeeded' or ack.get('library_file_id')!=self.identity or ack.get('version')!=self.version+1 or type(ack.get('file_id')) is not str or not ack['file_id'].strip():
                     raise PreprocessError('ACK identity/version/success mismatch')
                 result['ack_time']=timing.wall()
                 self._save_ack({'turn_id':turn_id,'ack_time':result['ack_time'],'local_sha256':digest(payload),'local_seq':row['seq'],'ack':ack,'readback_performed':False})
@@ -205,3 +216,5 @@ def assert_success_wording(result,text):
         raise PreprocessError('unperformed readback cannot be claimed')
     if result['status']!='SYNC_ACKNOWLEDGED' and '同期済' in text:raise PreprocessError('no successful ACK')
     return True
+
+# PEOS reference runtime. The host supplies permissions and durable storage.

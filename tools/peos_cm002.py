@@ -20,6 +20,23 @@ def stamp(s):
 def canonical(o):
     return json.dumps(o,ensure_ascii=False,sort_keys=True,separators=(',',':'))
 
+# Clock fields by format. Never assemble a clock interval from different formats.
+_CLOCKS={
+    'legacy': ('preprocess_completed_at_jst','preprocess_completed_monotonic_ns',
+               'response_clock_read_begin_monotonic_ns','response_clock_read_monotonic_ns','monotonic_source'),
+    'modern': ('preprocessing_completed_at_jst','preprocessing_completed_mono_ns',
+               'response_clock_start_mono_ns','response_clock_end_mono_ns','monotonic_clock_source'),
+    'capture': ('preprocess_completed_at_jst','preprocess_complete_monotonic_ns',
+                'display_capture_begin_monotonic_ns','display_capture_end_monotonic_ns','monotonic_clock')
+}
+
+def _capture(r):
+    return any(k in r for k in _CLOCKS['capture'][1:])
+
+def _conflict(r,keys):
+    values=[r[k] for k in keys if k in r]
+    return any(type(v)!=type(values[0]) or v!=values[0] for v in values[1:])
+
 def inspect_sync(row,r,prefix,version,ledger=None):
     """BAD means contradicted or malformed. UNKNOWN means missing evidence."""
     bad=('BAD',None)
@@ -29,7 +46,17 @@ def inspect_sync(row,r,prefix,version,ledger=None):
         if row[key]!=r[key]:return bad
     ob=stamp(r.get('user_turn_observed_at_jst'))
     ap=stamp(r.get('ledger_appended_at_jst'))
-    commit=stamp(r.get('local_commit_at_jst',r.get('ledger_appended_at_jst')))
+    if _conflict(r,('local_commit_at_jst','local_persisted_at_jst')):return bad
+    commit=stamp(r.get('local_commit_at_jst',r.get('local_persisted_at_jst',r.get('ledger_appended_at_jst'))))
+    if _capture(r):
+        # The local append digest authenticates the prefix even without a readback.
+        # Never count this local digest as verification by the remote store.
+        if not all(k in r for k in ('local_persisted_at_jst','bytes','sha256')):return unknown
+        if type(r['bytes']) is not int or r['bytes']!=len(prefix) or r['sha256']!=sha(prefix):return bad
+        if 'prior_bytes' in r or 'prior_sha256' in r:
+            if 'prior_bytes' not in r or 'prior_sha256' not in r:return unknown
+            size=r['prior_bytes']
+            if type(size) is not int or size!=prefix.rfind(b'\n',0,-1)+1 or r['prior_sha256']!=sha(prefix[:size]):return bad
     if 'append' not in r:return unknown
     if not ob or not ap or not commit or not ob<=ap<=commit or r['append'] is not True:return bad
     if r.get('ack') is None:return unknown
@@ -56,6 +83,9 @@ def inspect_sync(row,r,prefix,version,ledger=None):
     ack=stamp(r['ack_verified_at_jst'])
     ver=r['version']
     if not ack or ack<commit or type(ver) is not int or not 0<=ver<version:return bad
+    if _capture(r) and 'expected_current_version' in r:
+        expected=r['expected_current_version']
+        if type(expected) is not int or expected<0 or ver!=expected+1:return bad
     rbstate=r.get('readback_state')
     if rbstate in ('FAILED','MISMATCH'):
         when=stamp(r.get('readback_resolved_at_jst'))
@@ -74,24 +104,23 @@ def inspect_sync(row,r,prefix,version,ledger=None):
     return 'VERIFIED',rb
 
 def _clocks(r,d):
-    """Do not synthesize a process declaration on the new receipt format."""
-    names=(('preprocess_completed_at_jst','preprocessing_completed_at_jst'),
-           ('preprocess_completed_monotonic_ns','preprocessing_completed_mono_ns'),
-           ('response_clock_read_begin_monotonic_ns','response_clock_start_mono_ns'),
-           ('response_clock_read_monotonic_ns','response_clock_end_mono_ns'),
-           ('monotonic_source','monotonic_clock_source'))
-    modern=any(new in r for old,new in names)
-    d['clock_format']='modern' if modern else 'legacy'
-    conflict=any(old in r and new in r and (r[old]!=r[new] or type(r[old])!=type(r[new]))for old,new in names)
-    if modern:
-        complete,e,b,end,source=(r.get(new)for old,new in names)
-        started=r.get('response_started_at_jst')
-        if 'response_started_at_jst_iso' in r and r['response_started_at_jst_iso']!=started:conflict=True
-    else:
-        complete,e,b,end,source=(r.get(old)for old,new in names)
+    """The capture format records scope with two independent booleans."""
+    modern=any(k in r for k in _CLOCKS['modern'])
+    fmt='capture' if _capture(r) else 'modern' if modern else 'legacy'
+    d['clock_format']=fmt
+    conflict=any(_conflict(r,keys) for keys in zip(*_CLOCKS.values()))
+    complete,e,b,end,source=(r.get(k) for k in _CLOCKS[fmt])
+    scope=r.get('clock_scope')=='same process and same turn'
+    if fmt=='capture':
+        scope=(r.get('same_process') is True and r.get('same_turn') is True
+               and ('clock_scope' not in r or scope))
+    if fmt=='legacy':
         started=r.get('response_started_at_jst_iso')
+    else:
+        started=r.get('response_started_at_jst')
+        if _conflict(r,('response_started_at_jst','response_started_at_jst_iso')):conflict=True
     d.update(preprocess_completed_at_jst=complete,response_started_at_jst=started,
-             clock_scope_recorded=r.get('clock_scope')=='same process and same turn')
+             clock_scope_recorded=scope)
     if conflict:
         d['clock_fields_conflict']=True
         return None,None,None
@@ -113,7 +142,7 @@ def _order(r,d,resolved,completed,started,mono,strict):
                    for x in (d['preprocess_completed_at_jst'],d['response_started_at_jst'])):
             return 'HOLD','同一処理の明示がなく高精度時刻も不足'
     if (not isinstance(source,str) or not source.strip() or
-        (modern and source!='time.monotonic_ns') or r.get('monotonic_unit','ns' if modern else None)!='ns'):
+        (d['clock_format']!='legacy' and source!='time.monotonic_ns') or r.get('monotonic_unit','ns' if modern else None)!='ns'):
         return 'HOLD','単調時計系の記録不足'
     if not all(type(n)is int and n>=0 for n in (e,b,end)) or b>end:return 'HOLD','単調時計の区間不明'
     d['begin_delta_ns']=b-e
@@ -154,6 +183,8 @@ def _display(d,a,r,started,carrier):
     if head[1]!=shown:return 'FAIL','文頭と採時値が不一致'
     if not capture or not append:return 'HOLD','全文回収の証跡が不足'
     if d['clock_format']=='legacy' and r.get('response_started_at_jst')!=shown:return 'HOLD','保存した時刻が不足または矛盾'
+    if d['clock_format']=='capture' and r.get('header')!=body.splitlines()[0]:
+        return 'HOLD','確定原文と受領票の文頭記録が不一致または不足'
     return 'PASS','文頭一致'
 
 def _check(data,seq,version,details,strict_scope):
@@ -173,6 +204,8 @@ def _check(data,seq,version,details,strict_scope):
         return 'HOLD','UNKNOWN','元発言を一意に特定できない'
     i=positions[0]
     src=rows[i]
+    if _conflict(src,('seq','ledger_seq')) or _conflict(src,('observed_at_jst','user_turn_observed_at_jst')):
+        return 'HOLD','UNKNOWN','元発言の識別子または時刻が競合'
     c=src.get('conversation_id')
     t=src.get('turn_id')
     if type(src.get('ledger_seq')) is not int or not isinstance(c,str) or not c or not isinstance(t,str) or not t:
@@ -188,7 +221,7 @@ def _check(data,seq,version,details,strict_scope):
     for j,row in enumerate(rows[i+1:],i+1):
         if row.get('conversation_id')!=c:continue
         r=row.get('previous_preprocessing_receipt')
-        if isinstance(r,dict) and type(r.get('ledger_seq')) is int and (r.get('ledger_seq'),r.get('turn_id'),r.get('conversation_id',c))==(seq,t,c):
+        if isinstance(r,dict) and type(r.get('ledger_seq')) is int and (r.get('ledger_seq'),r.get('turn_id'),r.get('conversation_id',None if _capture(r) else c))==(seq,t,c):
             receipts.setdefault(canonical(r),(j,r))
         supplements=row.get('assistant_final_supplements',[])
         if not isinstance(supplements,list):return 'HOLD','UNKNOWN','追補欄の形式不正'
@@ -257,3 +290,5 @@ if __name__=='__main__':
         print(json.dumps(audit(raw,number,args.version,strict_scope=args.strict_scope),ensure_ascii=False))
 
 # Part of the scoped PEOS host interface.
+
+# PEOS reference runtime. The host supplies permissions and durable storage.
