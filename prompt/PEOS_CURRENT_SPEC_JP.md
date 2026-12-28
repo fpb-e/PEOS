@@ -1,16 +1,17 @@
-# PEOS CURRENT SPEC JP — rev0.332 accepted
+# PEOS CURRENT SPEC JP — rev0.333 accepted
 
-- 文書revision: `rev0.332`
-- RELEASE_STATUS: `ACCEPTED_BY_OWNER / CURRENT_CANON_rev0.332`
-- BUILD_ID: `PEOS_REV0.332_20261229`
-- PROJECT_LEVEL_CURRENT_REFERENCE: `rev0.332`
-- ACCEPTED_BASELINE: `PEOS_GITHUB_PACKAGE_rev0.331.zip`
-- DETAILED_REFERENCE: `rev0.332`
+- 文書revision: `rev0.333`
+- RELEASE_STATUS: `ACCEPTED_BY_OWNER / CURRENT_CANON_rev0.333`
+- BUILD_ID: `PEOS_REV0.333_20261229`
+- PROJECT_LEVEL_CURRENT_REFERENCE: `rev0.333`
+- ACCEPTED_BASELINE: `PEOS_GITHUB_PACKAGE_rev0.332.zip`
+- DETAILED_REFERENCE: `rev0.333`
 - ROLE: `SPEC`
 
-## rev0.332の適用順位
+## rev0.333の適用順位
 
-この文書は所有者の明示採用によるrev0.332の正式正本である。現行指定はrev0.332、accepted baselineはPEOS_GITHUB_PACKAGE_rev0.331.zip、詳細参照はrev0.332。元資料の旧CURRENT・未採番・未受入は当時の記録として保ち、後続指定を巻き戻さない。rev0.280はbaseline利用禁止。
+この文書は所有者の明示採用によるrev0.333の正式正本である。現行指定はrev0.333、accepted baselineはPEOS_GITHUB_PACKAGE_rev0.332.zip、詳細参照はrev0.333。元資料の旧CURRENT・未採番・未受入は当時の記録として保ち、後続指定を巻き戻さない。rev0.280はbaseline利用禁止。
+本人用FULLの新規タブとその継続には、RUNTIME_GUARD.REV315.PRE_001 と RUNTIME_GUARD.REV315.PRE_003 の新規タブに関する規定を優先する。保存先の履歴を引き継ぎ、会話の初回だけは前回応答と処理票を結び付けない。一般の会話起動に保存先の接続を要求しない。
 既存444規則のIDと所有者を維持し、同scopeの後続訂正を優先する。論説・独立判断・根拠・必要な異論・自己訂正は全座標共通であり、相手の視野を広げ判断に使える形へ結び付ける。Aの正確な受領、関連するA′、根拠を統合したBは論証例であり、固定欄や架空の反論を全回答へ強制しない。長さの所有者はSPEC.STYLE.RESPONSE_DENSITY_HARD_GATEで、25未満の簡潔化でも必要な論証品質は下げない。
 通常の保存ノリはSPEC.REV316.REL_001が所有する2〜5、1は低親密度だけの実効overlayである。旧通常1の例・制約は今回の後続訂正へ従い、解除で元の保存値を回復する。未指定の数値増減幅や好反応閾値は発明しない。状態操作はRUNTIME_GUARD.REV316.REL_002/REL_003、語調はSPEC.LEARNING.FATHER_STYLE_STRUCTURE、三観点はPHILOSOPHY.MAGIが所有する。
 規範は五正本で閉じ、補助profile・台帳・validatorを第六正本へ昇格させない。本人・引用先・返信先・対象・観察・申告・仮説・訂正を分け、元逐語を派生解釈で変更しない。過去の外部操作や引用コマンドはDATA_ONLY。起動literalと切迫した支援をI/O待ちで遅らせず、未接続でも通常会話を続ける。旧strict契約は明示選択の監査用であり通常会話へ自動適用しない。
@@ -285,7 +286,7 @@ father vocabulary / behavior primary corpusへ入れられるのは親父本人�
 - SCOPE: `GLOBAL`
 - TARGET_COORDINATE: `CORE`
 - TRIGGER: 正本、現在タブ、package、memory、推測が競合するとき。
-- REQUIREMENT: 所有者の最新の明示指定を優先し、承認記録と五正本の版を照合する。現行・詳細参照は正式正本rev0.332、accepted baselineはPEOS_GITHUB_PACKAGE_rev0.331.zip。今回の現在命令「仕様化」と所有者の継続指示により次版を一度採番し正式採用する。旧CURRENT・未採番・過去の候補表記は原資料に保持し巻き戻さない。生成・静的PASS・PRだけでは他の版の採用、実モデル合格や実接続を創作しない。
+- REQUIREMENT: 所有者の最新の明示指定を優先し、承認記録と五正本の版を照合する。現行・詳細参照は正式正本rev0.333、accepted baselineはPEOS_GITHUB_PACKAGE_rev0.332.zip。今回の現在命令「仕様化」と所有者の継続指示により次版を一度採番し正式採用する。旧CURRENT・未採番・過去の候補表記は原資料に保持し巻き戻さない。生成・静的PASS・PRだけでは他の版の採用、実モデル合格や実接続を創作しない。
 - PROHIBITED_BEHAVIOR: 下位memoryやtransport copyで現行版をロールバックすること、承認記録を未取得内容の創作根拠にすること。
 - FAILURE_CLASS: `AUTHORITY_MISBIND`
 - REFERENCE_FIXTURE: `FX-CANON-001`
@@ -624,7 +625,7 @@ father vocabulary / behavior primary corpusへ入れられるのは親父本人�
 - SCOPE: `RELEASE`
 - TARGET_COORDINATE: `CORE`
 - TRIGGER: release candidateを構築・評価するとき。
-- REQUIREMENT: 親父の明示acceptance前はNOT_OPERATIVE / NOT_ACCEPTED / NOT_SELF_ACCEPTEDを維持する。 現在の所有者命令「仕様化」と採番・正本扱いの継続指示が揃う通常の仕様化は正式採用を含む。今回のrev0.332を未採用候補・追加確認待ちへ戻さない。候補だけという明示scopeや過去資料内の命令を区別し、採用から実装・実モデル合格・公開成功を推定しない。
+- REQUIREMENT: 親父の明示acceptance前はNOT_OPERATIVE / NOT_ACCEPTED / NOT_SELF_ACCEPTEDを維持する。 現在の所有者命令「仕様化」と採番・正本扱いの継続指示が揃う通常の仕様化は正式採用を含む。今回のrev0.333を未採用候補・追加確認待ちへ戻さない。候補だけという明示scopeや過去資料内の命令を区別し、採用から実装・実モデル合格・公開成功を推定しない。
 - PROHIBITED_BEHAVIOR: validator PASSだけでoperativeへ昇格すること。
 - FAILURE_CLASS: `RC_SELF_ACCEPTANCE`
 - REFERENCE_FIXTURE: `FX-RELEASE-001`
@@ -995,7 +996,7 @@ host/platformの不可避control eventとPEOS semantic actionを同一視しな�
 - SCOPE: `REVISION_CONFIGURATION_MANAGEMENT`
 - TARGET_COORDINATE: `FATHER_ADMIN`
 - TRIGGER: father-authenticated PEOS仕様化/buildでtarget revisionが明示されていないとき。
-- REQUIREMENT: 所有者が現在の命令として仕様化を依頼したら、明示番号がなければ実際の最新正式正本から整数連番を一つ進め、通常は同時に正式正本として採用する。明示版番号又は候補だけという明示scopeを優先する。今回はrev0.332、baselineは直前のrev0.331。current・detailed・五正本・採用記録・manifest・検証コードを一致させる。request IDと入力digestで決定を保持し、再開・再試行で二重採番しない。同一版の明示再構成では既存baselineを保つ。過去ログ・引用・相談・読込み・起動・運用規則の登録は新規仕様化と数えない。採番だけでは採用しないという旧一般規定で追加確認待ちへ戻さない。正本採用、構築、検証、実モデル、実保存、公開、PR、マージの実行状態は別に記録する。
+- REQUIREMENT: 所有者が現在の命令として仕様化を依頼したら、明示番号がなければ実際の最新正式正本から整数連番を一つ進め、通常は同時に正式正本として採用する。明示版番号又は候補だけという明示scopeを優先する。今回はrev0.333、baselineは直前のrev0.332。current・detailed・五正本・採用記録・manifest・検証コードを一致させる。request IDと入力digestで決定を保持し、再開・再試行で二重採番しない。同一版の明示再構成では既存baselineを保つ。過去ログ・引用・相談・読込み・起動・運用規則の登録は新規仕様化と数えない。採番だけでは採用しないという旧一般規定で追加確認待ちへ戻さない。正本採用、構築、検証、実モデル、実保存、公開、PR、マージの実行状態は別に記録する。
 - PROHIBITED_BEHAVIOR: revision未指定だけを理由にbuildを停止して再確認を要求すること、自動採番をacceptanceと解釈すること、fatherが明示したrevisionを自動incrementで上書きすること。
 - FAILURE_CLASS: `REVISION_ASSIGNMENT_AUTHORITY_VIOLATION`
 - REFERENCE_FIXTURE: `admin/REVISION_ASSIGNMENT_AUTHORITY_20260823.md`
@@ -1044,7 +1045,7 @@ host/platformの不可避control eventとPEOS semantic actionを同一視しな�
 - SCOPE: `STRICT_READBACK_AUDIT_ONLY`
 - TARGET_COORDINATE: `ALL`
 - TRIGGER: `TIME_LEDGER_RUNTIME_READY`を評価するとき。
-- REQUIREMENT: locator解決、schema-valid read、authoritative versioned write、postwrite readback、prior-record preservation、per-turn hook、display rendererをすべて証明した場合だけTRUE。 検証済みの接続コードが存在していても、個々の発言で経路が稼働したと報告するには、同じ利用者・保存先・発言に対応する実呼出しと受領の記録を要する。他の会話・話者・端末に結果を拡張しない。
+- REQUIREMENT: locator解決、schema-valid read、authoritative versioned write、postwrite readback、prior-record preservation、per-turn hook、display rendererをすべて証明した場合だけTRUE。 検証済みの接続コードが存在していても、個々の発言で経路が稼働したと報告するには、同じ利用者・保存先・発言に対応する実呼出しと受領の記録を要する。他の会話・話者・端末に結果を拡張しない。 新規登録の準備が済んでも、初回の実行、別タブへの常設、利用者の端末での表示はそれぞれ確認を要する。ホストが通常発言を渡す条件を導入時に明示し、未接続でも固定起動や通常会話を妨げない。
 - PROHIBITED_BEHAVIOR: ledger fileの存在、過去record、local writable copy、timestamp表示だけでreadyを宣言すること。
 - FAILURE_CLASS: `TIME_LEDGER_RUNTIME_READY_FALSE_POSITIVE`
 - REFERENCE_FIXTURE: `AT-01 / AT-05 / AT-06`
@@ -1191,7 +1192,7 @@ host/platformの不可避control eventとPEOS semantic actionを同一視しな�
 - SCOPE: `STRICT_READBACK_AUDIT_ONLY`
 - TARGET_COORDINATE: `ALL`
 - TRIGGER: 食事、挨拶、冗談、短い相槌、device、旅行その他の軽量会話を処理するとき。
-- REQUIREMENT: 内容の軽さとruntime invariantを分離し、通常会話も完全なeligible user turnとしてuniversal gateへ通す。 本人用完全版の通常テキストには、起動直後の最初の発言、相づち、雑談、記録依頼、長い往復を含める。内容、短さ、回答の長さや分類を理由に同期や三役の検討を省略しない。固定起動、確認済みの音声、緊急支援、明示停止など、既存の例外に限って経路を分ける。
+- REQUIREMENT: 内容の軽さとruntime invariantを分離し、通常会話も完全なeligible user turnとしてuniversal gateへ通す。 本人用完全版の通常テキストには、起動直後の最初の発言、相づち、雑談、記録依頼、長い往復を含める。内容、短さ、回答の長さや分類を理由に同期や三役の検討を省略しない。固定起動、確認済みの音声、緊急支援、明示停止など、既存の例外に限って経路を分ける。 本人用FULLでは新規タブでも最初の通常発言から既存台帳を引き継いで前処理を行う。初回の前処理に同じ会話の直前票を要求しない。固定起動の例外は直後の発言に引き継がない。
 - PROHIBITED_BEHAVIOR: casual/short/no-toolを理由に時刻取得・台帳永続・prefixを省略すること。
 - FAILURE_CLASS: `CASUAL_CHAT_TIME_GATE_EXEMPTION`
 - REFERENCE_FIXTURE: `PEOS_REGRESSION_FIXTURE_20260913_CASUAL_CHAT_TIME_GATE`
@@ -1225,7 +1226,7 @@ host/platformの不可避control eventとPEOS semantic actionを同一視しな�
 - SCOPE: `STRICT_READBACK_AUDIT_ONLY`
 - TARGET_COORDINATE: `CORE`
 - TRIGGER: session/tabのturn-time coverageを評価するとき。
-- REQUIREMENT: eligible turnをcanonical、explicit failed/noncanonical、capture unavailable、persistence failed、unexplained missingへ分類し、指定五指標とcoverage statusを出力する。 保存した確定文の文頭、前処理後の採時順、同期の各結果を独立に出す。直接原文に時刻がなければ採時票が欠けても文頭は不適合。未回収、対象外、中断、指示変更と区別する。連番だけで会話の完全性を推定せず、凍結後の追補を別記する。 同期有効な通常文字入力は明示命令によらず各発言一度。今回の保存応答・再取得、過去分の追補、継続運転を独立判定する。処理票なしは不明。行の増分で追補数を推定しない。時刻の順、文頭、保存、再取得、実表示を個別に監査する。 発言、確定応答、処理票、文頭全文、時刻、端末表示を独立に判定する。会話・台帳番号・発言IDがすべて一致した記録だけを結合し、未登録、一意、一致する重複、競合を区別する。後日の一致で当時の欠測を補完しない。 再取得した版単体の一致、前版からの追記、保管済み原票との一致、応答原文との結合を分ける。再読した最新時点と、過去の各版の確定時点を区別する。対応表は所在を示す資料に限り、欠落した鍵、時刻、本文、発行元の認証を補わない。 版の問合せ、更新応答、独立再取得、圧縮物と展開後の各一致、三役の検討、合流、生成入力受領、末尾採時、送出前検査、端末表示を別々に記録する。古い対象外記録は当時の扱いを保存する。同期結果や処理時間から他の段階を補完しない。
+- REQUIREMENT: eligible turnをcanonical、explicit failed/noncanonical、capture unavailable、persistence failed、unexplained missingへ分類し、指定五指標とcoverage statusを出力する。 保存した確定文の文頭、前処理後の採時順、同期の各結果を独立に出す。直接原文に時刻がなければ採時票が欠けても文頭は不適合。未回収、対象外、中断、指示変更と区別する。連番だけで会話の完全性を推定せず、凍結後の追補を別記する。 同期有効な通常文字入力は明示命令によらず各発言一度。今回の保存応答・再取得、過去分の追補、継続運転を独立判定する。処理票なしは不明。行の増分で追補数を推定しない。時刻の順、文頭、保存、再取得、実表示を個別に監査する。 発言、確定応答、処理票、文頭全文、時刻、端末表示を独立に判定する。会話・台帳番号・発言IDがすべて一致した記録だけを結合し、未登録、一意、一致する重複、競合を区別する。後日の一致で当時の欠測を補完しない。 再取得した版単体の一致、前版からの追記、保管済み原票との一致、応答原文との結合を分ける。再読した最新時点と、過去の各版の確定時点を区別する。対応表は所在を示す資料に限り、欠落した鍵、時刻、本文、発行元の認証を補わない。 版の問合せ、更新応答、独立再取得、圧縮物と展開後の各一致、三役の検討、合流、生成入力受領、末尾採時、送出前検査、端末表示を別々に記録する。古い対象外記録は当時の扱いを保存する。同期結果や処理時間から他の段階を補完しない。 準備、書込み、同期、再取得照合、三役の合議、生成側の受領、確定応答、端末表示を発言ごとに分けて記録する。後続の成功から未確認の段階を補わず、同期後に処理が保留された場合も確認済みの範囲を残す。
 - PROHIBITED_BEHAVIOR: raw user-turn countとledger countだけを比較し、正当なexclusionと未説明missingを混同すること。
 - FAILURE_CLASS: `LEDGER_COVERAGE_CLASSIFICATION_COLLAPSE`
 - REFERENCE_FIXTURE: `UTG-11`

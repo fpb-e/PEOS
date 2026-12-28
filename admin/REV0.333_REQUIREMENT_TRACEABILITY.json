@@ -1,0 +1,687 @@
+{
+  "build_id": "PEOS_REV0.333_20261229",
+  "target_revision": "rev0.333",
+  "requirement_count": 27,
+  "requirements": [
+    {
+      "id": "REV333-01",
+      "group": "R01",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "空の別環境に配布候補を導入し、固定起動後の最初の自然な通常発言で旧履歴の保持、一件の追記、新版の再取得一致、三役の合流、生成側の受領を確認する。次の通常発言で確定文と票の接続まで検査する。受入用の架空発言を実台帳に書き込まない。",
+      "active_requirement_sha256": "c0b607e73b27d3588e8511d5976dd0a6a950c5437785b1f52e2b55cf2cd6d5a4"
+    },
+    {
+      "id": "REV333-02",
+      "group": "R02",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "新規登録と既存会話の再開は別の入口から同じ Session.dispatch へ合流させる。配布時は現行の実装と照合値をそろえ、必要なホストの呼出条件を示す。初期化のために過去の差分を重ねたり、他の会話の実行用データベースを移したりしない。",
+      "active_requirement_sha256": "2c65138ae13408dfc9e6028dac05dd92d03294001bbeec06fbd97195fbe26bda"
+    },
+    {
+      "id": "REV333-03",
+      "group": "R03",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.PREPROCESS.VERSION_PINNED_TRANSACTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "新規登録時は保存先と最新版、版固有の識別子を固定する。同じ版を別々に取得し、二つの実体で圧縮物と展開した内容の双方が一致することを確かめる。検証済みの基点までの全バイトを照合し、その後は版の増分と追記件数、連番、発言と冪等キーの一意性、時刻順、会話の切替と同一会話の票を検査する。",
+      "active_requirement_sha256": "ccd7810483d2708d835e56bf5cbaa8566f8586d1882e46d6db4621c72de2ed95"
+    },
+    {
+      "id": "REV333-04",
+      "group": "R04",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.RUNTIME.BINDING_STATE_MACHINE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "新規タブの準備は本人用FULLの権限と新規開始の指定を確認した未使用の実行先に限る。保存先の検証と会話の登録を分け、登録先を一度だけ確保する。準備中に中断した場合も既存の会話を新規扱いにしない。",
+      "active_requirement_sha256": "c4afa0ce60e5d59cbabbe8272c99e49a6f89358e33fd185b64d6050351aaa0be"
+    },
+    {
+      "id": "REV333-05",
+      "group": "R05",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.TIME.VERSIONED_APPEND_IDEMPOTENCY_MODEL",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "共有台帳の次番号は検証済みの末尾から求める。物理行数と台帳番号を混同しない。保存先の履歴は引き継ぎ、新規会話の応答履歴は空から始める。初回の保存基点は前回の処理票として使わない。",
+      "active_requirement_sha256": "8a220e8464c3a9480deb31c701b2fc16041755a281082ff556631f47ddc28d40"
+    },
+    {
+      "id": "REV333-06",
+      "group": "R06",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.BAD.GOOD.PAIR",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "合成例。初回の挨拶で保存と再取得に成功しても、三役の欠員や生成側の受領不一致があれば保存済みの段階までを示す。再取得不一致では照合済みと表示しない。全段階が一致した例でも未観測の端末表示を保証しない。",
+      "active_requirement_sha256": "36fe825788ad4a243871f00d0744ddacb355b1ce7b78820aabbc2f6dc31754d3"
+    },
+    {
+      "id": "REV333-07",
+      "group": "R07",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.PREPROCESS.EIGHT_PASS_THEN_FAIL",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "合成例。別タブで先に更新された場合と、送信後に結果が届かない場合を分ける。古いタブからの再開で連続性が不明なら保留し、同じ入力の再試行でも二重追記がないことを検査する。",
+      "active_requirement_sha256": "ccc30ee3eb1984fd633a4bad25f7d6b0dd535f8c8617d5fae1ef06173d5f738f"
+    },
+    {
+      "id": "REV333-08",
+      "group": "R08",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.RESTORE.SOURCE_SYNC_ONLY_NO_REPLAY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "合成例。未使用の実行先では同じ最新版を独立に二回取得しても台帳の増分はゼロ。使用済みの実行先、別人の保存先、古い版、履歴の欠落、片方だけを書き換えた複製は新規登録を認めない。",
+      "active_requirement_sha256": "5bd6709e60949b6b0b32f19c40a8011acf028d0e866300cc05863b06e7880d04"
+    },
+    {
+      "id": "REV333-09",
+      "group": "R09",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.TIME.LEDGER_A_TO_J",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "合成例。会話Aの末尾を保持して会話Bを開始し、Bの初回に前回分を付けず、二回目にBの初回だけを結ぶ。Aの応答や票の混入、初回の追補、明示したnullの欠落、Bの二回目の再初期化をそれぞれ拒否する。",
+      "active_requirement_sha256": "cebbabcda1824aeeeec64142adbf991e04945294009138e8a9d9573bca315efd"
+    },
+    {
+      "id": "REV333-10",
+      "group": "R10",
+      "owner": "PAPER",
+      "rule_id": "PHILOSOPHY.MAGI",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "新規タブでも保存先の継承を理由に別の会話の所見を引き継がない。合理・倫理・人間の三役が今の発言を検討し、回答には判断を左右した理由だけを反映する。",
+      "active_requirement_sha256": "80fd3b7ba80f4c9953a18d7ae38ef956e671918761ba709b28b9e2845cfe2922"
+    },
+    {
+      "id": "REV333-11",
+      "group": "R11",
+      "owner": "PAPER",
+      "rule_id": "PHILOSOPHY.RUNTIME.READ_IS_NOT_BIND",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "別タブで台帳を読めたという事実が立証するのは、その場での読取りまでである。新規タブでの初回処理、同じ会話での継続、別環境への導入後の実行にはそれぞれの観測が要る。",
+      "active_requirement_sha256": "7a59cd67f6a684f0e6bd385a90268596f0c15505f0534983c5fe3814efa6a194"
+    },
+    {
+      "id": "REV333-12",
+      "group": "R12",
+      "owner": "PAPER",
+      "rule_id": "PHILOSOPHY.TIME.CASUAL_IS_STILL_A_TURN",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "固定起動直後の短い挨拶も一つの通常発言とする。利用者に再送や特別な記録命令を求めず、最初の発言から処理する。",
+      "active_requirement_sha256": "6384160cff7f1652c55eec56457b85f94b86f8f91e687b04b762e8089b5c321d"
+    },
+    {
+      "id": "REV333-13",
+      "group": "R13",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.BINDING.POSITIVE_EVIDENCE_BOOT_GATE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "本人用FULLの新規タブでは、ホストが本人の権限、明示された新規開始、未使用の実行先を確認する。使用中の領域、中断した処理、未決の書込み、再起動、設定の欠損を新規開始に読み替えない。判別できなければ台帳更新を保留する。",
+      "active_requirement_sha256": "86039d8eb1507a5f3336be0211182f86147846f575337bf726f70656c712475c"
+    },
+    {
+      "id": "REV333-14",
+      "group": "R14",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.MAGI.DELTA_ONLY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "新規会話の初回も同じ発言に対する MELCHIOR・BALTHASAR・CASPER の所見を求める。同期中に検討した所見は同期と再取得の照合後に同じ入力との対応を検査し、三役がそろった場合に限り生成側へ渡す。",
+      "active_requirement_sha256": "6105f934ba36d4a0f00f687576d49d497f21d3f04a89bdc4ae56602561c104b8"
+    },
+    {
+      "id": "REV333-15",
+      "group": "R15",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.PREPROCESS.ENTRY_ATOMIC_CAPTURE_COMMIT",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "新規タブの最初の通常発言も Session.dispatch で受け付ける。準備に先立って観測した場合は発言原文と受付時刻の対応を照合し、別入力への転用を拒否する。処理を再開するときは元の要求を特定し、同じ発言を新規に受け付けない。",
+      "active_requirement_sha256": "df80cb4627391d6bc71028025cc35ca50658faf91a0d93bc44a0560fe82a3bb7"
+    },
+    {
+      "id": "REV333-16",
+      "group": "R16",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.PREPROCESS.NEW_FILE_ID_READBACK",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "新規タブの初回から、検証済みの旧履歴を全て保持した一件の追記を確認する。送信前に再取得先を準備し、取得直前に再検査する。gzipレベル4の送信物と、別に取得した新版を圧縮時・展開後の両方で全バイト、長さ、SHA-256まで照合する。失敗しても受理済みの書込みを繰り返さない。",
+      "active_requirement_sha256": "bf5e2276e253101d61216a9bd3dda3164563f9700ef11d10596817de62498245"
+    },
+    {
+      "id": "REV333-17",
+      "group": "R17",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.PREPROCESS.PRE_FINAL_BARRIER",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "新規タブの初回と継続の双方で、生成側が読み取った入力と三役の所見のハッシュを送出側の値とそれぞれ照合する。受領を確認してから前処理末尾の採時、本文生成、本文検査、送出の順に進む。確定応答は次の通常発言で照合し、端末表示の観測と区別する。",
+      "active_requirement_sha256": "626ab4d52d1c1356d7d6a0860bca585067fdb00928cf02a6292c6dfae6a468ce"
+    },
+    {
+      "id": "REV333-18",
+      "group": "R18",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.TIME.LEDGER_IDEMPOTENT_VERSIONED_APPEND",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "新規会話の最初の一件だけは previous_receipt_status を NEW_CONVERSATION とし、previous_assistant_final と previous_preprocessing_receipt に明示的な null を記録する。項目の省略、別会話の応答や票、追補を認めない。次の通常発言からは同一会話の直前の台帳番号・発言ID・冪等キー・確定応答原文・処理票・保存先・版・履歴を照合して BOUND とする。別タブの介入後に連続性を確認できなければ保留し、旧版への上書きや自動再送をしない。",
+      "active_requirement_sha256": "fd5d6f934cc3fe73447033b85672310f033ab7f7bccc767b10ee00eb63329964"
+    },
+    {
+      "id": "REV333-19",
+      "group": "R19",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME_GUARD.REV315.PRE_001",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "本人用FULLの新規タブとその継続では、通常発言ごとに版指定の同期後、新版を独立に再取得して照合する。ACKだけの経路と区別し、この範囲では再取得を任意とした旧記述より本規定を優先する。準備時に同じ版を二度取得する手順を毎発言の同期へ広げない。",
+      "active_requirement_sha256": "4c129a3c5cccf65345bad345216e3653b5837ceeec00ea6e53ea9fe34df62ea4"
+    },
+    {
+      "id": "REV333-20",
+      "group": "R20",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME_GUARD.REV315.PRE_003",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "準備時に本人用保存先と最新の検証済み基点を照合し、同じ版の独立した二つの取得結果を検査する。後退、履歴の欠落、保存先や内容の不一致を拒否する。検査後に未使用の会話IDを発行する。初期準備による共有台帳の追記・更新はゼロ件とする。",
+      "active_requirement_sha256": "2cd29b7694a8d59c0530132668b46ae6988ad6c434f829a1814a55735d9e5c8e"
+    },
+    {
+      "id": "REV333-21",
+      "group": "R21",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME_GUARD.REV315.PUB_001",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "公開用には新規会話と継続の条件、一般化した検査方法、合成例を収録できる。本人用の接続コード、認証済み状態、実際の識別子、照合値、台帳番号、私的な試験資料を除外し、公開用と本人用を別々に検証する。",
+      "active_requirement_sha256": "8159e78ecd8ed81a0483595f568b283a0b1c02e34b3b37be564189a6a4a46685"
+    },
+    {
+      "id": "REV333-22",
+      "group": "R22",
+      "owner": "SPEC",
+      "rule_id": "SPEC.AUTHORITY.PRECEDENCE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行正本と詳細参照をrev0.333、受入基底をrev0.332にそろえる。旧版の導入履歴を保持する。",
+      "active_requirement_sha256": "755ddd8805860afe1c7cc79ddceb943f5a03e83db0fbd3939be01d5a4a4e47de"
+    },
+    {
+      "id": "REV333-23",
+      "group": "R23",
+      "owner": "SPEC",
+      "rule_id": "SPEC.RELEASE.RC_NOT_OPERATIVE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "所有者の仕様化指示に基づくrev0.333の正本採用と、配布物の公開、実環境の動作確認を別々に扱う。",
+      "active_requirement_sha256": "e11dab0bf6458cd70bdaee6b6d00b49b29b2479eceb6d9782805174c85bd8027"
+    },
+    {
+      "id": "REV333-24",
+      "group": "R24",
+      "owner": "SPEC",
+      "rule_id": "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "直前の正式版rev0.332から一度だけ採番する。再試行で版を進めず、PR送付、マージ、公開、利用者の受領は各段階で証拠を確認する。",
+      "active_requirement_sha256": "656f677d7a3322a3d53fcf295c6d8230e0464481e939bd0a482db535053e235b"
+    },
+    {
+      "id": "REV333-25",
+      "group": "R25",
+      "owner": "SPEC",
+      "rule_id": "SPEC.TIME.LEDGER_COVERAGE_TYPED_AUDIT",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "準備、書込み、同期、再取得照合、三役の合議、生成側の受領、確定応答、端末表示を発言ごとに分けて記録する。後続の成功から未確認の段階を補わず、同期後に処理が保留された場合も確認済みの範囲を残す。",
+      "active_requirement_sha256": "cc020212dee2ceeb815a8694fc469ee7e0e09963121b37962ef6aafc512aec75"
+    },
+    {
+      "id": "REV333-26",
+      "group": "R26",
+      "owner": "SPEC",
+      "rule_id": "SPEC.TIME.ORDINARY_CONVERSATION_NO_EXEMPTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "本人用FULLでは新規タブでも最初の通常発言から既存台帳を引き継いで前処理を行う。初回の前処理に同じ会話の直前票を要求しない。固定起動の例外は直後の発言に引き継がない。",
+      "active_requirement_sha256": "5494ca1bd8e9575584e7ed86d4dfd5f1c81d164fec2dcc7ebd6f0a3990d31055"
+    },
+    {
+      "id": "REV333-27",
+      "group": "R27",
+      "owner": "SPEC",
+      "rule_id": "SPEC.TIME.RUNTIME_READY_POSITIVE_EVIDENCE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "新規登録の準備が済んでも、初回の実行、別タブへの常設、利用者の端末での表示はそれぞれ確認を要する。ホストが通常発言を渡す条件を導入時に明示し、未接続でも固定起動や通常会話を妨げない。",
+      "active_requirement_sha256": "78e4294474e6e0d501ac097bf0b4b968895073f596ca8697bb86d6f1656d3b4e"
+    }
+  ],
+  "source_requirement_group_count": 27,
+  "source_requirement_groups": [
+    {
+      "id": "R01",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "空の別環境に配布候補を導入し、固定起動後の最初の自然な通常発言で旧履歴の保持、一件の追記、新版の再取得一致、三役の合流、生成側の受領を確認する。次の通常発言で確定文と票の接続まで検査する。受入用の架空発言を実台帳に書き込まない。",
+      "existing_rule_ids": [
+        "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R02",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "新規登録と既存会話の再開は別の入口から同じ Session.dispatch へ合流させる。配布時は現行の実装と照合値をそろえ、必要なホストの呼出条件を示す。初期化のために過去の差分を重ねたり、他の会話の実行用データベースを移したりしない。",
+      "existing_rule_ids": [
+        "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R03",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "新規登録時は保存先と最新版、版固有の識別子を固定する。同じ版を別々に取得し、二つの実体で圧縮物と展開した内容の双方が一致することを確かめる。検証済みの基点までの全バイトを照合し、その後は版の増分と追記件数、連番、発言と冪等キーの一意性、時刻順、会話の切替と同一会話の票を検査する。",
+      "existing_rule_ids": [
+        "DESIGN.PREPROCESS.VERSION_PINNED_TRANSACTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.PREPROCESS.VERSION_PINNED_TRANSACTION",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R04",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "新規タブの準備は本人用FULLの権限と新規開始の指定を確認した未使用の実行先に限る。保存先の検証と会話の登録を分け、登録先を一度だけ確保する。準備中に中断した場合も既存の会話を新規扱いにしない。",
+      "existing_rule_ids": [
+        "DESIGN.RUNTIME.BINDING_STATE_MACHINE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.RUNTIME.BINDING_STATE_MACHINE",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R05",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "共有台帳の次番号は検証済みの末尾から求める。物理行数と台帳番号を混同しない。保存先の履歴は引き継ぎ、新規会話の応答履歴は空から始める。初回の保存基点は前回の処理票として使わない。",
+      "existing_rule_ids": [
+        "DESIGN.TIME.VERSIONED_APPEND_IDEMPOTENCY_MODEL"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.TIME.VERSIONED_APPEND_IDEMPOTENCY_MODEL",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R06",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "合成例。初回の挨拶で保存と再取得に成功しても、三役の欠員や生成側の受領不一致があれば保存済みの段階までを示す。再取得不一致では照合済みと表示しない。全段階が一致した例でも未観測の端末表示を保証しない。",
+      "existing_rule_ids": [
+        "FIXTURE.BAD.GOOD.PAIR"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.BAD.GOOD.PAIR",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R07",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "合成例。別タブで先に更新された場合と、送信後に結果が届かない場合を分ける。古いタブからの再開で連続性が不明なら保留し、同じ入力の再試行でも二重追記がないことを検査する。",
+      "existing_rule_ids": [
+        "FIXTURE.PREPROCESS.EIGHT_PASS_THEN_FAIL"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.PREPROCESS.EIGHT_PASS_THEN_FAIL",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R08",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "合成例。未使用の実行先では同じ最新版を独立に二回取得しても台帳の増分はゼロ。使用済みの実行先、別人の保存先、古い版、履歴の欠落、片方だけを書き換えた複製は新規登録を認めない。",
+      "existing_rule_ids": [
+        "FIXTURE.RESTORE.SOURCE_SYNC_ONLY_NO_REPLAY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.RESTORE.SOURCE_SYNC_ONLY_NO_REPLAY",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R09",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "合成例。会話Aの末尾を保持して会話Bを開始し、Bの初回に前回分を付けず、二回目にBの初回だけを結ぶ。Aの応答や票の混入、初回の追補、明示したnullの欠落、Bの二回目の再初期化をそれぞれ拒否する。",
+      "existing_rule_ids": [
+        "FIXTURE.TIME.LEDGER_A_TO_J"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.TIME.LEDGER_A_TO_J",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R10",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "新規タブでも保存先の継承を理由に別の会話の所見を引き継がない。合理・倫理・人間の三役が今の発言を検討し、回答には判断を左右した理由だけを反映する。",
+      "existing_rule_ids": [
+        "PHILOSOPHY.MAGI"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "PHILOSOPHY.MAGI",
+          "owner": "PAPER"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R11",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "別タブで台帳を読めたという事実が立証するのは、その場での読取りまでである。新規タブでの初回処理、同じ会話での継続、別環境への導入後の実行にはそれぞれの観測が要る。",
+      "existing_rule_ids": [
+        "PHILOSOPHY.RUNTIME.READ_IS_NOT_BIND"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "PHILOSOPHY.RUNTIME.READ_IS_NOT_BIND",
+          "owner": "PAPER"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R12",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "固定起動直後の短い挨拶も一つの通常発言とする。利用者に再送や特別な記録命令を求めず、最初の発言から処理する。",
+      "existing_rule_ids": [
+        "PHILOSOPHY.TIME.CASUAL_IS_STILL_A_TURN"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "PHILOSOPHY.TIME.CASUAL_IS_STILL_A_TURN",
+          "owner": "PAPER"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R13",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "本人用FULLの新規タブでは、ホストが本人の権限、明示された新規開始、未使用の実行先を確認する。使用中の領域、中断した処理、未決の書込み、再起動、設定の欠損を新規開始に読み替えない。判別できなければ台帳更新を保留する。",
+      "existing_rule_ids": [
+        "RUNTIME.BINDING.POSITIVE_EVIDENCE_BOOT_GATE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.BINDING.POSITIVE_EVIDENCE_BOOT_GATE",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R14",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "新規会話の初回も同じ発言に対する MELCHIOR・BALTHASAR・CASPER の所見を求める。同期中に検討した所見は同期と再取得の照合後に同じ入力との対応を検査し、三役がそろった場合に限り生成側へ渡す。",
+      "existing_rule_ids": [
+        "RUNTIME.MAGI.DELTA_ONLY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.MAGI.DELTA_ONLY",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R15",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "新規タブの最初の通常発言も Session.dispatch で受け付ける。準備に先立って観測した場合は発言原文と受付時刻の対応を照合し、別入力への転用を拒否する。処理を再開するときは元の要求を特定し、同じ発言を新規に受け付けない。",
+      "existing_rule_ids": [
+        "RUNTIME.PREPROCESS.ENTRY_ATOMIC_CAPTURE_COMMIT"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.PREPROCESS.ENTRY_ATOMIC_CAPTURE_COMMIT",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R16",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "新規タブの初回から、検証済みの旧履歴を全て保持した一件の追記を確認する。送信前に再取得先を準備し、取得直前に再検査する。gzipレベル4の送信物と、別に取得した新版を圧縮時・展開後の両方で全バイト、長さ、SHA-256まで照合する。失敗しても受理済みの書込みを繰り返さない。",
+      "existing_rule_ids": [
+        "RUNTIME.PREPROCESS.NEW_FILE_ID_READBACK"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.PREPROCESS.NEW_FILE_ID_READBACK",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R17",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "新規タブの初回と継続の双方で、生成側が読み取った入力と三役の所見のハッシュを送出側の値とそれぞれ照合する。受領を確認してから前処理末尾の採時、本文生成、本文検査、送出の順に進む。確定応答は次の通常発言で照合し、端末表示の観測と区別する。",
+      "existing_rule_ids": [
+        "RUNTIME.PREPROCESS.PRE_FINAL_BARRIER"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.PREPROCESS.PRE_FINAL_BARRIER",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R18",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "新規会話の最初の一件だけは previous_receipt_status を NEW_CONVERSATION とし、previous_assistant_final と previous_preprocessing_receipt に明示的な null を記録する。項目の省略、別会話の応答や票、追補を認めない。次の通常発言からは同一会話の直前の台帳番号・発言ID・冪等キー・確定応答原文・処理票・保存先・版・履歴を照合して BOUND とする。別タブの介入後に連続性を確認できなければ保留し、旧版への上書きや自動再送をしない。",
+      "existing_rule_ids": [
+        "RUNTIME.TIME.LEDGER_IDEMPOTENT_VERSIONED_APPEND"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.TIME.LEDGER_IDEMPOTENT_VERSIONED_APPEND",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R19",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "本人用FULLの新規タブとその継続では、通常発言ごとに版指定の同期後、新版を独立に再取得して照合する。ACKだけの経路と区別し、この範囲では再取得を任意とした旧記述より本規定を優先する。準備時に同じ版を二度取得する手順を毎発言の同期へ広げない。",
+      "existing_rule_ids": [
+        "RUNTIME_GUARD.REV315.PRE_001"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME_GUARD.REV315.PRE_001",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R20",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "準備時に本人用保存先と最新の検証済み基点を照合し、同じ版の独立した二つの取得結果を検査する。後退、履歴の欠落、保存先や内容の不一致を拒否する。検査後に未使用の会話IDを発行する。初期準備による共有台帳の追記・更新はゼロ件とする。",
+      "existing_rule_ids": [
+        "RUNTIME_GUARD.REV315.PRE_003"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME_GUARD.REV315.PRE_003",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R21",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "公開用には新規会話と継続の条件、一般化した検査方法、合成例を収録できる。本人用の接続コード、認証済み状態、実際の識別子、照合値、台帳番号、私的な試験資料を除外し、公開用と本人用を別々に検証する。",
+      "existing_rule_ids": [
+        "RUNTIME_GUARD.REV315.PUB_001"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME_GUARD.REV315.PUB_001",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R22",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行正本と詳細参照をrev0.333、受入基底をrev0.332にそろえる。旧版の導入履歴を保持する。",
+      "existing_rule_ids": [
+        "SPEC.AUTHORITY.PRECEDENCE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.AUTHORITY.PRECEDENCE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R23",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "所有者の仕様化指示に基づくrev0.333の正本採用と、配布物の公開、実環境の動作確認を別々に扱う。",
+      "existing_rule_ids": [
+        "SPEC.RELEASE.RC_NOT_OPERATIVE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.RELEASE.RC_NOT_OPERATIVE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R24",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "直前の正式版rev0.332から一度だけ採番する。再試行で版を進めず、PR送付、マージ、公開、利用者の受領は各段階で証拠を確認する。",
+      "existing_rule_ids": [
+        "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R25",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "準備、書込み、同期、再取得照合、三役の合議、生成側の受領、確定応答、端末表示を発言ごとに分けて記録する。後続の成功から未確認の段階を補わず、同期後に処理が保留された場合も確認済みの範囲を残す。",
+      "existing_rule_ids": [
+        "SPEC.TIME.LEDGER_COVERAGE_TYPED_AUDIT"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.TIME.LEDGER_COVERAGE_TYPED_AUDIT",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R26",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "本人用FULLでは新規タブでも最初の通常発言から既存台帳を引き継いで前処理を行う。初回の前処理に同じ会話の直前票を要求しない。固定起動の例外は直後の発言に引き継がない。",
+      "existing_rule_ids": [
+        "SPEC.TIME.ORDINARY_CONVERSATION_NO_EXEMPTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.TIME.ORDINARY_CONVERSATION_NO_EXEMPTION",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R27",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "新規登録の準備が済んでも、初回の実行、別タブへの常設、利用者の端末での表示はそれぞれ確認を要する。ホストが通常発言を渡す条件を導入時に明示し、未接続でも固定起動や通常会話を妨げない。",
+      "existing_rule_ids": [
+        "SPEC.TIME.RUNTIME_READY_POSITIVE_EVIDENCE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.TIME.RUNTIME_READY_POSITIVE_EVIDENCE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    }
+  ],
+  "private_source_bindings_in_public": false,
+  "new_private_facts_in_public": false
+}
