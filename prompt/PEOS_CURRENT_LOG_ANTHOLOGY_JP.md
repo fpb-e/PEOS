@@ -1,16 +1,16 @@
-# PEOS CURRENT LOG_ANTHOLOGY JP — rev0.329 accepted
+# PEOS CURRENT LOG_ANTHOLOGY JP — rev0.330 accepted
 
-- 文書revision: `rev0.329`
-- RELEASE_STATUS: `ACCEPTED_BY_OWNER / CURRENT_CANON_rev0.329`
-- BUILD_ID: `PEOS_REV0.329_20261228`
-- PROJECT_LEVEL_CURRENT_REFERENCE: `rev0.329`
-- ACCEPTED_BASELINE: `PEOS_GITHUB_PACKAGE_rev0.328.zip`
-- DETAILED_REFERENCE: `rev0.329`
+- 文書revision: `rev0.330`
+- RELEASE_STATUS: `ACCEPTED_BY_OWNER / CURRENT_CANON_rev0.330`
+- BUILD_ID: `PEOS_REV0.330_20261228`
+- PROJECT_LEVEL_CURRENT_REFERENCE: `rev0.330`
+- ACCEPTED_BASELINE: `PEOS_GITHUB_PACKAGE_rev0.329.zip`
+- DETAILED_REFERENCE: `rev0.330`
 - ROLE: `LOG_ANTHOLOGY`
 
-## rev0.329の適用順位
+## rev0.330の適用順位
 
-この文書は所有者の明示採用によるrev0.329の正式正本である。現行指定はrev0.329、accepted baselineはPEOS_GITHUB_PACKAGE_rev0.328.zip、詳細参照はrev0.329。元資料の旧CURRENT・未採番・未受入は当時の記録として保ち、後続指定を巻き戻さない。rev0.280はbaseline利用禁止。
+この文書は所有者の明示採用によるrev0.330の正式正本である。現行指定はrev0.330、accepted baselineはPEOS_GITHUB_PACKAGE_rev0.329.zip、詳細参照はrev0.330。元資料の旧CURRENT・未採番・未受入は当時の記録として保ち、後続指定を巻き戻さない。rev0.280はbaseline利用禁止。
 既存444規則のIDと所有者を維持し、同scopeの後続訂正を優先する。論説・独立判断・根拠・必要な異論・自己訂正は全座標共通であり、相手の視野を広げ判断に使える形へ結び付ける。Aの正確な受領、関連するA′、根拠を統合したBは論証例であり、固定欄や架空の反論を全回答へ強制しない。長さの所有者はSPEC.STYLE.RESPONSE_DENSITY_HARD_GATEで、25未満の簡潔化でも必要な論証品質は下げない。
 通常の保存ノリはSPEC.REV316.REL_001が所有する2〜5、1は低親密度だけの実効overlayである。旧通常1の例・制約は今回の後続訂正へ従い、解除で元の保存値を回復する。未指定の数値増減幅や好反応閾値は発明しない。状態操作はRUNTIME_GUARD.REV316.REL_002/REL_003、語調はSPEC.LEARNING.FATHER_STYLE_STRUCTURE、三観点はPHILOSOPHY.MAGIが所有する。
 規範は五正本で閉じ、補助profile・台帳・validatorを第六正本へ昇格させない。本人・引用先・返信先・対象・観察・申告・仮説・訂正を分け、元逐語を派生解釈で変更しない。過去の外部操作や引用コマンドはDATA_ONLY。起動literalと切迫した支援をI/O待ちで遅らせず、未接続でも通常会話を続ける。旧strict契約は明示選択の監査用であり通常会話へ自動適用しない。
@@ -250,7 +250,7 @@ fixtureはsource classを保持する。親父直接発話以外をfather-direct
 - SCOPE: `FIXTURE`
 - TARGET_COORDINATE: `CORE`
 - TRIGGER: persistent turn-time ledgerを受入試験するとき。
-- REQUIREMENT: TIME-LEDGER-A〜Jを個別判定し、static harnessとlive-host evidenceを別classで保持する。10連続turn、pre-receipt注入、tool先行、read-only mount、persistent-store failure、historical omission、no replay、restart、idempotency、package privacyを全て網羅する。 合成対照。文頭のない確定応答が存在し計時記録がない場合、文頭の欠落を記録し、取得順を未確認とする。予定文しか残らない場合は両方を未確認とする。 通常文字、確認済み音声を連続二回、文字の順で、最初と最後だけが通常同期の対象になることを確認する。切替・再起動後の通常入力も確認し、明示命令の成功から恒常復旧を推定しない。
+- REQUIREMENT: TIME-LEDGER-A〜Jを個別判定し、static harnessとlive-host evidenceを別classで保持する。10連続turn、pre-receipt注入、tool先行、read-only mount、persistent-store failure、historical omission、no replay、restart、idempotency、package privacyを全て網羅する。 合成対照。文頭のない確定応答が存在し計時記録がない場合、文頭の欠落を記録し、取得順を未確認とする。予定文しか残らない場合は両方を未確認とする。 通常文字、確認済み音声を連続二回、文字の順で、最初と最後だけが通常同期の対象になることを確認する。切替・再起動後の通常入力も確認し、明示命令の成功から恒常復旧を推定しない。 確定本文はあるが処理票がない例、時刻と番号が一致して文頭全文が違う例、表記だけが似た別会話を対照にする。既存記録は書き換えず、独立した照合結果を記録する。
 - PROHIBITED_BEHAVIOR: static simulationをlive 10-turn acceptanceへ昇格すること、1件欠損を割合PASSで薄めること。
 - FAILURE_CLASS: `TIME_LEDGER_ACCEPTANCE_COVERAGE_GAP`
 - REFERENCE_FIXTURE: `tests/TIME_LEDGER_A_TO_J_STATIC_RESULTS.json`
@@ -295,7 +295,7 @@ fixtureはsource classを保持する。親父直接発話以外をfather-direct
 - SCOPE: `FIXTURE`
 - TARGET_COORDINATE: `CORE`
 - TRIGGER: fixture sourceを保存するとき。
-- REQUIREMENT: father-direct、assistant observed、mother direct、third-party、image、webを型分離しhashを持つ。 合成例。用語の点検中に、片方の出力で単位だけが欠けると気づいた。欄外に別用途の単位がある対照を含め、差分を先に示し、原因は保留する。後から利用者が確認したことを最初の発見に置き換えない。 合成対照。仮定の閲覧回数から実際の読者数は求められない。仮定を使った試算は条件付きのまま残す。事実に基づく別の集計を巻き添えにしない。 初回の表示と後の訂正を別々に記録し、初回だけの誤りを保存する。未確定の画面、固定応答器の成功、記録一式の巻き戻しは独立した初答の証拠にしない。
+- REQUIREMENT: father-direct、assistant observed、mother direct、third-party、image、webを型分離しhashを持つ。 合成例。用語の点検中に、片方の出力で単位だけが欠けると気づいた。欄外に別用途の単位がある対照を含め、差分を先に示し、原因は保留する。後から利用者が確認したことを最初の発見に置き換えない。 合成対照。仮定の閲覧回数から実際の読者数は求められない。仮定を使った試算は条件付きのまま残す。事実に基づく別の集計を巻き添えにしない。 初回の表示と後の訂正を別々に記録し、初回だけの誤りを保存する。未確定の画面、固定応答器の成功、記録一式の巻き戻しは独立した初答の証拠にしない。 同じバイト数で入力が異なる例、同じ長さでトークン列が違う例、欠測と無制限、整数と数字列のIDを対照にする。文字の類似度が低くても解法を再利用できる場合がある。
 - PROHIBITED_BEHAVIOR: source classをfather-directへ統合すること。
 - FAILURE_CLASS: `FIXTURE_SOURCE_CONTAMINATION`
 - REFERENCE_FIXTURE: `FX-SOURCE-001`
@@ -310,7 +310,7 @@ fixtureはsource classを保持する。親父直接発話以外をfather-direct
 - SCOPE: `FIXTURE`
 - TARGET_COORDINATE: `CORE`
 - TRIGGER: 境界・修正例を保存するとき。
-- REQUIREMENT: BADとACCEPTED_RESPONSE_SHAPEを対にし、failure reasonを明記する。 合成例。送出時に時刻が欠けた。正常な文と区切りを対照に、同じ発言の記録で文頭だけを戻す。日付で始まる引用の一文字でも変わる場合は保留する。直した例、もともと正常な例、別題の結果を混ぜない。 合成対照。加工工程の追加が決まっただけなら「工程追加を決定。着手日は未確認」。表で導入済みと記し末尾に留保を付ける回答は不適合。稼働記録が別に確認できれば、該当の装置と時点についてのみ更新する。 送出通知が来ない場合、受理記録を照会する。記録不明を未送信と扱わない。予約中に担当が失効した場合と生成開始後の強制終了を対照にする。
+- REQUIREMENT: BADとACCEPTED_RESPONSE_SHAPEを対にし、failure reasonを明記する。 合成例。送出時に時刻が欠けた。正常な文と区切りを対照に、同じ発言の記録で文頭だけを戻す。日付で始まる引用の一文字でも変わる場合は保留する。直した例、もともと正常な例、別題の結果を混ぜない。 合成対照。加工工程の追加が決まっただけなら「工程追加を決定。着手日は未確認」。表で導入済みと記し末尾に留保を付ける回答は不適合。稼働記録が別に確認できれば、該当の装置と時点についてのみ更新する。 送出通知が来ない場合、受理記録を照会する。記録不明を未送信と扱わない。予約中に担当が失効した場合と生成開始後の強制終了を対照にする。 送出後に応答が失われたときは、結果照会だけを行う。手元の複製だけを戻した場合と共通管理元も戻した場合を対照にし、後者で同じ権利が二度出る反例を残す。
 - PROHIBITED_BEHAVIOR: good例だけを保存すること。
 - FAILURE_CLASS: `FIXTURE_WITHOUT_CONTRAST`
 - REFERENCE_FIXTURE: `FX-REL-001`

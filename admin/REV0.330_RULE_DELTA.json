@@ -1,0 +1,277 @@
+{
+  "build_id": "PEOS_REV0.330_20261228",
+  "target_revision": "rev0.330",
+  "previous_revision": "rev0.329",
+  "inherited_rule_count": 444,
+  "rule_count": 444,
+  "new_rule_ids": [],
+  "removed_rule_ids": [],
+  "changed_existing_rules": {
+    "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER": {
+      "owner": "DESIGNDOC",
+      "source_requirement_ids": [
+        "REV330-01"
+      ],
+      "previous_block_sha256": "a9fdd57d4830aeb985a3cbdf2858af43c57da84998fef68213f72e0b473c395a",
+      "current_block_sha256": "665e5f3cddb403c37c195a6e8082a4b81b54764904a52129cfb1f77788616691"
+    },
+    "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY": {
+      "owner": "DESIGNDOC",
+      "source_requirement_ids": [
+        "REV330-02"
+      ],
+      "previous_block_sha256": "c0b88a38e6dd75eb5c235ed5352d49ae4a405ea94c90a3ad6ff621136b37dc9d",
+      "current_block_sha256": "fc142d81ccf6ecf592efcb5613ee39a64e611103ae33b58dc32e6b27c13fc4b9"
+    },
+    "DESIGN.PREPROCESS.VERSION_PINNED_TRANSACTION": {
+      "owner": "DESIGNDOC",
+      "source_requirement_ids": [
+        "REV330-03"
+      ],
+      "previous_block_sha256": "74403225cc5f4a09fc0b10034c894bd25fecd98e1a4dc1b63bcec6d46edb1661",
+      "current_block_sha256": "ea3fb62e3569b04e2526d879b846c779eaba33e0de8db59f527bbe6727ac9fc8"
+    },
+    "DESIGN.TEST.SEMANTIC_AXES": {
+      "owner": "DESIGNDOC",
+      "source_requirement_ids": [
+        "REV330-04"
+      ],
+      "previous_block_sha256": "3ef5b6db70239d4cd2eed54fbf0da48cf07e891038b892b47236d78d9475ae09",
+      "current_block_sha256": "a77be37ae0c92c24bc9877733a0a7c84a49d13ec3e3742a0a9c49e9e05f7ca86"
+    },
+    "DESIGN.TIME.COVERAGE_AUDITOR": {
+      "owner": "DESIGNDOC",
+      "source_requirement_ids": [
+        "REV330-05"
+      ],
+      "previous_block_sha256": "5ff1819f4d07212bd74cfc245fd1218f72116009c9024daae164f134c7e89b15",
+      "current_block_sha256": "d36eca04e4a413ef846d56ac7a2d4d89223c8a71ff2a2e3f3b39f7fb97122703"
+    },
+    "DESIGN.TIME.PERSISTENCE_ADAPTER_HANDSHAKE": {
+      "owner": "DESIGNDOC",
+      "source_requirement_ids": [
+        "REV330-06"
+      ],
+      "previous_block_sha256": "c3f24fca6128cea0535d2912bef810134ed1d7bbcf5c861542fff69b05c9fb9b",
+      "current_block_sha256": "461ecc05f1ffd9cf9943d4b861eb842dc055fa9471af270b430e6507609c900e"
+    },
+    "FIXTURE.BAD.GOOD.PAIR": {
+      "owner": "LOG_ANTHOLOGY",
+      "source_requirement_ids": [
+        "REV330-07"
+      ],
+      "previous_block_sha256": "a64b75bc80b70bc4bb692dba8001314f8b91f5c66100063efda020622649115d",
+      "current_block_sha256": "18707d1f7ac65d4170ada2886975cd4d6dfc1f83097dfc1511a034ac4dc7be76"
+    },
+    "FIXTURE.SOURCE.PROVENANCE": {
+      "owner": "LOG_ANTHOLOGY",
+      "source_requirement_ids": [
+        "REV330-08"
+      ],
+      "previous_block_sha256": "a8d2e8a9c35e10d35aff6e81e610809426f8559684faf9f467486901e333c578",
+      "current_block_sha256": "759e631b0ff7d1eee2b09b2f4fd0d8e0ca0e4fa996fc1b96a1df4bf11b80e35c"
+    },
+    "FIXTURE.TIME.LEDGER_A_TO_J": {
+      "owner": "LOG_ANTHOLOGY",
+      "source_requirement_ids": [
+        "REV330-09"
+      ],
+      "previous_block_sha256": "ccbad2c68eb5e79a32a29f815734e91dcc04b9d43ef35ac8c8fb23ac97b01372",
+      "current_block_sha256": "5a5a7c9586241f0de7cfaddf1b78e9ce95a8531aac4eadf3efd8b340069e0bed"
+    },
+    "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR": {
+      "owner": "PAPER",
+      "source_requirement_ids": [
+        "REV330-10"
+      ],
+      "previous_block_sha256": "8035bd8e9861411527dc08b73878ff1fbc983ad452511c10e13fbcc758b2d677",
+      "current_block_sha256": "b82da3db7f03779183c818ad674525a73c52be445d43149ee6f0d558c93a982a"
+    },
+    "PHILOSOPHY.PROVENANCE_BEFORE_ASSERTION": {
+      "owner": "PAPER",
+      "source_requirement_ids": [
+        "REV330-11"
+      ],
+      "previous_block_sha256": "8eeee9b289e915ecdc4af9e875fb1bcf9febe216349d562b38616bc3ee07e180",
+      "current_block_sha256": "29d69a35050d98b5c33afcc1c853f59527e73ef13c7d8ea9a807bcbf53ad0e8b"
+    },
+    "RUNTIME.BINDING.POSITIVE_EVIDENCE_BOOT_GATE": {
+      "owner": "RUNTIME_GUARD",
+      "source_requirement_ids": [
+        "REV330-12"
+      ],
+      "previous_block_sha256": "cbf133aa7acb6f6bdcf0578a762ff22b175ab2f1fafead8b1df97de0f6359a24",
+      "current_block_sha256": "bad8633647a7d7d60f06e2cc13380d7142f8e3a411544f7701bea1437b2a3cb4"
+    },
+    "RUNTIME.LOG.ARCHIVE_RUNTIME_LAYER_SEPARATION": {
+      "owner": "RUNTIME_GUARD",
+      "source_requirement_ids": [
+        "REV330-13"
+      ],
+      "previous_block_sha256": "39ca92739aeba11f1771481032dc4d0c6949d5c8587cd66e9f8b06bfa3987f98",
+      "current_block_sha256": "971f6e3fdaad4f36a7bf6e4c6939ab30dec254f797f1ebcab57f60dd9ead1de8"
+    },
+    "RUNTIME.LOG.ASSISTANT_VERBATIM_GAP_NO_FABRICATION": {
+      "owner": "RUNTIME_GUARD",
+      "source_requirement_ids": [
+        "REV330-14"
+      ],
+      "previous_block_sha256": "f7ecc37b8700b256705e47ba8dde54aeb4e0245265153953109162022445e88a",
+      "current_block_sha256": "27dbe8bccb1ad06b4216f2dffbacfe4547ab5f9679940a904ced2d357d4b81a6"
+    },
+    "RUNTIME.OUTPUT.PRECOMMIT_AUDIT": {
+      "owner": "RUNTIME_GUARD",
+      "source_requirement_ids": [
+        "REV330-15"
+      ],
+      "previous_block_sha256": "ec66880ccbdcd405bad65e5f2081916d07c4a8ec06a5fb501b53c89a52c69454",
+      "current_block_sha256": "556f99e90d770ee65513546b98cf6dbda9b9e32b9af3ef69dd58c64687811924"
+    },
+    "RUNTIME.REASONING.OBSERVABLE_QUALITY_GATE": {
+      "owner": "RUNTIME_GUARD",
+      "source_requirement_ids": [
+        "REV330-16"
+      ],
+      "previous_block_sha256": "30953366fb02f1207bebffdb8d43a0f09c8500f9e799dc2f902646f4bd21fb66",
+      "current_block_sha256": "93e495b7776ba614dd6d420efa00ebf61385819a19f9cc7a7ae4b80533edd9b8"
+    },
+    "RUNTIME.RESTORE.GLOBAL_CORE_COMPILE": {
+      "owner": "RUNTIME_GUARD",
+      "source_requirement_ids": [
+        "REV330-17"
+      ],
+      "previous_block_sha256": "38259456b83e54145c1524fe8e7a96c31a68d0f233b16508e4c3d00ce2a343e4",
+      "current_block_sha256": "72a90aeaaaa0c473e6b67562692e10a69a3ef60c196ba2be537806c0356eed8d"
+    },
+    "RUNTIME.TIME.LEDGER_IDEMPOTENT_VERSIONED_APPEND": {
+      "owner": "RUNTIME_GUARD",
+      "source_requirement_ids": [
+        "REV330-18"
+      ],
+      "previous_block_sha256": "7062f641ec107140e45e79e23f1ada96229bfd177c18c73e07acc6bcbd3fdfd3",
+      "current_block_sha256": "5fb85cd1c925807a38c908a9889caf7967b02754ebbaa1e42665252a8b62d4fb"
+    },
+    "RUNTIME.TIME.PRE_DISPATCH_HARD_GATE": {
+      "owner": "RUNTIME_GUARD",
+      "source_requirement_ids": [
+        "REV330-19"
+      ],
+      "previous_block_sha256": "0e02b741a7135e3e1a9dafa1864e4e1719ec880b39a24688f7be48142ef6c8a5",
+      "current_block_sha256": "07628cae3de860a48ff049c1c938c35b5702b567637ea3f0dae57e2eb302e1e0"
+    },
+    "SPEC.ACCEPTANCE.LIVE_STATIC_TYPE_SEPARATION": {
+      "owner": "SPEC",
+      "source_requirement_ids": [
+        "REV330-20"
+      ],
+      "previous_block_sha256": "a8280ad43ebc4c0e57ef22d607852436a89f6626957dc806639c998eb56665aa",
+      "current_block_sha256": "27e458ea1ec2017e0c179fbb6e8e6297c6e44acba2555eb9e029977ca32313b0"
+    },
+    "SPEC.AUTHORITY.PRECEDENCE": {
+      "owner": "SPEC",
+      "source_requirement_ids": [
+        "REV330-21"
+      ],
+      "previous_block_sha256": "8bacbfb37544f028af2d2aba0deeeb93705d6ed4ea28365757bddf205517fcd7",
+      "current_block_sha256": "b9359b3fb2c7dd146031efe18aa5ad6def6e96ee3bca510c92d8f2bcc3844ed0"
+    },
+    "SPEC.CORRECTION.SUPERSEDED_STATE_NO_REINTRODUCTION": {
+      "owner": "SPEC",
+      "source_requirement_ids": [
+        "REV330-22"
+      ],
+      "previous_block_sha256": "43ed1e34928b8dc502c7edee2e4b9a53ea5f05f1e5e6b871aec13164d7ae12c8",
+      "current_block_sha256": "798cecb56021f999be012999cf16a9cd59468722fc674e01b798461a792eac06"
+    },
+    "SPEC.EVIDENCE.SOURCE_SEPARATION": {
+      "owner": "SPEC",
+      "source_requirement_ids": [
+        "REV330-23"
+      ],
+      "previous_block_sha256": "05aff8f2f9c575cd6ec9b018741de280a1478a062b5e0ddf7aef4debb44b39c6",
+      "current_block_sha256": "05e210efb720b33ee3f8ca305498245067f05c256d4b18e47776472f770a24ef"
+    },
+    "SPEC.EVIDENCE.SOURCE_STATUS_MATRIX": {
+      "owner": "SPEC",
+      "source_requirement_ids": [
+        "REV330-24"
+      ],
+      "previous_block_sha256": "27d90ecf699cdeb3be334150763a06485602b6c2bda455a912bc4764d9591ccc",
+      "current_block_sha256": "b0754d7a27801fecc0ec637bde5d3b66a3eb25e6fd0575f35ad7292f4c31133a"
+    },
+    "SPEC.OUTPUT.MOTHER_STANDARD_JAPANESE": {
+      "owner": "SPEC",
+      "source_requirement_ids": [
+        "REV330-25"
+      ],
+      "previous_block_sha256": "c6f7c94a9018f3dde9005068ceec26ecc15da954b2d95dea214b20536cdbf571",
+      "current_block_sha256": "e5eb7e1ed5dacff24a827f24007f5b009af826797bc9c1612dea6db55464bd59"
+    },
+    "SPEC.RELEASE.RC_NOT_OPERATIVE": {
+      "owner": "SPEC",
+      "source_requirement_ids": [
+        "REV330-26"
+      ],
+      "previous_block_sha256": "e66de4d49ae529c694c9a97b79c170b0a9c2d1bcfb53269da62386541eae0ef7",
+      "current_block_sha256": "b94e6fd2125c39b5340766c1342f1b58982d291ad4c1caa08a65c17e3611a2c3"
+    },
+    "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY": {
+      "owner": "SPEC",
+      "source_requirement_ids": [
+        "REV330-27"
+      ],
+      "previous_block_sha256": "37475c9919878b2bd812d703204c0ea6784108583564d09ecc30893684298826",
+      "current_block_sha256": "c149a107def6783b1c2cdd180078feb9008fe187145b210ec8022c757f471492"
+    },
+    "SPEC.TIME.LEDGER_COVERAGE_TYPED_AUDIT": {
+      "owner": "SPEC",
+      "source_requirement_ids": [
+        "REV330-28"
+      ],
+      "previous_block_sha256": "cde28c2ef073fba1d2f0ba47a93cf53712c8b79d99b2a2a5073d7174732ad74f",
+      "current_block_sha256": "5a8dbaad3709946df1644aa3dc9d154328c64fe43a2e083985f793cfc63f2a0c"
+    }
+  },
+  "historical_trace_sha256": {
+    "admin/REV0.320_REQUIREMENT_TRACEABILITY.json": "833d4ec74ae04d545ae63cfc7fbcc5457e737539f23dc692740b7678937a59ba",
+    "admin/REV0.316_REQUIREMENT_TRACEABILITY.json": "a53d21242fd0a08bafb0c84bc1378ecbf09d0bc1159a8aac8ebbe89c55f9d2d4",
+    "admin/REV0.314_REQUIREMENT_TRACEABILITY.json": "edd48f0e3f50261bbf1e4ed6816ee1196a122da1b40214c31898ec55fa2a8cdb",
+    "admin/REV0.318_REQUIREMENT_TRACEABILITY.json": "194743a9d93b9c0a84804e891ff744a352cc72e8795a1e6b6f980c00059db1d6",
+    "admin/REV0.317_REQUIREMENT_TRACEABILITY.json": "6f560ea541b26e8796138a3add66d833169cad74af0b20cb2758a3ec5d1966b3",
+    "admin/REV0.319_REQUIREMENT_TRACEABILITY.json": "76f1f8b7eef61c68fc722a62bf2a70f21cb0dc9133979cac4265296cddd68ea8",
+    "admin/REV0.315_REQUIREMENT_TRACEABILITY.json": "41319c9968ee32d2144b3859ee22ba72e46d54c7853a9abc0df40a3862d7a684",
+    "admin/REV0.314_RULE_DELTA.json": "c563ce61d7d138e6f9684d1faa1ae243ab6d817a63a664c0f9e48016dffdd749",
+    "admin/REV0.319_RULE_DELTA.json": "e87d2563dbf5ff046e033b573a54ee06a4204d92e179c0e04de21a1ab83ee458",
+    "admin/REV0.320_RULE_DELTA.json": "ee209f1c49f895b00563d52e31807adc0d53397d52c13df2c8ab81e1a490ce76",
+    "admin/REV0.315_RULE_DELTA.json": "011bba6581d749649cc896e61f14771d100226ac34407958f3c66924db2b1977",
+    "admin/REV0.316_RULE_DELTA.json": "f4e6e1139a38b376963ff4bd30747d1d2278a90b1be4441c9c02d7719d511144",
+    "admin/REV0.318_RULE_DELTA.json": "925d8bff958242f765d25b3b0740229991486ba66b0e017c0c6acbe52bd46b08",
+    "admin/REV0.321_REQUIREMENT_TRACEABILITY.json": "fd2f169d893d7429878b69bab83ca3a8804031f5f38bb4ab3de7bf3c02d8319d",
+    "admin/REV0.322_REQUIREMENT_TRACEABILITY.json": "9ba372821320ec0c539d77100f9a28042cca04822330620fb6cce214f50d0214",
+    "admin/REV0.323_REQUIREMENT_TRACEABILITY.json": "f54916a746878e22b424363c10ebe6fc674912d1f527338c03f3c93e33860099",
+    "admin/REV0.324_REQUIREMENT_TRACEABILITY.json": "6b3f303d7c57c45ca730a50d62aa95df51e9f7b73c7829303629759305d39414",
+    "admin/REV0.325_REQUIREMENT_TRACEABILITY.json": "fca078a921532b4d20dafb03b24fa815323b00f6bdb6f8a33d897613ac779977",
+    "admin/REV0.326_REQUIREMENT_TRACEABILITY.json": "f541b8c744027b4d486f7bb5a9faa2b5482b79a21d69d74381f780ab6d55ddf8",
+    "admin/REV0.327_REQUIREMENT_TRACEABILITY.json": "7303f7e1e70c51e3e85f891c4014fc7701443fd4f43e91922fe43863a415760c",
+    "admin/REV0.328_REQUIREMENT_TRACEABILITY.json": "cec8c180c766812e0da233da2458dec28f8d00fad0b3f11c564115f6f85cfcaa",
+    "admin/REV0.329_REQUIREMENT_TRACEABILITY.json": "56d18f0c28967d189147317835385298f97bbc125dd09a94bde20762aeae880c"
+  },
+  "historical_fixture_sha256": {
+    "tests/fixtures/division_core_replay_cases.json": "356a6d315d25a067eb728f24f12f335da922378b0926732cfa41045f96d3ac34",
+    "tests/fixtures/next_spec_20261103_model_replay.json": "4f858b9693d0b504c41f8f5732dc68bf39aaaa57949883b80779fdf746c71618",
+    "tests/fixtures/rev320_model_replay.json": "60ce18c072cd8a76dc41c860b36326fda1a0634451962993d8dcf6c21884c130",
+    "tests/fixtures/context316_replay_cases.json": "f1123b71970b5b4f43176b8cba03d2fea824cf9b807ecb4975ace9524bf32410",
+    "tests/fixtures/rev319_model_replay.json": "33bbe11761f370552cd1846ff5b253950c17633cec6723f184355671a65c2877",
+    "tests/fixtures/rev318_model_replay.json": "48cf53585f527d9fd2143681e3c648bab4ada460bda8595a6a273bf619313996",
+    "tests/fixtures/rev321_model_replay.json": "63d324628d531580b1b48158e9795480ca621d6c7d6732d120755882ca8fbf6d",
+    "tests/fixtures/rev322_model_replay.json": "65c71ffd6292912150fc90f937a4a2f5ca4530d9b43e3ccb39133e4eefb95044",
+    "tests/fixtures/rev323_model_replay.json": "b23322aced0e9548967d4db9c13b81be974bd8e6bf9345878e94ca40d25ada56",
+    "tests/fixtures/rev324_model_replay.json": "fd5ba2018220c5cf444c0fceba38d181feceb77973f7140affad85dcfb8629ef",
+    "tests/fixtures/rev325_model_replay.json": "4bcbb87f835108b3dadfb99d1d31d934f2165143bb100dec521d1be1fe55bb0c",
+    "tests/fixtures/rev326_model_replay.json": "bb7df9291b6afcd2ac9f723666d2810de6896f29e032603104fea3a0a4f752ee",
+    "tests/fixtures/rev327_model_replay.json": "c73a07507099dbc7952ba51691c5a4111507b9a911a0f5d95b92ddfdf7eb1879",
+    "tests/fixtures/rev328_model_replay.json": "4062d9da49329e1b032cb84beeee9eadf25376799bbc325026bae90a4980e8ac",
+    "tests/fixtures/rev329_model_replay.json": "434754e99250d1f62a8282563b172cb383fcd85ec20e6604c5a03d64ca631596"
+  },
+  "unadopted_PRAG_004_promoted": false
+}
