@@ -1,10 +1,10 @@
-rev0.331 ACCEPTED_BY_OWNER | baseline rev0.330 | 444 rules | 27 changed rules
+rev0.332 ACCEPTED_BY_OWNER | baseline rev0.331 | 444 rules | 29 changed rules
 121 inherited model scenarios. Independent live tests NOT_EXECUTED.
 GitHub public ZIP verified at immutable commit.
-PACKAGE_REFERENCE_TESTS: 795 PASS (0 errors, 0 failures, 0 skipped)
+PACKAGE_REFERENCE_TESTS: 834 PASS (0 errors, 0 failures, 0 skipped)
 STATIC_UNIT: PASS
 STATIC_INTEGRATION: PASS
 LIVE_SINGLE_TURN: NOT_RUN
 LIVE_MULTI_TURN: NOT_RUN
 SIMULTANEOUS_ROLLBACK: UNRESOLVED
-REPOSITORY_REFERENCE_TESTS: 801 PASS (795 package + 6 distribution)
+REPOSITORY_REFERENCE_TESTS: 840 PASS (834 package + 6 distribution)

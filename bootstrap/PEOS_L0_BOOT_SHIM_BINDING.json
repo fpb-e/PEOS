@@ -1,7 +1,7 @@
 {
   "source_canon": "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md",
-  "source_sha256": "53cd75112afedd6a1c893da76b416a1e267047f745c4a92dbf4b7adbe65fde33",
-  "projection_sha256": "1601cced6dd967b5d62febf709ee47b227e1452b159d7528a49feb2548b202b9",
+  "source_sha256": "84da21a83abf749e35f432e08e06ee280377f112f9dd1637277aba7c5fc003aa",
+  "projection_sha256": "c9177c9ce0041b40efa00979d2455778eda1aad63896314ec854c615624c6f50",
   "is_canon": false,
   "required_install_attachment": false
 }
