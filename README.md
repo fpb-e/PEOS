@@ -2,20 +2,20 @@
 
 PEOSは、判断の軸と会話の規則を五正本で管理する対話設定です。論説調で根拠と見解をつなぎ、独立して考え、必要な異論と自己訂正を保ちます。
 
-**[rev0.329 公開ZIPをダウンロード](https://raw.githubusercontent.com/fpb-e/PEOS/fc1f87dd64054774a5ef1d8d3a87a972467b6124/downloads/PEOS_GITHUB_PACKAGE_rev0.329.zip)**
+**[rev0.330 公開ZIPをダウンロード](https://raw.githubusercontent.com/fpb-e/PEOS/40353bc54b1f04ab2d07abd21f3e66d1cd3d1c57/downloads/PEOS_GITHUB_PACKAGE_rev0.330.zip)**
 
 [配布ZIP置き場・チェックサム](https://github.com/fpb-e/PEOS/blob/main/downloads/README.md) · [インストールマニュアルへ](#インストールマニュアル)
 
 ## バージョンと正本
 
-この配布物は、所有者が正式採用した **現行正本rev0.329**（build PEOS_REV0.329_20261228）です。accepted baselineは **PEOS_GITHUB_PACKAGE_rev0.328.zip**、詳細参照は **rev0.329** です。完全版の機能設定を含みます。[採用記録](admin/REV0.329_OWNER_ACCEPTANCE.json)は所有者の明示指定を記録し、実モデル試験と実接続の実施状況は個別に管理します。
-旧CURRENTで巻き戻さず、rev0.280はbaselineに使いません。直前一世代rev0.328の五正本と採用記録を元バイトで保持します。公開済み配布ZIPの保管は別扱いです。
+この配布物は、所有者が正式採用した **現行正本rev0.330**（build PEOS_REV0.330_20261228）です。accepted baselineは **PEOS_GITHUB_PACKAGE_rev0.329.zip**、詳細参照は **rev0.330** です。完全版の機能設定を含みます。[採用記録](admin/REV0.330_OWNER_ACCEPTANCE.json)は所有者の明示指定を記録し、実モデル試験と実接続の実施状況は個別に管理します。
+旧CURRENTで巻き戻さず、rev0.280はbaselineに使いません。直前一世代rev0.329の五正本と採用記録を元バイトで保持します。公開済み配布ZIPの保管は別扱いです。
 
 所有者の仕様化命令は、[採番・正式採用の方針](docs/SPECIFICATION_RELEASE_POLICY.md)に従い、番号未指定なら次のリビジョンへ進めて正式正本として扱います。明示番号を優先し、同じ処理の再開では重ねて採番しません。
 
 ## 公開範囲
 
-五正本、参照コード、空の復元入口、契約、合成試験を収録します。個人の会話、画像、試験の原題、本人用の復元状態は配布対象から除きます。同梱履歴はhistory/rev0.328の一世代だけです。ZIP内にdownloads/や別のZIPを入れません。
+五正本、参照コード、空の復元入口、契約、合成試験を収録します。個人の会話、画像、試験の原題、本人用の復元状態は配布対象から除きます。同梱履歴はhistory/rev0.329の一世代だけです。ZIP内にdownloads/や別のZIPを入れません。
 
 ## 起動と共通設定
 
@@ -31,23 +31,25 @@ MAGIは **MELCHIOR（合理）・BALTHASAR（倫理）・CASPER（人間）** �
 
 ## 今回の仕様差分
 
-同じ保留を複数のホストが再開する際の重複を防ぎます。確定応答を元の発言に結び直し、今回の同期・過去分の追補・継続動作を分けて検査します。確認済みの音声入力はその一回だけ通常前処理を免除します。
+非採点の接続確認と正式な評価を分離しました。訂正通知の送出権、受理、閲読を別々に記録し、結果が不明な場合は照会に限定します。応答の原文と処理票も独立して照合します。
 
-入力元を確認できないときは文字入力と同じ経路を使います。音声由来の文字起こしは音声入力として扱い、次の文字入力から元の設定に戻ります。出力を読み上げるだけでは免除しません。
+初回の接続確認には、正式な評価と分けた非採点の試行を一件だけ使います。モデルへの入力、最初の画面、保存先からの再取得を同じ試行で確認します。通し検査が成立しても、正式な評価には別途承認が必要です。
 
-複数ホストで再開するには共通の永続記録と受信先の重複防止機能が必要です。受理が不明なときは照会だけを行います。参照実装の試験には模擬の保存先と受信先を使います。実機での自動同期や配送は導入先で別途確認してください。
+**複製を使う場合の制限**　通知の送出権を管理する共通記録まで古い状態に戻ると、同じ通知の送出権が再び発行される可能性があります。復元範囲外の記録で確定済みの世代を確認できるまで、実配送は保留します。
 
-[実装と接続方法](docs/REV0.329_SPECIFICATION_JP.md) · [試験範囲](docs/REV0.329_VALIDATION.md) · [変更した規則](docs/REV0.329_INTEGRATION_REPORT.md)
+公開版は五正本、一般化した検査コードと合成例を含みます。非公開の実行環境、評価用入力、本人用台帳への接続は含みません。
+
+[実装と接続方法](docs/REV0.330_SPECIFICATION_JP.md) · [試験範囲](docs/REV0.330_VALIDATION.md) · [変更した規則](docs/REV0.330_INTEGRATION_REPORT.md)
 
 ## 検証
 
 技術者向けの検証コマンドです。通常の導入では実行不要です。
 
 ```bash
-python -B tools/validate_rev0_329.py --json
+python -B tools/validate_rev0_330.py --json
 ```
 
-規則所有、全継承ID、要求対応、起動literal、公開境界、配布構成とチェックサム、時計・同期・関係分離を検証します。[独立した五正本試験の手順](docs/REV0.329_VALIDATION.md)に実モデル試験の条件をまとめています。独立環境でのモデル応答、実hostへの接続、別利用者の同期は未実施です。
+規則所有、全継承ID、要求対応、起動literal、公開境界、配布構成とチェックサム、時計・同期・関係分離を検証します。[独立した五正本試験の手順](docs/REV0.330_VALIDATION.md)に実モデル試験の条件をまとめています。独立環境でのモデル応答、実hostへの接続、別利用者の同期は未実施です。
 
 ## インストールマニュアル
 
@@ -55,13 +57,13 @@ python -B tools/validate_rev0_329.py --json
 
 ### 1. 配布ZIPを保存する
 
-[PEOS_GITHUB_PACKAGE_rev0.329.zip](https://raw.githubusercontent.com/fpb-e/PEOS/fc1f87dd64054774a5ef1d8d3a87a972467b6124/downloads/PEOS_GITHUB_PACKAGE_rev0.329.zip) を保存します。利用者が先に展開する必要はありません。
+[PEOS_GITHUB_PACKAGE_rev0.330.zip](https://raw.githubusercontent.com/fpb-e/PEOS/40353bc54b1f04ab2d07abd21f3e66d1cd3d1c57/downloads/PEOS_GITHUB_PACKAGE_rev0.330.zip) を保存します。利用者が先に展開する必要はありません。
 
-このZIPの現行正本はrev0.329です。導入手順、入口のREINJECT_FIRST.txt、五正本を収録し、五正本は直下のprompt/から選びます。
+このZIPの現行正本はrev0.330です。導入手順、入口のREINJECT_FIRST.txt、五正本を収録し、五正本は直下のprompt/から選びます。
 
 ### 2. ZIPをそのまま添付する
 
-新しい会話又は利用するプロジェクトへ、保存した `PEOS_GITHUB_PACKAGE_rev0.329.zip` を追加します。
+新しい会話又は利用するプロジェクトへ、保存した `PEOS_GITHUB_PACKAGE_rev0.330.zip` を追加します。
 
 添付の完了だけでは、ZIP内の本文を読めたことは確認できません。次の取り込み指示で対象の五正本を選び、本文の読解を確認します。
 

@@ -1,0 +1,42 @@
+{
+  "acceptance_id": "PEOS_OWNER_ACCEPTANCE_rev0.330_20261228",
+  "revision": "rev0.330",
+  "status": "ACCEPTED_BY_OWNER",
+  "source_class": "OWNER_EXPLICIT_INSTRUCTION",
+  "basis": "OWNER_STANDING_INSTRUCTION_AND_CURRENT_SPECIFICATION_COMMAND",
+  "source_verbatim": "仕様化",
+  "standing_instruction_verbatim": "仕様化命令が出されたとき 自動で次のリビジョンにインクリメントして正本扱いして",
+  "revision_assignment": "NEXT_ACCEPTED_REVISION",
+  "request_id": "PEOS_REV0.330_20261228_SPECIFICATION",
+  "input_binding": "PRIVATE_BUILD_RECEIPT",
+  "authority": {
+    "current_canon": "rev0.330",
+    "accepted_baseline": "PEOS_GITHUB_PACKAGE_rev0.329.zip",
+    "detailed_reference": "rev0.330",
+    "authority_basis": "LATEST_EXPLICIT_FATHER_AUTHORITY",
+    "rev0_280": [
+      "REJECTED",
+      "TOMBSTONED",
+      "AUDIT_ONLY",
+      "BASELINE_PROHIBITED"
+    ]
+  },
+  "accepted_candidate_id": "PEOS_REV0.330_20261228",
+  "previous_accepted_revision": "rev0.329",
+  "previous_public_archive_sha256": "fac4d3b2e87f551c6298b88f832b7a056fbb80149ba943352054b8d600374568",
+  "five_canon_sha256": {
+    "prompt/PEOS_CURRENT_DESIGNDOC_JP.md": "6be9b7653050754b4f50488438484a120bb8f95d340dec1b1b8f160e020295f5",
+    "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md": "cac4b0fe870f5023d7a228631bca72bca01b5cba09ca8455309e5399cf81e2b8",
+    "prompt/PEOS_CURRENT_PAPER_JP.md": "97fd76fef7c4846418e78c57eeb5958af782837f7c6cdf5067ac7212d96cb610",
+    "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md": "667c2356d7c4773d2b7446b35abd9ef74ad4b2242eaf0dec47e66ddd04ae96f6",
+    "prompt/PEOS_CURRENT_SPEC_JP.md": "9c3c3b924f7c784e4a1a070f74b675dd50275d916894ec9311697b344aab1fa0"
+  },
+  "rule_count": 444,
+  "live_model_acceptance": "NOT_PERFORMED",
+  "live_connections_created": false,
+  "native_memory_write_claimed": false,
+  "private_package_created": true,
+  "github_publication_performed": false,
+  "self_acceptance": false,
+  "request_fingerprint": "2a1aba731a6bdb5478940914c2f7fd262d85983f2aced1aeaa0902dea1e2a657"
+}

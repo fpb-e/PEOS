@@ -1,10 +1,11 @@
 # 公開用ZIPのダウンロード
 
-**[rev0.329 公開ZIPをダウンロード](https://raw.githubusercontent.com/fpb-e/PEOS/fc1f87dd64054774a5ef1d8d3a87a972467b6124/downloads/PEOS_GITHUB_PACKAGE_rev0.329.zip)**
+**[rev0.330 公開ZIPをダウンロード](https://raw.githubusercontent.com/fpb-e/PEOS/40353bc54b1f04ab2d07abd21f3e66d1cd3d1c57/downloads/PEOS_GITHUB_PACKAGE_rev0.330.zip)**
 
 | 版 | ダウンロード | サイズ |
 |---|---|---|
-| rev0.329（現行正本） | [PEOS_GITHUB_PACKAGE_rev0.329.zip](https://raw.githubusercontent.com/fpb-e/PEOS/fc1f87dd64054774a5ef1d8d3a87a972467b6124/downloads/PEOS_GITHUB_PACKAGE_rev0.329.zip) | 1,006,364 bytes |
+| rev0.330（現行正本） | [PEOS_GITHUB_PACKAGE_rev0.330.zip](https://raw.githubusercontent.com/fpb-e/PEOS/40353bc54b1f04ab2d07abd21f3e66d1cd3d1c57/downloads/PEOS_GITHUB_PACKAGE_rev0.330.zip) | 1,031,195 bytes |
+| rev0.329（公開済み保管版） | [PEOS_GITHUB_PACKAGE_rev0.329.zip](https://raw.githubusercontent.com/fpb-e/PEOS/fc1f87dd64054774a5ef1d8d3a87a972467b6124/downloads/PEOS_GITHUB_PACKAGE_rev0.329.zip) | 1,006,364 bytes |
 | rev0.328（公開済み保管版） | [PEOS_GITHUB_PACKAGE_rev0.328.zip](https://raw.githubusercontent.com/fpb-e/PEOS/95320708fde96b0c4cddfb90dc92f9ec545db416/downloads/PEOS_GITHUB_PACKAGE_rev0.328.zip) | 913,993 bytes |
 | rev0.327（公開済み保管版） | [PEOS_GITHUB_PACKAGE_rev0.327.zip](https://raw.githubusercontent.com/fpb-e/PEOS/ec6b61289c7497309689d6b75bc284c5e3831e74/downloads/PEOS_GITHUB_PACKAGE_rev0.327.zip) | 836,585 bytes |
 | rev0.326（公開済み保管版） | [PEOS_GITHUB_PACKAGE_rev0.326.zip](https://raw.githubusercontent.com/fpb-e/PEOS/8c6a6e9408c21629b03af5ed498a955a4c59ebff/downloads/PEOS_GITHUB_PACKAGE_rev0.326.zip) | 802,335 bytes |
@@ -17,12 +18,12 @@
 | rev0.319（公開済み保管版） | [PEOS_GITHUB_PACKAGE_rev0.319.zip](https://raw.githubusercontent.com/fpb-e/PEOS/040254275e844c8ecc44781ac63dbca1dd30e53b/downloads/PEOS_GITHUB_PACKAGE_rev0.319.zip) | 711,040 bytes |
 | rev0.318（公開済み保管版） | [PEOS_GITHUB_PACKAGE_rev0.318.zip](https://raw.githubusercontent.com/fpb-e/PEOS/a25810f3b214e2387d5d2158615c2961af597227/downloads/PEOS_GITHUB_PACKAGE_rev0.318.zip) | 660,977 bytes |
 
-現行正本はrev0.329、受入基底はrev0.328です。ZIPを添付し、「REINJECT_FIRST.txtに従って、今の分体に適用して」と送ります。
+現行正本はrev0.330、受入基底はrev0.329です。ZIPを添付し、「REINJECT_FIRST.txtに従って、今の分体に適用して」と送ります。
 
-同梱履歴はrev0.328の一世代です。各配布ZIPのファイル名とSHA-256は [SHA256SUMS](SHA256SUMS) で照合できます。
+同梱履歴はrev0.329の一世代です。各配布ZIPのファイル名とSHA-256は [SHA256SUMS](SHA256SUMS) で照合できます。
 
 ```text
-fac4d3b2e87f551c6298b88f832b7a056fbb80149ba943352054b8d600374568  PEOS_GITHUB_PACKAGE_rev0.329.zip
+d5c27c2d8f2942c9c866c9ee7843051413ead1f64f2f3982fcb98ef0e537bf39  PEOS_GITHUB_PACKAGE_rev0.330.zip
 ```
 
 [インストールマニュアル](../README.md#インストールマニュアル)
