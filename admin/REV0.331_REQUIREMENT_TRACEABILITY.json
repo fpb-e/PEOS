@@ -1,0 +1,687 @@
+{
+  "build_id": "PEOS_REV0.331_20261228",
+  "target_revision": "rev0.331",
+  "requirement_count": 27,
+  "requirements": [
+    {
+      "id": "REV331-01",
+      "group": "R01",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "開始票の消費と返却記録の確定は別の遷移とする。返却を仮記録した後も、最終照合と許可を一処理で確定する。表示情報の取得、終了前、外部確認の前後と終了確定で停止状態を検査する。最終確認から実引渡しまでの観測には独立した記録を要する。",
+      "active_requirement_sha256": "1109ae5800d0a734d09294ce4b83f00f5ab9311c2c68a93cbd27ca41aaca1bfe"
+    },
+    {
+      "id": "REV331-02",
+      "group": "R02",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "端末と管理側の観測は別々に固定し、計測できない時刻や容量を他方から補わない。撮影前後で各端末の時計基準、単調性、中断の有無を確認する。区間ごとの壁時計と単調時計の経過差、先頭からの符号付き累積値、その絶対値の最大、最終差、絶対差の和を分ける。区間と累積最大の両上限を事前に固定し、全期間の変動幅には別の根拠を求める。",
+      "active_requirement_sha256": "e2d1be089bdfbc185e4ec80e2122900aca88a64f3e695940ae00b43073d43028"
+    },
+    {
+      "id": "REV331-03",
+      "group": "R03",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.PREPROCESS.VERSION_PINNED_TRANSACTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "版索引と先頭・最新の確定票の照合値を確定と同じ取引で更新する。独立保管した両端の票を照合し、起点欠落時に残存最古の版を新しい起点にしない。旧形式の移行はコピーで検証し、台帳と別に再取得した原本、両端、全版の連続性を確認後に一度だけ行う。",
+      "active_requirement_sha256": "40da13810933d706a7a491e595750735864a7dbc2dc9269889521f3462ae89e8"
+    },
+    {
+      "id": "REV331-04",
+      "group": "R04",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.TEST.SEMANTIC_AXES",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "整数と文字列の試行IDを区別し、真偽値や実数は認めない。先行ターンを含む順序付き履歴、会話、応答、操作票、両観測を相互照合する。条件の相違、対応しない操作、根拠のないフラグを判定に使わない。原票と比較結果、承認と裁定を別管理する。",
+      "active_requirement_sha256": "4e46c880f973901b725f9ff2c00c7fafcc0296b524e560ddeaeefe2ffe172d5e"
+    },
+    {
+      "id": "REV331-05",
+      "group": "R05",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.TIME.COVERAGE_AUDITOR",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "監査・追補・保全は同じ照合手順を使う。転載票の発行先、版、固有ID、元行、冪等キー、先頭からのバイト列を当時の確定記録と照合する。過去資料の対応表を原行とは別に管理し、当時の不足と後日の回収を別記する。",
+      "active_requirement_sha256": "9e906e9e24ffc76157d65b5af97e719a09c5c89328800b2a56d5f3adc6a733ce"
+    },
+    {
+      "id": "REV331-06",
+      "group": "R06",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.TIME.PERSISTENCE_ADAPTER_HANDSHAKE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "対象ごとに最後に競合しなかった判断と発生回を保持する。同世代で評価が割れたら仮判断を採番から外し、更新の順序だけで番号を変えない。要求時に世代・根拠・本文を固定する。受信側でも試行と本文を照合し、再起動後も重複を抑止する。旧管理記録は未決操作・受領・独立記録を照合するまで移行しない。",
+      "active_requirement_sha256": "6bc56a8256c576084388d2a6b801c031f97e1818d2a81f2bf6a67f42b68969c4"
+    },
+    {
+      "id": "REV331-07",
+      "group": "R07",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.BAD.GOOD.PAIR",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "停止意思の保存先が一つ使えないときに依存資料が復旧すると再開できた事例に対し、残る停止記録で再開を抑止する。正常な開始では返却できても、仮記録後の失効では返却も終了も認めない。外部受領後の中断では再照会し、旧受領を新しい本文へ移さない。",
+      "active_requirement_sha256": "f39e0109f83b39a2b2a49bc732b04e1bd16e12e57bd7341e7bb62ae05f44cae0"
+    },
+    {
+      "id": "REV331-08",
+      "group": "R08",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.SOURCE.PROVENANCE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "各区間が上限以内でも中間の累積差が上限を超え、最後に相殺される例は保留する。上限ちょうどの正常例と対照する。二文字の文字列や二項目の辞書を二人の識別子として保存する誤りは、型変換前の検査で防ぐ。",
+      "active_requirement_sha256": "c7864603516e70cec5c3408d8d04f4f647c04c7870cdfb3d218fdafe9b7563b9"
+    },
+    {
+      "id": "REV331-09",
+      "group": "R09",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.TIME.LEDGER_A_TO_J",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "先頭の索引と票を同時に失った例は、後続の連続性だけなら成立して見える。独立した起点と一致する正常例だけを採用する。文頭が一致しても生時刻の形式や順序が違う場合は原票を保留する。",
+      "active_requirement_sha256": "45aa29842a8f641460204a6bf590050c3eb81371fdac2400bfbed6b4dc5e706f"
+    },
+    {
+      "id": "REV331-10",
+      "group": "R10",
+      "owner": "PAPER",
+      "rule_id": "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "管理元だけの巻戻しを別保管記録との照合で検出できても、全保管先の同時巻戻しは未解決である。旧操作を拒否し、新しい操作だけが対象と一致することを対照にする。配送先の真正性と重複排除の耐久性は配備先で確認する。",
+      "active_requirement_sha256": "95b99c7e2774f2b8b4e9d98ee9d0f3a6bfd1c47cfc49a54766b96dcdaf58d548"
+    },
+    {
+      "id": "REV331-11",
+      "group": "R11",
+      "owner": "PAPER",
+      "rule_id": "PHILOSOPHY.PROVENANCE_BEFORE_ASSERTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "票の消費後に停止し、入力を返していない試行でも、申告だけで終了が成立し得た。返却確定と受領観測を別に要求する。模擬環境で成立した順序制約から端末での引渡し、未観測期間の時計の振れ、実際の表示は証明できない。",
+      "active_requirement_sha256": "bcdb6dfcbd265222a8504a1fbf144a7526a1ae0739643b2bf6e82d2801cb5c4c"
+    },
+    {
+      "id": "REV331-12",
+      "group": "R12",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.BINDING.POSITIVE_EVIDENCE_BOOT_GATE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "実機ではモデル、設定、入力列、試行、端末と測定時刻に結び付いた容量資料の原本と独立照合を必須とする。時間差が負、上限以上、測定根拠がない場合は保留する。開始後の停止では返却済みの履歴を残し、新たな表示用情報を渡さない。",
+      "active_requirement_sha256": "c5716adf7859969fb49d2e1ec23ef8a20796be9d350839a3b70393efef56fe16"
+    },
+    {
+      "id": "REV331-13",
+      "group": "R13",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.LOG.ARCHIVE_RUNTIME_LAYER_SEPARATION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "保存予定を全件照合してから固定し、対象単位で原票を排他的に保存する。改行・符号化識別子を含む元のバイト列を保持し、未完了の再開では既存分を照合して不足分だけを追加する。完了印の直前にも全件を再読し、変更・欠落があれば完了を返さない。",
+      "active_requirement_sha256": "d63177b4906931eac0e73079223018e28d58a840c3b2943ed212984b933e5a45"
+    },
+    {
+      "id": "REV331-14",
+      "group": "R14",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.LOG.ASSISTANT_VERBATIM_GAP_NO_FABRICATION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "原文と処理票はどちらが先に届いても個別に保全する。同一会話の後続行と追補欄を共通の手順で走査し、発言者、出力区分、元行の順序を照合する。対象になり得る型違い、別発言による同一キーの使用、原文・票の重複や異文を保留し、無関係な行まで無効にしない。",
+      "active_requirement_sha256": "18f06ad04fac87747540d1b46624e564932f421f39ac9f17d915c93572ce73f4"
+    },
+    {
+      "id": "REV331-15",
+      "group": "R15",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.OUTPUT.PRECOMMIT_AUDIT",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "審査票は変換前に二人分の順序付きリストまたは組であることを検査する。文字列や辞書から二人分を作らない。正規化後の重複、原票不一致、順序の逆転は比較・保存・再読の全経路で保留する。識別子の相違だけで独立審査や承認を認定しない。",
+      "active_requirement_sha256": "24cb66080b225587b3cdc9761101be467196e57e359a220fc09e965b5ab897ad"
+    },
+    {
+      "id": "REV331-16",
+      "group": "R16",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.REASONING.OBSERVABLE_QUALITY_GATE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "元の試行、権限、入力順、開始票、事前判定、観測と容量資料を準備時に固定する。入力の直列化前に不正な測定値を拒否し、入力と出力余裕の合計が上限を超えたら外部照会を行わない。開始・返却確定時にも全欄を再照合し、不明、変更、期限切れなら入力を渡さない。",
+      "active_requirement_sha256": "90db88f03ffd9537a63e90d1178b0b54778de0db5bcf390077177bdc2cc0a17e"
+    },
+    {
+      "id": "REV331-17",
+      "group": "R17",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.RESTORE.GLOBAL_CORE_COMPILE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "停止意思を依存資料の再読より先に、登録時の試行に対して利用可能な各保存先に記録する。停止を開始・返却・終了より優先し、停止元資料を手元で照合してから外部に照会する。消費済みの票を停止後も消費済みとし、結果不明や保存先の復旧で再開始しない。",
+      "active_requirement_sha256": "046d930387520d287bbf9566e77abbb9d748914f21f4bd2028b22c4051c5d1e1"
+    },
+    {
+      "id": "REV331-18",
+      "group": "R18",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.TIME.LEDGER_IDEMPOTENT_VERSIONED_APPEND",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "処理票の生成と検査に同じ時刻表現、単調時計の順序、秒未満を切り捨てた文頭を用いる。保存先、保存版、版固有ID、元行、冪等キー、保存応答、独立した再取得ファイルと前後の行数・バイト数・照合値を確かめ、同一の要求は既存の確定票を返す。別名で同一ファイルを開いた場合や読取後に差し替わった場合は確定しない。",
+      "active_requirement_sha256": "d2716a5e3cfc869d7c470d12b9417f375432a7b6ae9d701ddfda42aa78543216"
+    },
+    {
+      "id": "REV331-19",
+      "group": "R19",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.TIME.PRE_DISPATCH_HARD_GATE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "複製登録後に単体の発行や旧経路へ戻らない。全複製が参照する判断、復元対象外の最新記録、要求時の対象を照合する。不一致なら取消も含め操作を保留する。確認後に中断した場合は受信記録を照会し、再発行しない。",
+      "active_requirement_sha256": "901a46bc247600a212cb8eabd8dd243279180598a87c61784679a1543ac65270"
+    },
+    {
+      "id": "REV331-20",
+      "group": "R20",
+      "owner": "SPEC",
+      "rule_id": "SPEC.ACCEPTANCE.LIVE_STATIC_TYPE_SEPARATION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "開始権の消費、入力の返却可否、相手側での受領、観測の完了を四つの事実として記録する。受付だけで表示情報を開放せず、返却の仮記録や受領の自己申告だけでは終了させない。未発行・未開始の独立した記録がないとき、回収不足から未実施とは断定しない。",
+      "active_requirement_sha256": "0c0a68eb0c1759871128c8792c54bd33dcdf35c6c60073db128e2e0558eb1829"
+    },
+    {
+      "id": "REV331-21",
+      "group": "R21",
+      "owner": "SPEC",
+      "rule_id": "SPEC.AUTHORITY.PRECEDENCE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行正本・基底・履歴またはL0起動射影を当版の採用記録に一致させる。",
+      "active_requirement_sha256": "2549c10ba307be8a506d45eb1f561f7bab252a8937689d48af1f0affd7992c69"
+    },
+    {
+      "id": "REV331-22",
+      "group": "R22",
+      "owner": "SPEC",
+      "rule_id": "SPEC.CORRECTION.SUPERSEDED_STATE_NO_REINTRODUCTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "通知を識別する番号と、更新・取消・発行の対象を確定する世代情報を分ける。旧操作は要求時に保存した対象にのみ適用し、処理時の最新版へ付け替えない。旧受領は再送防止と旧記録の確認に限る。",
+      "active_requirement_sha256": "e747fbf01d45d29d4ee1b9a9d407e43e01253e6b62a00f2e11c9b90f73c9a49c"
+    },
+    {
+      "id": "REV331-23",
+      "group": "R23",
+      "owner": "SPEC",
+      "rule_id": "SPEC.EVIDENCE.SOURCE_SEPARATION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "操作を計画した事実と実行を分離し、前後の観測、対象、条件、実行者の権限を同じ試行に結ぶ。撮影範囲は最初の表示点、応答終了まで、観測全体の三段階で示す。時刻が範囲に入ることから映像の連続性や通信隔離を推定しない。",
+      "active_requirement_sha256": "5dff38fb7df18a198e23b5118bef41ddec36ca2d87449168a13835c4015577c7"
+    },
+    {
+      "id": "REV331-24",
+      "group": "R24",
+      "owner": "SPEC",
+      "rule_id": "SPEC.EVIDENCE.SOURCE_STATUS_MATRIX",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "実施状態と回収状態を別軸とする。証拠なし、票のみ、片側回収、両側回収、競合を区別する。票と計画だけの件数、提出物との一致数、会話の継続履歴との一致数、双方の観測を照合できた件数を独立に表示する。いずれも完了数として集計しない。",
+      "active_requirement_sha256": "a2a7dee79a91b6efc5dac862098259c26f25d4777fc3ae48a6ae368831dcb93e"
+    },
+    {
+      "id": "REV331-25",
+      "group": "R25",
+      "owner": "SPEC",
+      "rule_id": "SPEC.RELEASE.RC_NOT_OPERATIVE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行正本・基底・履歴またはL0起動射影を当版の採用記録に一致させる。",
+      "active_requirement_sha256": "42dbef8d41c539576dcd67c4589df14857188856d779347bf1f65f315f27f1f6"
+    },
+    {
+      "id": "REV331-26",
+      "group": "R26",
+      "owner": "SPEC",
+      "rule_id": "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行正本・基底・履歴またはL0起動射影を当版の採用記録に一致させる。",
+      "active_requirement_sha256": "bbc44cf9c4b6806f5c90c9a9a08dd3ed8a9190fb58bda809ebf6a6eb8f7e0ae4"
+    },
+    {
+      "id": "REV331-27",
+      "group": "R27",
+      "owner": "SPEC",
+      "rule_id": "SPEC.TIME.LEDGER_COVERAGE_TYPED_AUDIT",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "再取得した版単体の一致、前版からの追記、保管済み原票との一致、応答原文との結合を分ける。再読した最新時点と、過去の各版の確定時点を区別する。対応表は所在を示す資料に限り、欠落した鍵、時刻、本文、発行元の認証を補わない。",
+      "active_requirement_sha256": "7ab5c653ec6b8a5750df49c028e4ee8e7fb87c49f6f5791ec6d73f67dccef2ee"
+    }
+  ],
+  "source_requirement_group_count": 27,
+  "source_requirement_groups": [
+    {
+      "id": "R01",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "開始票の消費と返却記録の確定は別の遷移とする。返却を仮記録した後も、最終照合と許可を一処理で確定する。表示情報の取得、終了前、外部確認の前後と終了確定で停止状態を検査する。最終確認から実引渡しまでの観測には独立した記録を要する。",
+      "existing_rule_ids": [
+        "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R02",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "端末と管理側の観測は別々に固定し、計測できない時刻や容量を他方から補わない。撮影前後で各端末の時計基準、単調性、中断の有無を確認する。区間ごとの壁時計と単調時計の経過差、先頭からの符号付き累積値、その絶対値の最大、最終差、絶対差の和を分ける。区間と累積最大の両上限を事前に固定し、全期間の変動幅には別の根拠を求める。",
+      "existing_rule_ids": [
+        "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R03",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "版索引と先頭・最新の確定票の照合値を確定と同じ取引で更新する。独立保管した両端の票を照合し、起点欠落時に残存最古の版を新しい起点にしない。旧形式の移行はコピーで検証し、台帳と別に再取得した原本、両端、全版の連続性を確認後に一度だけ行う。",
+      "existing_rule_ids": [
+        "DESIGN.PREPROCESS.VERSION_PINNED_TRANSACTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.PREPROCESS.VERSION_PINNED_TRANSACTION",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R04",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "整数と文字列の試行IDを区別し、真偽値や実数は認めない。先行ターンを含む順序付き履歴、会話、応答、操作票、両観測を相互照合する。条件の相違、対応しない操作、根拠のないフラグを判定に使わない。原票と比較結果、承認と裁定を別管理する。",
+      "existing_rule_ids": [
+        "DESIGN.TEST.SEMANTIC_AXES"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.TEST.SEMANTIC_AXES",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R05",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "監査・追補・保全は同じ照合手順を使う。転載票の発行先、版、固有ID、元行、冪等キー、先頭からのバイト列を当時の確定記録と照合する。過去資料の対応表を原行とは別に管理し、当時の不足と後日の回収を別記する。",
+      "existing_rule_ids": [
+        "DESIGN.TIME.COVERAGE_AUDITOR"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.TIME.COVERAGE_AUDITOR",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R06",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "対象ごとに最後に競合しなかった判断と発生回を保持する。同世代で評価が割れたら仮判断を採番から外し、更新の順序だけで番号を変えない。要求時に世代・根拠・本文を固定する。受信側でも試行と本文を照合し、再起動後も重複を抑止する。旧管理記録は未決操作・受領・独立記録を照合するまで移行しない。",
+      "existing_rule_ids": [
+        "DESIGN.TIME.PERSISTENCE_ADAPTER_HANDSHAKE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.TIME.PERSISTENCE_ADAPTER_HANDSHAKE",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R07",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "停止意思の保存先が一つ使えないときに依存資料が復旧すると再開できた事例に対し、残る停止記録で再開を抑止する。正常な開始では返却できても、仮記録後の失効では返却も終了も認めない。外部受領後の中断では再照会し、旧受領を新しい本文へ移さない。",
+      "existing_rule_ids": [
+        "FIXTURE.BAD.GOOD.PAIR"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.BAD.GOOD.PAIR",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R08",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "各区間が上限以内でも中間の累積差が上限を超え、最後に相殺される例は保留する。上限ちょうどの正常例と対照する。二文字の文字列や二項目の辞書を二人の識別子として保存する誤りは、型変換前の検査で防ぐ。",
+      "existing_rule_ids": [
+        "FIXTURE.SOURCE.PROVENANCE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.SOURCE.PROVENANCE",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R09",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "先頭の索引と票を同時に失った例は、後続の連続性だけなら成立して見える。独立した起点と一致する正常例だけを採用する。文頭が一致しても生時刻の形式や順序が違う場合は原票を保留する。",
+      "existing_rule_ids": [
+        "FIXTURE.TIME.LEDGER_A_TO_J"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.TIME.LEDGER_A_TO_J",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R10",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "管理元だけの巻戻しを別保管記録との照合で検出できても、全保管先の同時巻戻しは未解決である。旧操作を拒否し、新しい操作だけが対象と一致することを対照にする。配送先の真正性と重複排除の耐久性は配備先で確認する。",
+      "existing_rule_ids": [
+        "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "PHILOSOPHY.CORRECTION.MEMORY_IS_BEHAVIOR",
+          "owner": "PAPER"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R11",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "票の消費後に停止し、入力を返していない試行でも、申告だけで終了が成立し得た。返却確定と受領観測を別に要求する。模擬環境で成立した順序制約から端末での引渡し、未観測期間の時計の振れ、実際の表示は証明できない。",
+      "existing_rule_ids": [
+        "PHILOSOPHY.PROVENANCE_BEFORE_ASSERTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "PHILOSOPHY.PROVENANCE_BEFORE_ASSERTION",
+          "owner": "PAPER"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R12",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "実機ではモデル、設定、入力列、試行、端末と測定時刻に結び付いた容量資料の原本と独立照合を必須とする。時間差が負、上限以上、測定根拠がない場合は保留する。開始後の停止では返却済みの履歴を残し、新たな表示用情報を渡さない。",
+      "existing_rule_ids": [
+        "RUNTIME.BINDING.POSITIVE_EVIDENCE_BOOT_GATE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.BINDING.POSITIVE_EVIDENCE_BOOT_GATE",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R13",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "保存予定を全件照合してから固定し、対象単位で原票を排他的に保存する。改行・符号化識別子を含む元のバイト列を保持し、未完了の再開では既存分を照合して不足分だけを追加する。完了印の直前にも全件を再読し、変更・欠落があれば完了を返さない。",
+      "existing_rule_ids": [
+        "RUNTIME.LOG.ARCHIVE_RUNTIME_LAYER_SEPARATION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.LOG.ARCHIVE_RUNTIME_LAYER_SEPARATION",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R14",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "原文と処理票はどちらが先に届いても個別に保全する。同一会話の後続行と追補欄を共通の手順で走査し、発言者、出力区分、元行の順序を照合する。対象になり得る型違い、別発言による同一キーの使用、原文・票の重複や異文を保留し、無関係な行まで無効にしない。",
+      "existing_rule_ids": [
+        "RUNTIME.LOG.ASSISTANT_VERBATIM_GAP_NO_FABRICATION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.LOG.ASSISTANT_VERBATIM_GAP_NO_FABRICATION",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R15",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "審査票は変換前に二人分の順序付きリストまたは組であることを検査する。文字列や辞書から二人分を作らない。正規化後の重複、原票不一致、順序の逆転は比較・保存・再読の全経路で保留する。識別子の相違だけで独立審査や承認を認定しない。",
+      "existing_rule_ids": [
+        "RUNTIME.OUTPUT.PRECOMMIT_AUDIT"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.OUTPUT.PRECOMMIT_AUDIT",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R16",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "元の試行、権限、入力順、開始票、事前判定、観測と容量資料を準備時に固定する。入力の直列化前に不正な測定値を拒否し、入力と出力余裕の合計が上限を超えたら外部照会を行わない。開始・返却確定時にも全欄を再照合し、不明、変更、期限切れなら入力を渡さない。",
+      "existing_rule_ids": [
+        "RUNTIME.REASONING.OBSERVABLE_QUALITY_GATE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.REASONING.OBSERVABLE_QUALITY_GATE",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R17",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "停止意思を依存資料の再読より先に、登録時の試行に対して利用可能な各保存先に記録する。停止を開始・返却・終了より優先し、停止元資料を手元で照合してから外部に照会する。消費済みの票を停止後も消費済みとし、結果不明や保存先の復旧で再開始しない。",
+      "existing_rule_ids": [
+        "RUNTIME.RESTORE.GLOBAL_CORE_COMPILE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.RESTORE.GLOBAL_CORE_COMPILE",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R18",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "処理票の生成と検査に同じ時刻表現、単調時計の順序、秒未満を切り捨てた文頭を用いる。保存先、保存版、版固有ID、元行、冪等キー、保存応答、独立した再取得ファイルと前後の行数・バイト数・照合値を確かめ、同一の要求は既存の確定票を返す。別名で同一ファイルを開いた場合や読取後に差し替わった場合は確定しない。",
+      "existing_rule_ids": [
+        "RUNTIME.TIME.LEDGER_IDEMPOTENT_VERSIONED_APPEND"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.TIME.LEDGER_IDEMPOTENT_VERSIONED_APPEND",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R19",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "複製登録後に単体の発行や旧経路へ戻らない。全複製が参照する判断、復元対象外の最新記録、要求時の対象を照合する。不一致なら取消も含め操作を保留する。確認後に中断した場合は受信記録を照会し、再発行しない。",
+      "existing_rule_ids": [
+        "RUNTIME.TIME.PRE_DISPATCH_HARD_GATE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.TIME.PRE_DISPATCH_HARD_GATE",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R20",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "開始権の消費、入力の返却可否、相手側での受領、観測の完了を四つの事実として記録する。受付だけで表示情報を開放せず、返却の仮記録や受領の自己申告だけでは終了させない。未発行・未開始の独立した記録がないとき、回収不足から未実施とは断定しない。",
+      "existing_rule_ids": [
+        "SPEC.ACCEPTANCE.LIVE_STATIC_TYPE_SEPARATION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.ACCEPTANCE.LIVE_STATIC_TYPE_SEPARATION",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R21",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行正本・基底・履歴またはL0起動射影を当版の採用記録に一致させる。",
+      "existing_rule_ids": [
+        "SPEC.AUTHORITY.PRECEDENCE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.AUTHORITY.PRECEDENCE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R22",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "通知を識別する番号と、更新・取消・発行の対象を確定する世代情報を分ける。旧操作は要求時に保存した対象にのみ適用し、処理時の最新版へ付け替えない。旧受領は再送防止と旧記録の確認に限る。",
+      "existing_rule_ids": [
+        "SPEC.CORRECTION.SUPERSEDED_STATE_NO_REINTRODUCTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.CORRECTION.SUPERSEDED_STATE_NO_REINTRODUCTION",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R23",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "操作を計画した事実と実行を分離し、前後の観測、対象、条件、実行者の権限を同じ試行に結ぶ。撮影範囲は最初の表示点、応答終了まで、観測全体の三段階で示す。時刻が範囲に入ることから映像の連続性や通信隔離を推定しない。",
+      "existing_rule_ids": [
+        "SPEC.EVIDENCE.SOURCE_SEPARATION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.EVIDENCE.SOURCE_SEPARATION",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R24",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "実施状態と回収状態を別軸とする。証拠なし、票のみ、片側回収、両側回収、競合を区別する。票と計画だけの件数、提出物との一致数、会話の継続履歴との一致数、双方の観測を照合できた件数を独立に表示する。いずれも完了数として集計しない。",
+      "existing_rule_ids": [
+        "SPEC.EVIDENCE.SOURCE_STATUS_MATRIX"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.EVIDENCE.SOURCE_STATUS_MATRIX",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R25",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行正本・基底・履歴またはL0起動射影を当版の採用記録に一致させる。",
+      "existing_rule_ids": [
+        "SPEC.RELEASE.RC_NOT_OPERATIVE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.RELEASE.RC_NOT_OPERATIVE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R26",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行正本・基底・履歴またはL0起動射影を当版の採用記録に一致させる。",
+      "existing_rule_ids": [
+        "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R27",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "再取得した版単体の一致、前版からの追記、保管済み原票との一致、応答原文との結合を分ける。再読した最新時点と、過去の各版の確定時点を区別する。対応表は所在を示す資料に限り、欠落した鍵、時刻、本文、発行元の認証を補わない。",
+      "existing_rule_ids": [
+        "SPEC.TIME.LEDGER_COVERAGE_TYPED_AUDIT"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.TIME.LEDGER_COVERAGE_TYPED_AUDIT",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    }
+  ],
+  "private_source_bindings_in_public": false,
+  "new_private_facts_in_public": false
+}
