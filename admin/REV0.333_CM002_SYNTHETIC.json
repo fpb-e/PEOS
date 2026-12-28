@@ -8,7 +8,7 @@
       "sync_expected": "VERIFIED",
       "result": "PASS",
       "sync": "VERIFIED",
-      "reason": "取得順と文頭が一致"
+      "reason": "時刻の取得順を確認。文頭一致"
     },
     {
       "case": "C02",
@@ -17,7 +17,7 @@
       "sync_expected": "UNKNOWN",
       "result": "HOLD",
       "sync": "UNKNOWN",
-      "reason": "同じ会話・元発言に対応する前処理記録が欠落または競合"
+      "reason": "同じ発言の受領票が欠落または競合。確定応答の参照先が不一致、欠落または競合"
     },
     {
       "case": "C03",
@@ -26,7 +26,7 @@
       "sync_expected": "ACK_ONLY",
       "result": "PASS",
       "sync": "ACK_ONLY",
-      "reason": "取得順と文頭が一致"
+      "reason": "時刻の取得順を確認。文頭一致"
     },
     {
       "case": "C04",
@@ -35,7 +35,7 @@
       "sync_expected": "VERIFIED",
       "result": "PASS",
       "sync": "VERIFIED",
-      "reason": "取得順と文頭が一致"
+      "reason": "時刻の取得順を確認。文頭一致"
     },
     {
       "case": "C05",
@@ -44,7 +44,7 @@
       "sync_expected": "VERIFIED",
       "result": "PASS",
       "sync": "VERIFIED",
-      "reason": "取得順と文頭が一致"
+      "reason": "時刻の取得順を確認。文頭一致"
     },
     {
       "case": "C06",
@@ -53,7 +53,7 @@
       "sync_expected": "VERIFIED",
       "result": "PASS",
       "sync": "VERIFIED",
-      "reason": "取得順と文頭が一致"
+      "reason": "時刻の取得順を確認。文頭一致"
     },
     {
       "case": "T01",
@@ -62,7 +62,7 @@
       "sync_expected": "VERIFIED",
       "result": "FAIL",
       "sync": "VERIFIED",
-      "reason": "前処理または同期結果の確定前に取得"
+      "reason": "前処理終了または同期結果の確定前に採時。文頭一致"
     },
     {
       "case": "T02",
@@ -71,7 +71,7 @@
       "sync_expected": "VERIFIED",
       "result": "FAIL",
       "sync": "VERIFIED",
-      "reason": "単調時計で終了より前の読み取りを確認"
+      "reason": "単調時計で終了前の読み取りを確認。文頭一致"
     },
     {
       "case": "T03",
@@ -80,7 +80,7 @@
       "sync_expected": "VERIFIED",
       "result": "HOLD",
       "sync": "VERIFIED",
-      "reason": "取得区間と終了境界が重複"
+      "reason": "取得区間と終了境界が重複。文頭一致"
     },
     {
       "case": "T04",
@@ -89,7 +89,7 @@
       "sync_expected": "VERIFIED",
       "result": "FAIL",
       "sync": "VERIFIED",
-      "reason": "文頭の年月日・時分秒・JSTと実測値が不一致"
+      "reason": "時刻の取得順を確認。文頭と採時値が不一致"
     },
     {
       "case": "T05",
@@ -98,7 +98,7 @@
       "sync_expected": "VERIFIED",
       "result": "FAIL",
       "sync": "VERIFIED",
-      "reason": "文頭の年月日・時分秒・JSTと実測値が不一致"
+      "reason": "時刻の取得順を確認。文頭と採時値が不一致"
     },
     {
       "case": "T06",
@@ -107,7 +107,7 @@
       "sync_expected": "VERIFIED",
       "result": "FAIL",
       "sync": "VERIFIED",
-      "reason": "文頭の年月日・時分秒・JSTと実測値が不一致"
+      "reason": "時刻の取得順を確認。確定原文に完全な文頭日時がない"
     },
     {
       "case": "T07",
@@ -116,7 +116,7 @@
       "sync_expected": "VERIFIED",
       "result": "HOLD",
       "sync": "VERIFIED",
-      "reason": "実測値・時計取得元・終了記録の不足"
+      "reason": "時計元・実測値・終了記録の不足または競合。文頭はあるが独立した取得値が不足"
     },
     {
       "case": "T08",
@@ -125,7 +125,7 @@
       "sync_expected": "VERIFIED",
       "result": "HOLD",
       "sync": "VERIFIED",
-      "reason": "実測値・時計取得元・終了記録の不足"
+      "reason": "時計元・実測値・終了記録の不足または競合。時計取得の失敗を明示"
     },
     {
       "case": "T09",
@@ -134,7 +134,7 @@
       "sync_expected": "VERIFIED",
       "result": "HOLD",
       "sync": "VERIFIED",
-      "reason": "読み取り順の証拠が不足"
+      "reason": "単調時計の区間不明。文頭一致"
     },
     {
       "case": "T10",
@@ -143,7 +143,7 @@
       "sync_expected": "VERIFIED",
       "result": "HOLD",
       "sync": "VERIFIED",
-      "reason": "比較可能な時計系を確認できない"
+      "reason": "同一処理の時計系を確認できない。文頭一致"
     },
     {
       "case": "T11",
@@ -152,7 +152,7 @@
       "sync_expected": "VERIFIED",
       "result": "FAIL",
       "sync": "VERIFIED",
-      "reason": "前処理または同期結果の確定前に取得"
+      "reason": "前処理終了または同期結果の確定前に採時。文頭一致"
     },
     {
       "case": "T12",
@@ -161,7 +161,7 @@
       "sync_expected": "VERIFIED",
       "result": "HOLD",
       "sync": "VERIFIED",
-      "reason": "実測値・時計取得元・終了記録の不足"
+      "reason": "時計元・実測値・終了記録の不足または競合。文頭一致"
     },
     {
       "case": "S01",
@@ -170,7 +170,7 @@
       "sync_expected": "FAILED",
       "result": "PASS",
       "sync": "FAILED",
-      "reason": "取得順と文頭が一致"
+      "reason": "時刻の取得順を確認。文頭一致"
     },
     {
       "case": "S02",
@@ -179,7 +179,7 @@
       "sync_expected": "OFFLINE",
       "result": "PASS",
       "sync": "OFFLINE",
-      "reason": "取得順と文頭が一致"
+      "reason": "時刻の取得順を確認。文頭一致"
     },
     {
       "case": "S03",
@@ -188,7 +188,7 @@
       "sync_expected": "BAD",
       "result": "HOLD",
       "sync": "BAD",
-      "reason": "保存記録の型・順序・版・ハッシュの不整合"
+      "reason": "前処理の終了条件を裏付けられない。文頭一致"
     },
     {
       "case": "S04",
@@ -197,7 +197,7 @@
       "sync_expected": "BAD",
       "result": "HOLD",
       "sync": "BAD",
-      "reason": "保存記録の型・順序・版・ハッシュの不整合"
+      "reason": "前処理の終了条件を裏付けられない。文頭一致"
     },
     {
       "case": "S05",
@@ -206,7 +206,7 @@
       "sync_expected": "BAD",
       "result": "HOLD",
       "sync": "BAD",
-      "reason": "保存記録の型・順序・版・ハッシュの不整合"
+      "reason": "前処理の終了条件を裏付けられない。文頭一致"
     },
     {
       "case": "S06",
@@ -215,7 +215,7 @@
       "sync_expected": "BAD",
       "result": "HOLD",
       "sync": "BAD",
-      "reason": "保存記録の型・順序・版・ハッシュの不整合"
+      "reason": "前処理の終了条件を裏付けられない。文頭一致"
     },
     {
       "case": "S07",
@@ -224,7 +224,7 @@
       "sync_expected": "FAILED",
       "result": "FAIL",
       "sync": "FAILED",
-      "reason": "前処理または同期結果の確定前に取得"
+      "reason": "前処理終了または同期結果の確定前に採時。文頭一致"
     },
     {
       "case": "S08",
@@ -233,7 +233,7 @@
       "sync_expected": "BAD",
       "result": "HOLD",
       "sync": "BAD",
-      "reason": "保存記録の型・順序・版・ハッシュの不整合"
+      "reason": "前処理の終了条件を裏付けられない。文頭一致"
     },
     {
       "case": "I01",
@@ -242,7 +242,7 @@
       "sync_expected": "VERIFIED",
       "result": "HOLD",
       "sync": "VERIFIED",
-      "reason": "確定応答の参照先が不一致、欠落または競合"
+      "reason": "時刻の取得順を確認。確定応答の参照先が不一致、欠落または競合"
     },
     {
       "case": "I02",
@@ -251,7 +251,7 @@
       "sync_expected": "VERIFIED",
       "result": "HOLD",
       "sync": "VERIFIED",
-      "reason": "確定応答の参照先が不一致、欠落または競合"
+      "reason": "時刻の取得順を確認。確定応答の参照先が不一致、欠落または競合"
     },
     {
       "case": "I03",
@@ -260,7 +260,7 @@
       "sync_expected": "VERIFIED",
       "result": "HOLD",
       "sync": "VERIFIED",
-      "reason": "確定応答の参照先が不一致、欠落または競合"
+      "reason": "時刻の取得順を確認。確定応答の参照先が不一致、欠落または競合"
     },
     {
       "case": "I04",
@@ -269,7 +269,7 @@
       "sync_expected": "UNKNOWN",
       "result": "HOLD",
       "sync": "UNKNOWN",
-      "reason": "同じ会話・元発言に対応する前処理記録が欠落または競合"
+      "reason": "同じ発言の受領票が欠落または競合。確定応答の参照先が不一致、欠落または競合"
     },
     {
       "case": "I05",
@@ -278,7 +278,7 @@
       "sync_expected": "VERIFIED",
       "result": "HOLD",
       "sync": "VERIFIED",
-      "reason": "本文欠落またはハッシュ不一致"
+      "reason": "時刻の取得順を確認。本文欠落またはハッシュ不一致"
     },
     {
       "case": "I06",
@@ -287,7 +287,7 @@
       "sync_expected": "VERIFIED",
       "result": "HOLD",
       "sync": "VERIFIED",
-      "reason": "確定した最終応答と確認できない"
+      "reason": "時刻の取得順を確認。直接の確定応答が不足"
     },
     {
       "case": "I07",
@@ -296,7 +296,7 @@
       "sync_expected": "VERIFIED",
       "result": "HOLD",
       "sync": "VERIFIED",
-      "reason": "確定応答の参照先が不一致、欠落または競合"
+      "reason": "時刻の取得順を確認。確定応答の参照先が不一致、欠落または競合"
     },
     {
       "case": "I08",
@@ -305,7 +305,7 @@
       "sync_expected": "VERIFIED",
       "result": "HOLD",
       "sync": "VERIFIED",
-      "reason": "確定応答の参照先が不一致、欠落または競合"
+      "reason": "時刻の取得順を確認。確定応答の参照先が不一致、欠落または競合"
     },
     {
       "case": "I09",
@@ -314,7 +314,7 @@
       "sync_expected": "UNKNOWN",
       "result": "HOLD",
       "sync": "UNKNOWN",
-      "reason": "同じ会話・元発言に対応する前処理記録が欠落または競合"
+      "reason": "同じ発言の受領票が欠落または競合。文頭はあるが独立した取得値が不足"
     },
     {
       "case": "I10",
@@ -323,7 +323,7 @@
       "sync_expected": "VERIFIED",
       "result": "HOLD",
       "sync": "VERIFIED",
-      "reason": "応答取得時刻が成立しない"
+      "reason": "時刻の取得順を確認。全文回収時刻が矛盾"
     },
     {
       "case": "I11",
@@ -332,7 +332,7 @@
       "sync_expected": "VERIFIED",
       "result": "HOLD",
       "sync": "VERIFIED",
-      "reason": "応答取得時刻が成立しない"
+      "reason": "時刻の取得順を確認。全文回収時刻が矛盾"
     },
     {
       "case": "I12",
@@ -341,7 +341,7 @@
       "sync_expected": "UNKNOWN",
       "result": "HOLD",
       "sync": "UNKNOWN",
-      "reason": "同じ会話・元発言に対応する前処理記録が欠落または競合"
+      "reason": "同じ発言の受領票が欠落または競合。文頭はあるが独立した取得値が不足"
     }
   ]
 }

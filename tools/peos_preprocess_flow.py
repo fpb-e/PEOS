@@ -110,6 +110,7 @@ class Review:
     role: str
     input_sha256: str
     approved: bool
+    finding: str = ""
 
 
 @dataclass(frozen=True)
@@ -250,6 +251,19 @@ class Session:
                     state["work"].cleanup()
             self._closed = True
 
+    def _record(self, turn):
+        return asdict(turn)
+
+    def _reserve(self, turn, prior, wire, pins):
+        """Specialized sessions may require a durable reservation before update."""
+
+    def _review_packet(self, reviews):
+        entries = [asdict(r) for r in reviews]
+        for entry in entries:
+            if not entry["finding"]:
+                del entry["finding"]
+        return {"reviews": entries}
+
     def _sync(self, pool, state, turn, prior):
         host = self.host
         base = prior.revision
@@ -261,7 +275,7 @@ class Session:
             check_base(prior, turn)
             head = complete(remote, 0.8)
             require(revision_ok(head) and head == base, "version conflict")
-            raw = prior.history + encode(asdict(turn)) + b"\n"
+            raw = prior.history + encode(self._record(turn)) + b"\n"
             wire = gzip.compress(raw, compresslevel=4, mtime=0)
             unpack(wire, raw)
             temp = TemporaryDirectory()
@@ -269,6 +283,7 @@ class Session:
                 root = Path(temp.name)
                 (root / "inbox").mkdir(mode=0o700)
                 pins = capture(root)
+                self._reserve(turn, prior, wire, pins)
             except Exception:
                 temp.cleanup()
                 raise
@@ -292,7 +307,7 @@ class Session:
         require(capture(root) == state["pins"], "inbox replaced")
         download = pool.submit(host.fetch, result, target)
         # Verify the acknowledged append independently of the download.
-        require(raw == prior.history + encode(asdict(turn)) + b"\n"
+        require(raw == prior.history + encode(self._record(turn)) + b"\n"
                 and digest(raw) == result.sha256, "append changed")
         fetched = complete(download, 1.1)
         require(revision_ok(fetched) and fetched == result, "wrong readback revision")
@@ -309,7 +324,7 @@ class Session:
     def _input(self, turn):
         context = self.host.context(turn)
         require(type(context) is bytes, "context unavailable")
-        return encode({"turn": asdict(turn), "context_hex": context.hex()})
+        return encode({"turn": self._record(turn), "context_hex": context.hex()})
 
     def _prepare(self, state, turn, prior, roles):
         with ThreadPoolExecutor(max_workers=4) as pool:
@@ -373,7 +388,7 @@ class Session:
         if "packet" not in state:
             data, reviews, revision = self._prepare(state, turn, prior, roles)
             packet = encode({"request": json.loads(data), "revision": asdict(revision),
-                             "reviews": [asdict(review) for review in reviews]})
+                             **self._review_packet(reviews)})
             state.update(packet=packet, data=data, reviews=reviews, revision=revision)
             accepted = self.host.accept(packet)
             require(type(accepted) is str and accepted == digest(packet),

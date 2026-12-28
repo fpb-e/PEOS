@@ -1,5 +1,5 @@
 {
-  "current_entry": "runtime/PEOS_SESSION_RESTORE_rev0.332.json",
+  "current_entry": "runtime/PEOS_SESSION_RESTORE_rev0.333.json",
   "default": "SHORT_ACK_SYNC",
   "legacy_bootstraps_do_not_override_current_authority": true,
   "legacy_compatibility_implementations": [
@@ -18,5 +18,8 @@
     "MAGI",
     "SHORT_ACK_SYNC"
   ],
-  "short_driver_scope": "LOW_LEVEL_PERSISTENCE_ONLY_NOT_NORMAL_CHAT_GATE"
+  "short_driver_scope": "LOW_LEVEL_PERSISTENCE_ONLY_NOT_NORMAL_CHAT_GATE",
+  "new_tab_implementation": "tools/peos_new_tab.py",
+  "normal_text_flow": "tools/peos_preprocess_flow.py",
+  "new_tab_requires_explicit_fresh_workspace": true
 }
