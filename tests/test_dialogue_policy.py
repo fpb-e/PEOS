@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from peos_dialogue_policy import dialogue_contract, summarize_dialogue
 from peos_response_policy import response_plan
+from compat_magi import compat_review
 from peos_division_core import DivisionRuntime
 from peos_short_preprocess import DurableTurnJournal, ShortPreprocessor, SyntheticAckStore
 
@@ -148,7 +149,7 @@ class DialogueRuntimeTests(unittest.TestCase):
                                    'SYNTHETIC-DESTINATION', 0, clock=lambda: observation)
         runtime = self.runtime(preprocessor=driver, selected_mode='FULL', display_clock=lambda: display,
                                authorized_scope={'namespace': 'SYNTHETIC-A', 'clock': True, 'record': True, 'sync': True})
-        result = runtime.dispatch('SYNTHETIC-T1', 'INPUT', [], lambda: 'BODY')
+        result = runtime.dispatch('SYNTHETIC-T1', 'INPUT', [], lambda: 'BODY', review=compat_review)
         self.assertIn('2032-01-02 03:05:06 JST', result['prefix'])
         self.assertNotIn('03:04:05', result['prefix'])
         self.assertIn('台帳同期済（ACK・再取得未確認）', result['prefix'])

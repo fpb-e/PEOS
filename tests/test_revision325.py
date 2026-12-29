@@ -11,6 +11,7 @@ from peos_review import quiz_at,weekly_review,PRINCIPLES,COORDINATES,isolated_co
 from peos_clock_receipt import compose,wall
 from peos_reply_evidence import visible_reply
 from peos_short_preprocess import DurableTurnJournal,ShortPreprocessor,SyntheticAckStore
+from compat_magi import compat_review
 from peos_division_core import DivisionRuntime,surface_violations
 
 class SavedRecordCases(unittest.TestCase):
@@ -36,7 +37,7 @@ class IntegratedReview(unittest.TestCase):
         self.runtime=DivisionRuntime(ROOT,namespace='D',preprocessor=self.driver,selected_mode='FULL',
                                      authorized_scope=dict(namespace='D',clock=True,record=True,sync=True))
     def send(self,n,**kw):
-        return self.runtime.dispatch('turn'+str(n),'出題',[],lambda:'本文',conversation_id='session',**kw)
+        return self.runtime.dispatch('turn'+str(n),'出題',[],lambda:'本文',conversation_id='session',**kw, review=compat_review)
     def test_replay_before_and_after(self):
         first=self.send(1)
         raw=self.file.read_bytes()

@@ -9,6 +9,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+from compat_magi import compat_review
 from peos_division_core import compile_core, DivisionRuntime
 from peos_short_preprocess import DurableTurnJournal, ShortPreprocessor, SyntheticAckStore, PreprocessError
 from peos_public_release import specification_errors, authority_errors
@@ -47,7 +48,7 @@ class CandidateContractTests(unittest.TestCase):
         runtime, driver, store = self.runtime()
         update = {'source_class': 'USER_EXPLICIT_INSTRUCTION', 'subject_namespace': runtime.namespace,
                   'source_turn_id': 'SYNTHETIC-T1', 'source_span': 'SYNTHETIC INSTRUCTION'}
-        result = runtime.dispatch('SYNTHETIC-T1', 'SYNTHETIC INSTRUCTION', [update], lambda: 'BODY')
+        result = runtime.dispatch('SYNTHETIC-T1', 'SYNTHETIC INSTRUCTION', [update], lambda: 'BODY', review=compat_review)
         self.assertEqual(result['status'], 'SYNC_ACKNOWLEDGED')
         row = json.loads(driver.journal.path.read_text())
         self.assertEqual(row['learning_updates'], [update])
@@ -59,7 +60,7 @@ class CandidateContractTests(unittest.TestCase):
         update = {'source_class': 'USER_SELF_REPORT', 'subject_namespace': 'SYNTHETIC-USER-B',
                   'source_turn_id': 'SYNTHETIC-T1', 'source_span': 'INPUT'}
         with self.assertRaises(PreprocessError):
-            runtime.dispatch('SYNTHETIC-T1', 'INPUT', [update])
+            runtime.dispatch('SYNTHETIC-T1', 'INPUT', [update], review=compat_review)
         self.assertFalse(driver.journal.path.exists())
         self.assertEqual(store.sync_calls, [])
 
@@ -68,7 +69,7 @@ class CandidateContractTests(unittest.TestCase):
         update = {'source_class': 'USER_SELF_REPORT', 'subject_namespace': runtime.namespace,
                   'source_turn_id': 'SYNTHETIC-T1', 'source_span': 'INPUT'}
         with self.assertRaises(PreprocessError):
-            runtime.dispatch('SYNTHETIC-T1', 'INPUT', [update])
+            runtime.dispatch('SYNTHETIC-T1', 'INPUT', [update], review=compat_review)
         self.assertFalse(driver.journal.path.exists())
         self.assertEqual(store.sync_calls, [])
 
@@ -83,7 +84,7 @@ class CandidateContractTests(unittest.TestCase):
         runtime, driver, store = self.runtime()
         update = {'source_class': 'USER_SELF_REPORT', 'subject_namespace': runtime.namespace,
                   'source_turn_id': 'SYNTHETIC-T1', 'source_span': 'QUOTED', 'quoted_other_speaker': True}
-        result = runtime.dispatch('SYNTHETIC-T1', 'QUOTED', [update])
+        result = runtime.dispatch('SYNTHETIC-T1', 'QUOTED', [update], review=compat_review)
         self.assertEqual(result['status'], 'FAIL')
         self.assertEqual(store.sync_calls, [])
 
@@ -92,7 +93,7 @@ class CandidateContractTests(unittest.TestCase):
             runtime, driver, store = self.runtime()
             update = {'source_class': 'USER_SELF_REPORT', 'subject_namespace': runtime.namespace,
                       'source_turn_id': turn, 'source_span': span}
-            self.assertEqual(runtime.dispatch('SYNTHETIC-T1', 'INPUT', [update])['status'], 'FAIL')
+            self.assertEqual(runtime.dispatch('SYNTHETIC-T1', 'INPUT', [update], review=compat_review)['status'], 'FAIL')
             self.assertEqual(store.sync_calls, [])
 
     def test_two_coordinate_labels_share_the_same_reasoning_core(self):
@@ -113,8 +114,8 @@ class CandidateContractTests(unittest.TestCase):
     def test_read_preserves_explicit_owner_acceptance_without_self_promotion(self):
         restore = restore_snapshot(ROOT)
         result = resolve_authority({'current_canon': 'rev0.315'}, restore['authority'])
-        self.assertEqual(result['effective']['current_canon'], 'rev0.333')
-        self.assertEqual(result['candidate_revision'], 'rev0.333')
+        self.assertEqual(result['effective']['current_canon'], 'rev0.334')
+        self.assertEqual(result['candidate_revision'], 'rev0.334')
         self.assertFalse(result['candidate_promoted'])
         self.assertTrue(restore['candidate_accepted'])
         self.assertEqual(restore['release_acceptance_basis'], 'OWNER_STANDING_INSTRUCTION_AND_CURRENT_SPECIFICATION_COMMAND')
@@ -122,7 +123,7 @@ class CandidateContractTests(unittest.TestCase):
 
     def test_boot_literals_match_the_retained_accepted_canons_byte_for_byte(self):
         current = (ROOT / 'prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md').read_text()
-        accepted = (ROOT / 'history/rev0.332/prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md').read_text()
+        accepted = (ROOT / 'history/rev0.333/prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md').read_text()
         for route in ['FATHER', 'MOTHER', 'GENERAL']:
             pattern = r'### ' + route + r'_ROUTE\s*\n\s*```text\n(.*?)\n```'
             self.assertEqual(re.search(pattern, current, re.S)[1], re.search(pattern, accepted, re.S)[1])

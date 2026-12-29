@@ -1,9 +1,12 @@
-rev0.333 ACCEPTED_BY_OWNER | baseline rev0.332 | 444 rules | 27 changed rules
-121 inherited model scenarios. Independent live tests NOT_EXECUTED.
-GitHub public ZIP verified at immutable commit.
-PACKAGE_REFERENCE_TESTS: 849 PASS (0 errors, 0 failures, 0 skipped)
+rev0.334 ACCEPTED_BY_OWNER | baseline rev0.333 | 444 rules | 33 changed rules
+PACKAGE_REFERENCE_TESTS: 926 PASS (0 errors, 0 failures, 0 skipped)
+NODE_MAILBOX_TESTS: 3 PASS (synthetic storage)
+CM-002: 38 matched (included in Python suite)
 STATIC_UNIT: PASS
 STATIC_INTEGRATION: PASS
 LIVE_SINGLE_TURN: NOT_RUN
 LIVE_MULTI_TURN: NOT_RUN
+INDEPENDENT_MODEL_REPLAY: NOT_RUN (121 inherited scenarios)
 SIMULTANEOUS_ROLLBACK: UNRESOLVED
+REPOSITORY_REFERENCE_TESTS: 932 PASS (including 6 distribution tests)
+GitHub public ZIP verified at immutable commit.

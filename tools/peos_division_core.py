@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import argparse
 import copy
+from contextvars import ContextVar
+from inspect import signature
 import peos_clock_receipt as timing
 from datetime import datetime
 import hashlib
@@ -41,7 +43,7 @@ def load_profile(root):
     value = json.loads((root / PROFILE).read_text(encoding='utf-8'))
     if value['kind'] != 'DERIVED_DEPLOYMENT_PROFILE_NOT_CANON':
         raise ValueError('a deployment profile cannot promote itself to a canon')
-    restore = json.loads((root / 'runtime/PEOS_SESSION_RESTORE_rev0.333.json').read_text())
+    restore = json.loads((root / 'runtime/PEOS_SESSION_RESTORE_rev0.334.json').read_text())
     if value['authority'] != restore['authority']:
         raise ValueError('profile authority must match the explicit public authority')
     expected = {f'prompt/PEOS_CURRENT_{owner}_JP.md' for owner in
@@ -211,6 +213,35 @@ def bind_journal_namespace(preprocessor, namespace):
         os.close(directory)
 
 
+_review_input = ContextVar('division_review_input', default=None)
+
+
+def current_review_input():
+    """Compatibility input for zero-argument work. Only available in that callback."""
+    return copy.deepcopy(_review_input.get())
+
+
+def _reviewed_work(work, request, summary):
+    """Pass a checked copy without calling a failed generator a second time.
+
+    A work(packet) callback can consume it directly. A legacy work() callback
+    may read current_review_input(). Neither form attests generator receipt,
+    which is verified separately by Session.dispatch.
+    """
+    packet = dict(request, magi_summary=summary)
+    try:
+        signature(work).bind()
+    except TypeError:  # A positional packet is required.
+        return work(copy.deepcopy(packet))
+    except ValueError:  # Some legacy extension callables expose no signature.
+        pass
+    token = _review_input.set(packet)
+    try:
+        return work()
+    finally:
+        _review_input.reset(token)
+
+
 class DivisionRuntime:
     """One response path with optional, authorized, user-isolated persistence.
 
@@ -273,6 +304,10 @@ class DivisionRuntime:
             elif (source not in {'USER_EXPLICIT_INSTRUCTION', 'USER_SELF_REPORT', 'USER_CORRECTION'}
                   or update.get('subject_namespace') != self.namespace):
                 raise PreprocessError('user learning must belong to this namespace, not the father corpus')
+        exempt = self.exempt_turn is not None and self.exempt_turn == turn_id
+        full_review = self.configuration['full_magi_default'] and not self.paused and not exempt
+        if full_review and not callable(review):
+            raise PreprocessError('FULL requires three MAGI assessments before generation')
         relationship_operation = None
         if relationship_command_context is not None:
             if (not isinstance(relationship_command_context, dict)
@@ -290,10 +325,10 @@ class DivisionRuntime:
                     admin_authorization=relationship_command_context.get('admin_authorization'),
                     applied_at=relationship_command_context.get('applied_at'))
         plan = response_plan(task_kind=task_kind, brief_requested=brief_requested,
+                             full_magi=full_review,
                              relationship_state=self.relationship_state,
                              namespace=self.namespace, coordinate=self.coordinate,
                              spans=spans, audience=audience, claim=claim)
-        exempt = self.exempt_turn == turn_id
         if exempt:
             self.exempt_turn = None
         selected = self.configuration['preprocess_selected']
@@ -328,8 +363,12 @@ class DivisionRuntime:
                 result = self.preprocessor.dispatch(turn_id, raw, updates, route=route, **options)
         # Supplied review records are part of preparation. Capture the display
         # clock after them, immediately before the response body callback.
-        magi_summary = (summarize_magi(review(copy.deepcopy(plan)))
-                        if review is not None and plan['consider_before_conclusion'] else None)
+        if full_review:
+            request = dict(plan, turn_id=turn_id, question=raw, coordinate=self.coordinate)
+            magi_summary = summarize_magi(review(copy.deepcopy(request)))
+        else:
+            magi_summary = (summarize_magi(review(copy.deepcopy(plan)))
+                            if review is not None and plan['consider_before_conclusion'] else None)
         dialogue_summary = (summarize_dialogue(dialogue_review(copy.deepcopy(plan)))
                             if dialogue_review is not None and plan['dialogue_policy']['applicable'] else None)
         stamp = None
@@ -357,7 +396,7 @@ class DivisionRuntime:
         result['magi_summary'] = magi_summary
         result['dialogue_summary'] = dialogue_summary
         result['live_model_quality_verified'] = False
-        result['work_result'] = work()
+        result['work_result'] = _reviewed_work(work, request, magi_summary) if full_review else work()
         if isinstance(result['work_result'],str):
             result['prepared_response']=timing.compose(result,result['work_result'])
         return result

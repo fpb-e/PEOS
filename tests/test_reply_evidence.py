@@ -9,6 +9,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
+from compat_magi import compat_review
 from peos_division_core import DivisionRuntime
 from peos_reply_evidence import correction_index, project, retention, turn_key, visible_reply
 from peos_short_preprocess import DurableTurnJournal, ShortPreprocessor, SyntheticAckStore
@@ -103,7 +104,7 @@ class EntryTests(unittest.TestCase):
                                      authorized_scope=dict(namespace='A',clock=True,record=True,sync=True))
 
     def send(self,turn,reply=None):
-        return self.runtime.dispatch(turn,'質問',[],conversation_id='C',previous_assistant_final=reply)
+        return self.runtime.dispatch(turn,'質問',[],conversation_id='C',previous_assistant_final=reply, review=compat_review)
 
     def test_normal_path_retry_and_log_export(self):
         self.send('T1')
@@ -145,11 +146,11 @@ class EntryTests(unittest.TestCase):
 
 class ReviewTests(unittest.TestCase):
     def setUp(self):
-        self.plan=dict(revision='rev0.333',axis='APPLICATION',comparison='REVERSE',mode='COLD',
+        self.plan=dict(revision='rev0.334',axis='APPLICATION',comparison='REVERSE',mode='COLD',
                        evidence_class='LIVE_SINGLE_TURN',trials=[
                            dict(id=k,input=k,condition=k,allowed=[k],reject='other') for k in ('A','B')])
         self.digest=plan_digest(self.plan)
-        self.samples=[dict(id=k,input=k,revision='rev0.333',plan_sha256=self.digest,decision=k,
+        self.samples=[dict(id=k,input=k,revision='rev0.334',plan_sha256=self.digest,decision=k,
                            verdict='PASS',model='synthetic',environment='mock',conversation=k,
                            scope='FIVE_CANONS_ONLY',unseen_verified=True,isolated=True,
                            before_explanation=True,rubric_hidden=True,turn_id=k,applicable=True,

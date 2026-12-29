@@ -2,6 +2,7 @@
 import json,sys,tempfile,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'tools'))
+from compat_magi import compat_review
 from peos_division_core import DivisionRuntime,compile_core
 from peos_short_preprocess import DurableTurnJournal,ShortPreprocessor,SyntheticAckStore,PreprocessError
 from peos_response_policy import installation_configuration,response_plan,summarize_magi
@@ -49,17 +50,17 @@ class NextSpecTests(unittest.TestCase):
     def test_display_clock_is_after_sync_and_before_body(self):
         r,d,s,t=self.make()
         def body():t.append('body');return 'BODY'
-        x=r.dispatch('T1','INPUT',[],body);self.assertEqual(t,['observed','sync','display','body']);self.assertEqual(json.loads(d.journal.path.read_text())['observed_at_jst'],OBSERVED);self.assertEqual(x['response_started_at_jst'],DISPLAY);self.assertIn(DISPLAY.replace('T',' ').replace('+09:00',' JST'),x['prefix']);self.assertNotIn(OBSERVED,x['prefix']);self.assertEqual(len(s.sync_calls),1)
+        x=r.dispatch('T1','INPUT',[],body, review=compat_review);self.assertEqual(t,['observed','sync','display','body']);self.assertEqual(json.loads(d.journal.path.read_text())['observed_at_jst'],OBSERVED);self.assertEqual(x['response_started_at_jst'],DISPLAY);self.assertIn(DISPLAY.replace('T',' ').replace('+09:00',' JST'),x['prefix']);self.assertNotIn(OBSERVED,x['prefix']);self.assertEqual(len(s.sync_calls),1)
     def test_unconnected_full_mode_keeps_normal_chat(self):
-        r=DivisionRuntime(ROOT,namespace='SYNTHETIC-A',selected_mode='FULL');x=r.dispatch('T1','INPUT',[],lambda:'ANSWER');self.assertEqual(x['work_result'],'ANSWER');self.assertIsNone(x['receipt']);self.assertFalse(x['sync_performed']);self.assertIsNone(x['response_started_at_jst'])
+        r=DivisionRuntime(ROOT,namespace='SYNTHETIC-A',selected_mode='FULL');x=r.dispatch('T1','INPUT',[],lambda:'ANSWER', review=compat_review);self.assertEqual(x['work_result'],'ANSWER');self.assertIsNone(x['receipt']);self.assertFalse(x['sync_performed']);self.assertIsNone(x['response_started_at_jst'])
     def test_sync_failure_keeps_chat_and_reports_failure(self):
-        r,d,s,t=self.make(fail=True);x=r.dispatch('T1','INPUT',[],lambda:'ANSWER');self.assertEqual(x['status'],'DEGRADED');self.assertEqual(x['work_result'],'ANSWER');self.assertNotIn('SYNC_ACKNOWLEDGED',x['prefix']);self.assertEqual(t,['observed','sync','display'])
+        r,d,s,t=self.make(fail=True);x=r.dispatch('T1','INPUT',[],lambda:'ANSWER', review=compat_review);self.assertEqual(x['status'],'DEGRADED');self.assertEqual(x['work_result'],'ANSWER');self.assertNotIn('SYNC_ACKNOWLEDGED',x['prefix']);self.assertEqual(t,['observed','sync','display'])
     def test_bad_display_clock_does_not_reuse_observation(self):
-        r,d,s,t=self.make(display=lambda:'2032-04-05T06:09:10+00:00');x=r.dispatch('T1','INPUT',[],lambda:'ANSWER');self.assertIsNone(x['response_started_at_jst']);self.assertNotIn(OBSERVED,x['prefix']);self.assertEqual(x['work_result'],'ANSWER')
+        r,d,s,t=self.make(display=lambda:'2032-04-05T06:09:10+00:00');x=r.dispatch('T1','INPUT',[],lambda:'ANSWER', review=compat_review);self.assertIsNone(x['response_started_at_jst']);self.assertNotIn(OBSERVED,x['prefix']);self.assertEqual(x['work_result'],'ANSWER')
     def test_retry_reuses_record_but_gets_fresh_display_clock(self):
-        times=iter([DISPLAY,'2032-04-05T06:10:10+09:00']);r,d,s,t=self.make(display=lambda:next(times));a=r.dispatch('T1','INPUT',[]);b=r.dispatch('T1','INPUT',[]);self.assertEqual(d.journal.append_count,1);self.assertEqual(len(s.sync_calls),1);self.assertEqual(a['receipt'],b['receipt']);self.assertNotEqual(a['response_started_at_jst'],b['response_started_at_jst'])
+        times=iter([DISPLAY,'2032-04-05T06:10:10+09:00']);r,d,s,t=self.make(display=lambda:next(times));a=r.dispatch('T1','INPUT',[], review=compat_review);b=r.dispatch('T1','INPUT',[], review=compat_review);self.assertEqual(d.journal.append_count,1);self.assertEqual(len(s.sync_calls),1);self.assertEqual(a['receipt'],b['receipt']);self.assertNotEqual(a['response_started_at_jst'],b['response_started_at_jst'])
     def test_pause_exempt_resume_never_backfills(self):
-        r,d,s,t=self.make();r.control('PAUSE');r.dispatch('P1','PAUSED',[]);self.assertEqual(t,[]);r.control('RESUME');r.control('ONE_TURN_EXEMPT','E1');r.dispatch('E1','EXEMPT',[]);self.assertEqual(t,[]);r.dispatch('A1','ACTIVE',[]);self.assertEqual([json.loads(x)['turn_id'] for x in d.journal.path.read_text().splitlines()],['A1'])
+        r,d,s,t=self.make();r.control('PAUSE');r.dispatch('P1','PAUSED',[]);self.assertEqual(t,[]);r.control('RESUME');r.control('ONE_TURN_EXEMPT','E1');r.dispatch('E1','EXEMPT',[]);self.assertEqual(t,[]);r.dispatch('A1','ACTIVE',[], review=compat_review);self.assertEqual([json.loads(x)['turn_id'] for x in d.journal.path.read_text().splitlines()],['A1'])
     def test_core_mode_keeps_decision_quality_without_persistence(self):
         r,d,s,t=self.make(mode='CORE');x=r.dispatch('T1','INPUT',[],lambda:'ANSWER');self.assertFalse(d.journal.path.exists());self.assertEqual(t,[]);self.assertEqual(x['decision_policy'],response_plan())
     def test_review_precedes_conclusion_and_does_not_claim_models_executed(self):

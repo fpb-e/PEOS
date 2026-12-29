@@ -10,6 +10,7 @@ from pathlib import Path
 import json, math, sqlite3, time, uuid
 
 from peos_endpoint_resume import _bound
+from peos_generation import review_confirmed
 from peos_scoped_ledger import digest, encode
 from peos_ordered_finals import enabled
 from peos_ordered_resume import eligible
@@ -150,6 +151,7 @@ def _prepared(session,broker,key):
         target=_bound(session,db,live,tid)
         sent=live['sent'][tid]
         r=sent['report']
+        need(review_confirmed(live['mode'],r) and r.get('turn_token')==digest([session.key,tid]))
         pin=deepcopy(r['resume_pin'])
         secret=pin.pop('token')
         need(pin['key']==key and pin['scope']==session.key and pin['tid']==tid

@@ -19,7 +19,7 @@ class PublicPackageTests(unittest.TestCase):
         self.assertEqual(validate(ROOT), [])
 
     def test_five_current_and_five_historical_canons_are_exact_source_bytes(self):
-        p = json.loads((ROOT / 'admin/PUBLIC_EXPORT_PROVENANCE_rev0.333.json').read_text())
+        p = json.loads((ROOT / 'admin/PUBLIC_EXPORT_PROVENANCE_rev0.334.json').read_text())
         self.assertEqual(len(p['canonical_documents']), 10)
         self.assertEqual(specification_errors(ROOT), [])
 
@@ -27,7 +27,7 @@ class PublicPackageTests(unittest.TestCase):
         self.assertEqual(authority_errors(ROOT), [])
 
     def test_no_source_corpus_or_images_are_distributed(self):
-        p = json.loads((ROOT / 'admin/PUBLIC_EXPORT_PROVENANCE_rev0.333.json').read_text())
+        p = json.loads((ROOT / 'admin/PUBLIC_EXPORT_PROVENANCE_rev0.334.json').read_text())
         self.assertFalse(p['raw_conversation_files_included'])
         self.assertFalse(p['image_files_included'])
         self.assertGreater(len(p['excluded_original_sha256']), 0)
@@ -61,6 +61,11 @@ class PublicPackageTests(unittest.TestCase):
     def test_live_private_file_identifier_is_rejected(self):
         value = ('libfile_' + 'a' * 32).encode()
         self.assertIn('LIVE_PRIVATE_FILE_IDENTIFIER', forbidden_file('state.json', value))
+
+    def test_composite_identifiers_are_rejected(self):
+        for prefix in ('libfile_' + '1234_f-', 'libfile-', 'file-'):
+            value = (prefix + 'a' * 32 + '_' + 'b' * 32).encode()
+            self.assertIn('LIVE_PRIVATE_FILE_IDENTIFIER', forbidden_file('state.json', value))
 
     def test_manifest_detects_changed_added_and_removed_files(self):
         with tempfile.TemporaryDirectory() as temp:

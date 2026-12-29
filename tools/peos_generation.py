@@ -26,6 +26,9 @@ COMMON = (
     'RUNTIME.MAGI.DELTA_ONLY', 'RUNTIME.PREPROCESS.PRE_FINAL_BARRIER',
     'RUNTIME.RESTORE.THIN_ADAPTER_GATE', 'DESIGN.HISTORY.MANAGEMENT_ASSET',
     'DESIGN.RESTORE.GLOBAL_CORE_THIN_ADAPTER', 'FIXTURE.STYLE.RESTORE_A_TO_J')
+# Set exclusively from the installed feature mode. 'full' selects how
+# much canon to attach, not whether this turn can omit the three reviews.
+FULL_SCOPE = 'ALL_FULL_TURNS'
 FIELDS = {'role', 'basis', 'effect', 'request'}
 CHECKS = {'judgment', 'correction', 'speaker', 'disclosure', 'evidence', 'brevity'}
 
@@ -53,7 +56,8 @@ def canon_input(root, role, full):
 
 
 def reviewed(context, reviewer, enabled):
-    if context['plan']['task_kind'] not in ANALYTIC_TASKS:
+    if (context['plan'].get('magi_scope') != FULL_SCOPE
+            and context['plan']['task_kind'] not in ANALYTIC_TASKS):
         return dict(state='OUT_OF_SCOPE', reason=context['classification'], findings=[])
     if not enabled or reviewer is None:
         return dict(state='DISABLED' if not enabled else 'UNAVAILABLE', findings=[])
@@ -81,7 +85,8 @@ def prepare(root, runtime, snapshot, ticket, receipt, reviewer, *, full, review_
     rel = runtime.relationship_state
     decision = resolve(ticket['question'], ticket['task'])
     kind, brief, origin = decision.kind, decision.brief, decision.kind_basis
-    plan = response_plan(task_kind=kind, brief_requested=brief, relationship_state=rel,
+    full_magi = runtime.configuration['selected_mode'] == 'FULL'
+    plan = response_plan(task_kind=kind, brief_requested=brief, full_magi=full_magi, relationship_state=rel,
                          namespace=runtime.namespace, coordinate=role)
     speaker = dict(self_reference='俺', address=runtime.boot_state.state['name'],
                    affinity=rel['affinity'], banter=rel['stored_banter'],
@@ -102,10 +107,47 @@ def prepare(root, runtime, snapshot, ticket, receipt, reviewer, *, full, review_
         request['restored'] = deepcopy(restore)
     if evidence is not None:
         request['evidence'] = deepcopy(evidence)
+    if full_magi:
+        request['plan']['magi_scope'] = FULL_SCOPE
     request['review'] = reviewed(request, reviewer, review_enabled)
     request['limits'] = ('確認できた材料の範囲に限って答える。'
                          if request['review']['state'] in ('INVALID','UNAVAILABLE','DISABLED') else '')
     return request
+
+
+def review_evidence(context):
+    """Bind the actual three inputs to the current turn before any generation."""
+    if context['plan'].get('magi_scope') != FULL_SCOPE:
+        return None
+    review = context['review']
+    if review['state'] != 'REVIEWED':
+        raise ValueError('FULL MAGI review required: ' + review['state'])
+    bare = {k:v for k,v in context.items() if k not in ('review','limits')}
+    notes = review['findings']
+    if reviewed(bare, lambda *_: notes, True) != review or context['limits']:
+        raise ValueError('FULL MAGI findings do not match this request')
+    return dict(scope=FULL_SCOPE, turn=context['turn'],
+                roles=[x['role'] for x in notes], request_sha256=digest(bare),
+                review_sha256=digest(review), input_sha256=digest(context))
+
+
+def review_confirmed(mode, report):
+    """Require a current, accepted generator receipt before releasing or reusing a FULL answer."""
+    if mode == 'CORE':
+        return True
+    proof = report.get('magi')
+    if mode != 'FULL' or not isinstance(proof,dict):
+        return False
+    def is_hash(x):
+        return isinstance(x,str) and len(x)==64 and all(c in '0123456789abcdef' for c in x)
+    roles = proof.get('roles')
+    return (report.get('review') == 'REVIEWED' and proof.get('scope') == FULL_SCOPE
+            and is_hash(proof.get('turn')) and proof['turn'] == report.get('turn_token')
+            and type(roles) is list and len(roles)==len(ROLES)
+            and all(type(x) is str for x in roles) and set(roles)==set(ROLES)
+            and all(is_hash(proof.get(k)) for k in ('input_sha256','request_sha256','review_sha256'))
+            and proof['input_sha256'] == report.get('input_sha256') == report.get('received_sha256')
+            and report.get('magi_sha256') == digest(proof))
 
 
 class SurfaceError(ValueError):
@@ -161,6 +203,7 @@ def checked(context, reply, inspect):
 
 def generate(context, receipt, clock, generator, inspect):
     """All attempts reuse the committed turn. Raw output is never returned alone."""
+    magi = review_evidence(context)
     errors = []
     for attempt in range(2):
         payload = deepcopy(context)
@@ -195,6 +238,7 @@ def generate(context, receipt, clock, generator, inspect):
     if prepared != prefix+'\n\n'+body:
         raise ValueError('incomplete envelope')
     return dict(prepared_response=prepared, first_line=prefix, _accepted_body=body,
+                magi=magi, magi_sha256=digest(magi) if magi else None,
                 body_sha256=digest(body.encode()), attempt=attempt+1, length=context['plan']['length'],
                 length_basis=context['plan']['length_basis'], turn_token=context['turn'],
                 prepared_sha256=digest(prepared.encode()), input_sha256=digest(context),

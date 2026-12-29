@@ -17,7 +17,7 @@ from peos_clock_receipt import wall
 from peos_division_core import DivisionRuntime, load_profile
 from peos_ordered_finals import pin, enabled, ORDER
 from peos_late_history import projected, ACCESS, CallbackGuard, AccessChanged
-from peos_generation import prepare, generate
+from peos_generation import prepare, generate, review_confirmed
 from peos_delivery import DeliveryHold, freeze, prepare_send
 from peos_reply_evidence import checked_target, visible_reply
 from peos_scoped_ledger import commit, diagnose, digest, encode, latest, stamp
@@ -47,7 +47,8 @@ def text(value):
 
 class Session:
     def __init__(self, root, database, binding, conversation, *, access, authorize,
-                 adapter=None, clock=wall, continuity=None, evidence=None):
+                 adapter=None, clock=wall, continuity=None, evidence=None,
+                 restart_dir=None, restart_identity=None):
         require(text(conversation))
         self.root, self.path = Path(root), Path(database)
         self.binding, self.cid = binding, conversation
@@ -57,6 +58,23 @@ class Session:
         self.continuity, self.evidence = continuity, evidence
         if continuity is not None:
             require(continuity.scope == self.key, 'different continuity owner')
+        self._restart = None
+        if restart_dir is not None or restart_identity is not None:
+            from peos_restart_session import Restart
+            self._restart = Restart(self, restart_dir, restart_identity)
+
+    def enroll_restart(self):
+        """Host-only, once after binding, boot and role selection, on a private FULL DB."""
+        require(self._restart is not None, 'missing restart configuration')
+        return self._restart.enroll()
+
+    def migrate_restart(self, *, base, ack, events, role, topic, approve):
+        """Enroll after an authorized recovery CAS. The trusted host authenticates
+        the exact proof, including the common role/topic of the imported text.
+        Never invoke automatically when a checkpoint is missing.
+        """
+        require(self._restart is not None, 'missing restart configuration')
+        return self._restart.migrate(base, ack, events, role, topic, approve)
 
     def grants(self):
         current = self.access(self.binding, self.cid)
@@ -80,6 +98,9 @@ class Session:
                 db.execute('INSERT OR IGNORE INTO scope VALUES(1,?,NULL)', (encode(asdict(self.binding)),))
             owner = db.execute('SELECT owner FROM scope WHERE id=1').fetchone()
             require(owner and owner[0] == encode(asdict(self.binding)), 'wrong local binding')
+            if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='full_restart'").fetchone():
+                require(self._restart is not None, 'enrolled FULL database requires its restart binding')
+                self._restart.verify_registration(db, readonly=readonly)
             yield db
             db.commit()
         except BaseException:
@@ -258,6 +279,17 @@ class Session:
         if len(view) > len(rows) or (rows and enabled(self,grants)):
             continuity['instruction'] += ('change_at_seqは保存時のhistory:Nの番号。参照列での位置に換算しない。'
                                           'history:N:finalはその発言への確定応答。各行のroleと後続の訂正・保留を尊重する。')
+        # Keep recovered text separate from confirmed live callback/receipt links.
+        imported = s.get('migration')
+        if imported and allowed and ok and imported['proof']['topic'] == topic:
+            require(self._restart is not None and imported['proof']['slot'] == self._restart.vault.slot)
+            if continuity is None:
+                continuity = dict(same_user=True, same_conversation=True, changes=[],
+                                  instruction='同じ利用者との同じ会話。過去の依頼は再実行しない。')
+            continuity['instruction'] += ('移行記録は参照用。欠落した応答、受信時刻、当時の処理票を推定しない。')
+            continuity['missing_finals'] = list(imported['missing_finals'])
+            view = deepcopy(imported['view']) + view
+            status = 'VERIFIED'
         return dict(version=s['version'], before=before, continuity=continuity, history_status=status,
                     history=view)
 
@@ -409,7 +441,10 @@ class Session:
         if skip:
             receipt = dict(sync=skip,local=False,readback='NOT_RUN',ack=False,diagnostic=d)
         else:
-            receipt = commit(self.adapter,self.binding,floor,row,d,reserve,carried=carried)
+            adapter = self._restart.guarded_adapter(tid) if self._restart else self.adapter
+            receipt = commit(adapter,self.binding,floor,row,d,reserve,carried=carried)
+        if self._restart:
+            self._restart.verify_receipt(receipt)
         receipt.update(conversation_id=self.cid, turn_id=tid, append=receipt['local'],
                        user_turn_observed_at_jst=a['observed'],
                        ledger_appended_at_jst=row['ledger_appended_at_jst'] if receipt['local'] else None)
@@ -487,6 +522,7 @@ class Session:
         r = result['receipt']
         require(result['version'] == live['version'] and result['after'] == live['role'])
         require(result['turn_token'] == digest([self.key, tid]))
+        require(review_confirmed(live['mode'],result), 'FULL MAGI receipt missing before release')
         def same_history():
             return result.get('history_digest') == digest(
                 self.snapshot(live, grants, ticket['topic'], ticket['before'],db=db))
@@ -525,7 +561,8 @@ class Session:
         result.update(delivery=outcome, prepared_response=checked_text,
                       released_sha256=digest(checked_text.encode()), pre_send_checked=True,
                       prior_holds=ticket.get('blocked_frames', []), final_observation='PENDING')
-        live['sent'][tid] = dict(report=deepcopy(result), topic=ticket['topic'], observed=None)
+        live['sent'][tid] = dict(report=deepcopy(result), topic=ticket['topic'], observed=None,
+                                 fingerprint=ticket['fingerprint'])
         live['version'] += 1
         live['active'] = None
         if self.valid_history(live):
@@ -533,8 +570,18 @@ class Session:
         self.save(db, live)
         return result
 
-    def dispatch(self, tid, question, *, expected, generator, inspect, reviewer=None, route=None,
+    def dispatch(self, tid, question, *, expected=None, generator, inspect, reviewer=None, route=None,
                  topic='', kind='REQUEST', task=None, full=False, review_enabled=True, _resume_pin=None):
+        """An enrolled FULL session restores and pins its version inside the host lease."""
+        if self._restart is None:
+            require(expected is not None, 'expected version required')
+        handler = self._restart.dispatch if self._restart else self._dispatch
+        return handler(tid, question, expected=expected, generator=generator, inspect=inspect,
+                       reviewer=reviewer, route=route, topic=topic, kind=kind, task=task,
+                       full=full, review_enabled=review_enabled, _resume_pin=_resume_pin)
+
+    def _dispatch(self, tid, question, *, expected, generator, inspect, reviewer=None, route=None,
+                  topic='', kind='REQUEST', task=None, full=False, review_enabled=True, _resume_pin=None):
         """One normal turn. Retry the same turn after a stale generation or restart."""
         observed = wall()
         if not self.begin(tid,question,topic,kind,task,expected,observed):
@@ -552,7 +599,8 @@ class Session:
             held = ticket.get('held')
             if held:
                 grants = self.grants()
-                if (held['result']['version'] == live['version'] and sorted(grants) == held['grants']
+                if (review_confirmed(live['mode'],held['result'])
+                        and held['result']['version'] == live['version'] and sorted(grants) == held['grants']
                         and self.continuity is None and self.evidence is None
                         and held['result'].get('history_digest') ==
                             digest(self.snapshot(live,grants,topic,ticket['before'],db=db))
@@ -595,6 +643,8 @@ class Session:
             context = prepare(self.root,rt,snapshot,a,receipt,guard.wrap(reviewer),full=full,
                               review_enabled=review_enabled and rt.configuration['full_magi_default'],
                               restore=restore, evidence=facts)
+            if guard.invalid:
+                continue
             if restore is not None:
                 self.continuity.check(restore)
             try:
@@ -623,6 +673,11 @@ class Session:
 
     def confirm(self, tid, final, *, displayed=None):
         """A host-observed final, never inferred from a prepared candidate."""
+        if self._restart:
+            return self._restart.confirm(tid, final, displayed=displayed)
+        return self._confirm(tid, final, displayed=displayed)
+
+    def _confirm(self, tid, final, *, displayed=None):
         require(text(final))
         with self.transaction() as db:
             s = self.load(db)

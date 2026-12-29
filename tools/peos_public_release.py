@@ -21,7 +21,7 @@ PRIVATE_NAMES = {'peos_turn_time_ledger.jsonl', 'father_direct_ledger.jsonl',
                  'peos_preprocess_restore_state.json',
                  'peos_continuity_truth_bootstrap.json'}
 OWNERS = ('SPEC', 'RUNTIME_GUARD', 'DESIGNDOC', 'PAPER', 'LOG_ANTHOLOGY')
-LIVE_ID = re.compile(r'(?<![A-Za-z0-9])(?:libfile_[0-9a-f]{16,}|file_[0-9a-f]{24,})')
+LIVE_ID = re.compile(r'(?<![A-Za-z0-9])(?:libfile[_-](?:[0-9a-f]{1,12}_f-)?[0-9a-f]{16,}|file[_-][0-9a-f]{24,})')
 # Immutable public package already published by PR #5. A filename alone does
 # not permit an archive; different bytes or another path remain forbidden.
 DISTRIBUTION_ARCHIVES = {
@@ -124,16 +124,16 @@ def write_manifest(root):
     names = {p.relative_to(root).as_posix() for p in files(root)}
     names.update({'DIRECTORY_AND_FILE_LIST.txt', 'PACKAGE_MANIFEST.txt'})
     (root / 'DIRECTORY_AND_FILE_LIST.txt').write_text(
-        'PEOS_REV0.333_20261229 public tree (Git metadata excluded)\n\n'
+        'PEOS_REV0.334_20261230 public tree (Git metadata excluded)\n\n'
         + '\n'.join(sorted(names)) + '\n', encoding='utf-8')
     entries = manifest_rows(root)
     text = ('PEOS_PUBLIC_PACKAGE_MANIFEST_V1\n'
-            'TARGET_REVISION: rev0.333\n'
-            'BUILD_ID: PEOS_REV0.333_20261229\n'
+            'TARGET_REVISION: rev0.334\n'
+            'BUILD_ID: PEOS_REV0.334_20261230\n'
             'STATUS: ACCEPTED_BY_OWNER / SPECIFICATION_COMMAND_USES_OWNER_STANDING_POLICY\n'
-            'PROJECT_LEVEL_CURRENT_REFERENCE: rev0.333\n'
-            'ACCEPTED_BASELINE: PEOS_GITHUB_PACKAGE_rev0.332.zip\n'
-            'DETAILED_REFERENCE: rev0.333\n'
+            'PROJECT_LEVEL_CURRENT_REFERENCE: rev0.334\n'
+            'ACCEPTED_BASELINE: PEOS_GITHUB_PACKAGE_rev0.333.zip\n'
+            'DETAILED_REFERENCE: rev0.334\n'
             'PUBLICATION_SCOPE: SPECIFICATIONS_CODE_SYNTHETIC_TESTS_WITHOUT_RAW_CONVERSATIONS_OR_IMAGES\n'
             'PRIVATE_SOURCE_VALIDATION: NOT_PERFORMED_BY_PUBLIC_VALIDATOR\n'
             f'FILE_COUNT_EXCLUDING_MANIFEST: {len(entries)}\n\nFILES:\n')
@@ -173,7 +173,7 @@ def manifest_errors(root):
 def specification_errors(root):
     root = Path(root)
     errors = []
-    provenance = json.loads((root / 'admin/PUBLIC_EXPORT_PROVENANCE_rev0.333.json').read_text())
+    provenance = json.loads((root / 'admin/PUBLIC_EXPORT_PROVENANCE_rev0.334.json').read_text())
     for item in provenance['canonical_documents']:
         path = root / item['path']
         if not path.is_file() or digest(path.read_bytes()) != item['source_sha256']:
@@ -181,7 +181,7 @@ def specification_errors(root):
     ids, owners = [], {}
     for owner in OWNERS:
         text = (root / f'prompt/PEOS_CURRENT_{owner}_JP.md').read_text()
-        if '- 文書revision: `rev0.333`' not in text:
+        if '- 文書revision: `rev0.334`' not in text:
             errors.append('CURRENT_DOCUMENT_REVISION:' + owner)
         for block in re.split(r'(?=^### )', text, flags=re.M):
             match = re.search(r'^- RULE_ID: `([^`]+)`', block, re.M)
@@ -190,20 +190,20 @@ def specification_errors(root):
     if len(ids) != 444 or len(set(ids)) != 444:
         errors.append('444_UNIQUE_RULES_REQUIRED')
     registry = (root / 'admin/RULE_OWNERSHIP_REGISTRY.yaml').read_text()
-    if not all(line in registry.splitlines() for line in ('revision: rev0.333', 'current_project_canon: rev0.333', 'accepted_baseline: rev0.332', 'rule_count: 444')):
+    if not all(line in registry.splitlines() for line in ('revision: rev0.334', 'current_project_canon: rev0.334', 'accepted_baseline: rev0.333', 'rule_count: 444')):
         errors.append('RULE_REGISTRY_AUTHORITY_OR_COUNT_DIFFERS')
     pairs = re.findall(r'^- RULE_ID: (\S+)\n  OWNER: (\S+)', registry, re.M)
     if len(pairs) != 444 or dict(pairs) != owners:
         errors.append('RULE_OWNER_REGISTRY_DIFFERS')
     inherited = set()
     for owner in OWNERS:
-        old = (root / f'history/rev0.332/prompt/PEOS_CURRENT_{owner}_JP.md').read_text()
+        old = (root / f'history/rev0.333/prompt/PEOS_CURRENT_{owner}_JP.md').read_text()
         inherited.update(re.findall(r'^- RULE_ID: `([^`]+)`', old, re.M))
     if len(inherited) != 444 or inherited != set(ids):
         errors.append('INHERITED_RULE_LOSS_OR_UNDECLARED_ADDITION')
     # Old trace documents are immutable lineage; current bindings are checked
-    # by next_spec_errors against the declared, hash-bound rev0.333 delta.
-    expected_counts = {'REV0.314': 91, 'REV0.315': 18, 'REV0.316': 25, 'REV0.317': 15, 'REV0.318': 26, 'REV0.319': 28, 'REV0.320': 9, 'REV0.321': 16, 'REV0.322': 17, 'REV0.323': 18, 'REV0.324': 20, 'REV0.325': 17, 'REV0.326': 25, 'REV0.327': 22, 'REV0.328': 32, 'REV0.329': 33, 'REV0.330': 28, 'REV0.331': 27, 'REV0.332': 29}
+    # by next_spec_errors against the declared, hash-bound rev0.334 delta.
+    expected_counts = {'REV0.314': 91, 'REV0.315': 18, 'REV0.316': 25, 'REV0.317': 15, 'REV0.318': 26, 'REV0.319': 28, 'REV0.320': 9, 'REV0.321': 16, 'REV0.322': 17, 'REV0.323': 18, 'REV0.324': 20, 'REV0.325': 17, 'REV0.326': 25, 'REV0.327': 22, 'REV0.328': 32, 'REV0.329': 33, 'REV0.330': 28, 'REV0.331': 27, 'REV0.332': 29, 'REV0.333': 27}
     for name, count in expected_counts.items():
         value = json.loads((root / ('admin/' + name + '_REQUIREMENT_TRACEABILITY.json')).read_text())
         items = value['requirements']
@@ -230,24 +230,24 @@ def specification_errors(root):
             errors.append('GENERIC_USER_NAME_REQUIRED')
     errors.extend(release_acceptance_errors(root))
     history = root / 'history'
-    if sorted(p.name for p in history.iterdir()) != ['rev0.332']:
+    if sorted(p.name for p in history.iterdir()) != ['rev0.333']:
         errors.append('HISTORY_MUST_HAVE_EXACTLY_ONE_PREDECESSOR')
     for p in history.rglob('history'):
         errors.append('NESTED_HISTORY:' + p.relative_to(root).as_posix())
     policy = json.loads((root / 'admin/HISTORY_RETENTION_POLICY.json').read_text())
-    expected_history = ['rev0.332']
-    if (policy.get('target_revision') != 'rev0.333'
+    expected_history = ['rev0.333']
+    if (policy.get('target_revision') != 'rev0.334'
             or policy.get('retained_previous_version_count') != 1
             or policy.get('retained_previous_versions') != expected_history
             or set(policy.get('snapshots', {})) != set(expected_history)):
         errors.append('HISTORY_POLICY_SCOPE_DIFFERS')
-    snapshot = json.loads((root / 'history/rev0.332/admin/REV0.332_OWNER_ACCEPTANCE.json').read_text())
-    expected_snapshot = {p.relative_to(root / 'history/rev0.332').as_posix(): digest(p.read_bytes())
-                         for p in (root / 'history/rev0.332/prompt').glob('*.md')}
-    saved = policy['snapshots']['rev0.332']
+    snapshot = json.loads((root / 'history/rev0.333/admin/REV0.333_OWNER_ACCEPTANCE.json').read_text())
+    expected_snapshot = {p.relative_to(root / 'history/rev0.333').as_posix(): digest(p.read_bytes())
+                         for p in (root / 'history/rev0.333/prompt').glob('*.md')}
+    saved = policy['snapshots']['rev0.333']
     if (snapshot.get('five_canon_sha256') != expected_snapshot or saved.get('canons') != expected_snapshot
-            or saved.get('source_archive_sha256') != '1f94f97b366ec7d5bc480e48e41d1fb0e3a1e4c9d50b1dba0db665c3b525725a'
-            or digest((root / 'history/rev0.332/admin/REV0.332_OWNER_ACCEPTANCE.json').read_bytes()) != '40631b2911ea3b179a84b92e38a274886c23151510e9a4a96d0fd19655d9a8da'):
+            or saved.get('source_archive_sha256') != 'ab2f0e1c70b099b507f79097bfd8138bfa85b0867fb967ba2cb36a53073d22ef'
+            or digest((root / 'history/rev0.333/admin/REV0.333_OWNER_ACCEPTANCE.json').read_bytes()) != '4e7cb95858802f0ae8fef8049e619373e6ccdc2e6ee61d973429d442c8e3350f'):
         errors.append('PREVIOUS_ACCEPTANCE_CANON_BINDING_DIFFERS')
     for value in policy['snapshots'].values():
         for name, sha in value['canons'].items():
@@ -263,17 +263,17 @@ def release_acceptance_errors(root):
     The recorded decision binds the five canons and public restore together.
     """
     root = Path(root)
-    name = 'admin/REV0.333_OWNER_ACCEPTANCE.json'
+    name = 'admin/REV0.334_OWNER_ACCEPTANCE.json'
     try:
         record = json.loads((root / name).read_text())
-        restore = json.loads((root / 'runtime/PEOS_SESSION_RESTORE_rev0.333.json').read_text())
+        restore = json.loads((root / 'runtime/PEOS_SESSION_RESTORE_rev0.334.json').read_text())
     except (OSError, ValueError):
         return ['OWNER_ACCEPTANCE_RECORD_MISSING_OR_INVALID']
-    if (not isinstance(record, dict) or record.get('revision') != 'rev0.333'
+    if (not isinstance(record, dict) or record.get('revision') != 'rev0.334'
             or record.get('status') != 'ACCEPTED_BY_OWNER'
             or record.get('source_class') != 'OWNER_EXPLICIT_INSTRUCTION'
             or record.get('basis') != 'OWNER_STANDING_INSTRUCTION_AND_CURRENT_SPECIFICATION_COMMAND'
-            or record.get('accepted_candidate_id') != 'PEOS_REV0.333_20261229'
+            or record.get('accepted_candidate_id') != 'PEOS_REV0.334_20261230'
             or record.get('self_acceptance') is not False):
         return ['OWNER_ACCEPTANCE_BASIS_DIFFERS']
     errors = []
@@ -283,7 +283,7 @@ def release_acceptance_errors(root):
             or any(not (root / path).is_file() or digest((root / path).read_bytes()) != value
                    for path, value in binding.items())):
         errors.append('OWNER_ACCEPTANCE_CANON_BINDING_DIFFERS')
-    if (restore.get('candidate_revision') != 'rev0.333'
+    if (restore.get('candidate_revision') != 'rev0.334'
             or restore.get('candidate_id') != record['accepted_candidate_id']
             or restore.get('candidate_accepted') is not True
             or restore.get('release_accepted') is not True
@@ -295,7 +295,7 @@ def release_acceptance_errors(root):
             or record.get('live_connections_created') is not False
             or record.get('native_memory_write_claimed') is not False):
         errors.append('OWNER_ACCEPTANCE_OVERCLAIMS_LIVE_STATE')
-    for filename in ('admin/REV0.333_STATUS.json', 'admin/PEOS_REV0.333_PUBLIC_METADATA.json'):
+    for filename in ('admin/REV0.334_STATUS.json', 'admin/PEOS_REV0.334_PUBLIC_METADATA.json'):
         value = json.loads((root / filename).read_text())
         if (value.get('release_accepted') is not True or value.get('status') != 'ACCEPTED_BY_OWNER'
                 or value.get('acceptance_record') != name or value.get('authority') != record.get('authority')):
@@ -304,9 +304,9 @@ def release_acceptance_errors(root):
 
 def authority_errors(root):
     root = Path(root)
-    restore = json.loads((root / 'runtime/PEOS_SESSION_RESTORE_rev0.333.json').read_text())
+    restore = json.loads((root / 'runtime/PEOS_SESSION_RESTORE_rev0.334.json').read_text())
     value = restore['authority']
-    expected = ('rev0.333', 'PEOS_GITHUB_PACKAGE_rev0.332.zip', 'rev0.333')
+    expected = ('rev0.334', 'PEOS_GITHUB_PACKAGE_rev0.333.zip', 'rev0.334')
     errors = []
     if tuple(value[k] for k in ('current_canon', 'accepted_baseline', 'detailed_reference')) != expected:
         errors.append('CURRENT_AUTHORITY_DIFFERS')
@@ -320,7 +320,7 @@ def authority_errors(root):
 
 def validate(root, *, check_manifest=True):
     root = Path(root)
-    provenance = json.loads((root / 'admin/PUBLIC_EXPORT_PROVENANCE_rev0.333.json').read_text())
+    provenance = json.loads((root / 'admin/PUBLIC_EXPORT_PROVENANCE_rev0.334.json').read_text())
     from peos_next_spec_validation import next_spec_errors
     from peos_download_links import download_link_errors
     return (download_link_errors(root) + next_spec_errors(root) + publication_errors(root, set(provenance['excluded_original_sha256']))

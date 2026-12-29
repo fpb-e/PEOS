@@ -10,8 +10,9 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
+from compat_magi import compat_review
 from peos_division_core import (DivisionRuntime, PROFILE, ENTRY, compile_core,
-                                load_profile, surface_violations)
+                                load_profile, surface_violations, current_review_input)
 from peos_short_preprocess import (DurableTurnJournal, PreprocessError,
                                    ShortPreprocessor, SyntheticAckStore)
 
@@ -36,7 +37,7 @@ class DivisionCoreTests(unittest.TestCase):
 
     def bound_copy(self):
         target = self.directory / 'package'
-        names = [PROFILE, ENTRY, 'runtime/PEOS_SESSION_RESTORE_rev0.333.json']
+        names = [PROFILE, ENTRY, 'runtime/PEOS_SESSION_RESTORE_rev0.334.json']
         names.extend(load_profile(ROOT)['source_canon_sha256'])
         for name in names:
             path = target / name
@@ -119,6 +120,67 @@ class DivisionCoreTests(unittest.TestCase):
         self.assertEqual(surface_violations(original, verbatim=True), [])
         self.assertEqual(original, '原文w（笑）♨️')
 
+    def test_full_compatibility_work_receives_checked_assessments(self):
+        for role in ('GENERAL', 'MOTHER', 'FATHER'):
+            rt = DivisionRuntime(ROOT, namespace=role, coordinate=role, selected_mode='FULL')
+            for kind, text in [('ACK', 'うん'), ('ORDINARY', '今日は晴れだな'),
+                               ('FIXED_FORMAT', '数字だけで'), ('ANALYSIS', '理由は？')]:
+                with self.subTest(role=role, kind=kind):
+                    events = []
+                    def review(req):
+                        events.append(('review', req['question']))
+                        self.assertEqual(req['coordinate'], role)
+                        self.assertEqual(req['task_kind'], kind)
+                        return compat_review(req)
+                    def body(packet):
+                        events.append(('body', packet['question']))
+                        notes = packet['magi_summary']['assessments']
+                        self.assertEqual(set(notes), {'MELCHIOR', 'BALTHASAR', 'CASPER'})
+                        self.assertTrue(all(x['evidence_refs'] == [kind] for x in notes.values()))
+                        notes.clear()
+                        return 'BODY'
+                    result = rt.dispatch(kind, text, [], body, task_kind=kind, review=review)
+                    self.assertEqual(events, [('review', text), ('body', text)])
+                    self.assertEqual(len(result['magi_summary']['assessments']), 3)
+                    self.assertEqual(result['work_result'], 'BODY')
+                    self.assertFalse(result['live_model_quality_verified'])
+
+    def test_missing_or_invalid_review_never_calls_full_work(self):
+        rt = DivisionRuntime(ROOT, namespace='SYNTHETIC-A', selected_mode='FULL')
+        called = []
+        def incomplete(plan):
+            items = compat_review(plan)
+            del items['CASPER']
+            return items
+        def malformed(plan):
+            items = compat_review(plan)
+            items['CASPER']['summary'] = ' '
+            return items
+        for review in (None, incomplete, malformed):
+            with self.subTest(review=review), self.assertRaises(ValueError):
+                rt.dispatch('T', 'うん', [], lambda: called.append('body'),
+                            task_kind='ACK', review=review)
+        self.assertEqual(called, [])
+
+    def test_full_legacy_callback_sees_review_only_in_scope_and_is_never_retried(self):
+        rt = DivisionRuntime(ROOT, namespace='SYNTHETIC-A', selected_mode='FULL')
+        seen = []
+        def body():
+            seen.append(current_review_input()['turn_id'])
+            raise TypeError('callback failed')
+        self.assertIsNone(current_review_input())
+        with self.assertRaisesRegex(TypeError, 'callback failed'):
+            rt.dispatch('T', '了解', [], body, task_kind='ACK', review=compat_review)
+        self.assertEqual(seen, ['T'])
+        self.assertIsNone(current_review_input())
+
+    def test_basic_smalltalk_keeps_legacy_review_scope(self):
+        rt = DivisionRuntime(ROOT, namespace='SYNTHETIC-A', selected_mode='CORE')
+        result = rt.dispatch('T', 'うん', [], lambda: 'BODY', task_kind='ACK',
+                             review=lambda _: self.fail('unexpected FULL review'))
+        self.assertIsNone(result['magi_summary'])
+        self.assertEqual(result['work_result'], 'BODY')
+
     def test_real_journal_and_ack_precede_body_in_every_coordinate(self):
         for coordinate in ('FATHER', 'MOTHER', 'GENERAL'):
             runtime, driver, store = self.runtime(coordinate, coordinate, identity=coordinate)
@@ -127,7 +189,7 @@ class DivisionCoreTests(unittest.TestCase):
                 self.assertEqual(store.version, 1)
                 self.assertTrue(driver.ack_path.exists())
                 return 'SYNTHETIC BODY'
-            result = runtime.dispatch('T1', 'SYNTHETIC INPUT', [], body)
+            result = runtime.dispatch('T1', 'SYNTHETIC INPUT', [], body, review=compat_review)
             with self.subTest(coordinate=coordinate):
                 self.assertEqual(result['status'], 'SYNC_ACKNOWLEDGED')
                 self.assertEqual(result['work_result'], 'SYNTHETIC BODY')
@@ -138,27 +200,27 @@ class DivisionCoreTests(unittest.TestCase):
 
     def test_namespace_mismatch_blocks_without_mutating_existing_data(self):
         runtime, driver, store = self.runtime()
-        runtime.dispatch('T1', 'SYNTHETIC INPUT', [])
+        runtime.dispatch('T1', 'SYNTHETIC INPUT', [], review=compat_review)
         before = driver.journal.path.read_bytes()
         other = DivisionRuntime(ROOT, namespace='SYNTHETIC-B', preprocessor=driver, selected_mode='FULL', authorized_scope={'namespace':'SYNTHETIC-B','clock':True,'record':True,'sync':True})
         with self.assertRaisesRegex(PreprocessError, 'namespace'):
-            other.dispatch('T2', 'OTHER INPUT', [], lambda: self.fail('body must not run'))
+            other.dispatch('T2', 'OTHER INPUT', [], lambda: self.fail('body must not run'), review=compat_review)
         self.assertEqual(driver.journal.path.read_bytes(), before)
         self.assertEqual(len(store.sync_calls), 1)
 
     def test_identity_rebinding_is_rejected(self):
         runtime, driver, store = self.runtime()
-        runtime.dispatch('T1', 'SYNTHETIC INPUT', [])
+        runtime.dispatch('T1', 'SYNTHETIC INPUT', [], review=compat_review)
         driver.identity = 'SYNTHETIC-OTHER-IDENTITY'
         with self.assertRaisesRegex(PreprocessError, 'identity'):
-            runtime.dispatch('T2', 'OTHER INPUT', [])
+            runtime.dispatch('T2', 'OTHER INPUT', [], review=compat_review)
         self.assertEqual(len(store.sync_calls), 1)
 
     def test_two_user_journals_stay_separate(self):
         first, driver1, store1 = self.runtime(namespace='SYNTHETIC-A', identity='SYNTHETIC-A')
         second, driver2, store2 = self.runtime(namespace='SYNTHETIC-B', identity='SYNTHETIC-B')
-        first.dispatch('T1', 'ONLY A', [])
-        second.dispatch('T1', 'ONLY B', [])
+        first.dispatch('T1', 'ONLY A', [], review=compat_review)
+        second.dispatch('T1', 'ONLY B', [], review=compat_review)
         self.assertEqual(json.loads(driver1.journal.path.read_text())['body_verbatim'], 'ONLY A')
         self.assertEqual(json.loads(driver2.journal.path.read_text())['body_verbatim'], 'ONLY B')
         self.assertNotEqual(store1.identity, store2.identity)
@@ -168,7 +230,7 @@ class DivisionCoreTests(unittest.TestCase):
         path.write_text('SYNTHETIC EXISTING DATA\n')
         runtime, driver, store = self.runtime(path=path)
         with self.assertRaisesRegex(PreprocessError, 'migration'):
-            runtime.dispatch('T1', 'INPUT', [])
+            runtime.dispatch('T1', 'INPUT', [], review=compat_review)
         self.assertEqual(path.read_text(), 'SYNTHETIC EXISTING DATA\n')
         self.assertEqual(store.sync_calls, [])
 
@@ -177,13 +239,13 @@ class DivisionCoreTests(unittest.TestCase):
         for coordinate in ('MOTHER', 'GENERAL'):
             runtime, driver, store = self.runtime(coordinate, coordinate, identity=coordinate)
             with self.subTest(coordinate=coordinate), self.assertRaises(PreprocessError):
-                runtime.dispatch('T1', 'INPUT', [update])
+                runtime.dispatch('T1', 'INPUT', [update], review=compat_review)
             self.assertFalse(driver.journal.path.exists())
             self.assertEqual(store.sync_calls, [])
 
     def test_missing_tools_keep_chat_without_generating_a_receipt(self):
         runtime = DivisionRuntime(ROOT, namespace='SYNTHETIC-A', selected_mode='FULL', authorized_scope={'namespace':'SYNTHETIC-A','clock':True,'record':True,'sync':True})
-        result = runtime.dispatch('T1', 'INPUT', [], lambda: 'NORMAL BODY')
+        result = runtime.dispatch('T1', 'INPUT', [], lambda: 'NORMAL BODY', review=compat_review)
         self.assertEqual(result['status'], 'PREPROCESS_UNAVAILABLE')
         self.assertIsNone(result['receipt'])
         self.assertIn('時刻未取得', result['prefix'])
@@ -204,7 +266,7 @@ class DivisionCoreTests(unittest.TestCase):
     def test_sync_failure_keeps_normal_chat_and_truthful_status(self):
         store = SyntheticAckStore(identity='SYNTHETIC-A', fail=True)
         runtime, driver, store = self.runtime(store=store)
-        result = runtime.dispatch('T1', 'INPUT', [], lambda: 'NORMAL BODY')
+        result = runtime.dispatch('T1', 'INPUT', [], lambda: 'NORMAL BODY', review=compat_review)
         self.assertEqual(result['status'], 'DEGRADED')
         self.assertTrue(result['work_authorized'])
         self.assertNotIn('同期済', result['prefix'])
@@ -212,9 +274,9 @@ class DivisionCoreTests(unittest.TestCase):
 
     def test_restart_reuses_the_same_durable_receipt_and_ack(self):
         runtime, driver, store = self.runtime()
-        first = runtime.dispatch('T1', 'INPUT', [])
+        first = runtime.dispatch('T1', 'INPUT', [], review=compat_review)
         again, driver2, store = self.runtime(path=driver.journal.path, store=store, version=1)
-        result = again.dispatch('T1', 'INPUT', [])
+        result = again.dispatch('T1', 'INPUT', [], review=compat_review)
         self.assertEqual(result['receipt'], first['receipt'])
         self.assertEqual(len(store.sync_calls), 1)
         self.assertTrue(result['duplicate_retry'])
@@ -228,14 +290,14 @@ class DivisionCoreTests(unittest.TestCase):
         runtime.control('RESUME')
         runtime.control('ONE_TURN_EXEMPT', 'EXEMPT')
         self.assertEqual(runtime.dispatch('EXEMPT', 'EXEMPT INPUT', [])['status'], 'ONE_TURN_EXEMPT')
-        runtime.dispatch('ACTIVE', 'ACTIVE INPUT', [])
+        runtime.dispatch('ACTIVE', 'ACTIVE INPUT', [], review=compat_review)
         self.assertEqual([json.loads(x)['turn_id'] for x in driver.journal.path.read_text().splitlines()], ['ACTIVE'])
         self.assertEqual(len(store.sync_calls), 1)
 
     def test_binding_fsync_failure_skips_remote_and_keeps_normal_chat(self):
         runtime, driver, store = self.runtime()
         with patch('peos_division_core.os.fsync', side_effect=OSError('disk unavailable')):
-            result = runtime.dispatch('T1', 'INPUT', [], lambda: 'NORMAL BODY')
+            result = runtime.dispatch('T1', 'INPUT', [], lambda: 'NORMAL BODY', review=compat_review)
             self.assertEqual(result['status'], 'LOCAL_BINDING_UNAVAILABLE')
             self.assertEqual(result['work_result'], 'NORMAL BODY')
         self.assertFalse(driver.journal.path.exists())
@@ -245,11 +307,11 @@ class DivisionCoreTests(unittest.TestCase):
         runtime, driver, store = self.runtime()
         for attempt in range(2):
             with self.subTest(attempt=attempt), patch('peos_division_core.os.fsync', side_effect=OSError('disk unavailable')):
-                result = runtime.dispatch('T1', 'INPUT', [], lambda: 'NORMAL BODY')
+                result = runtime.dispatch('T1', 'INPUT', [], lambda: 'NORMAL BODY', review=compat_review)
                 self.assertEqual(result['status'], 'LOCAL_BINDING_UNAVAILABLE')
             self.assertFalse(driver.journal.path.exists())
             self.assertEqual(store.sync_calls, [])
-        self.assertEqual(runtime.dispatch('T1', 'INPUT', [])['status'], 'SYNC_ACKNOWLEDGED')
+        self.assertEqual(runtime.dispatch('T1', 'INPUT', [], review=compat_review)['status'], 'SYNC_ACKNOWLEDGED')
 
     def test_paired_replay_cases_are_explicitly_not_live_results(self):
         profile = load_profile(ROOT)
