@@ -202,11 +202,11 @@ class DeliveryTests(unittest.TestCase):
     def test_mother_review_and_lexical_scope(self):
         self.fx.s.boot('start',expected=0)
         self.assertTrue(self.fx.s.transition(self.fx.notice()).startswith(chr(96)*3+'text'))
-        for i,(q,b,brief,review) in enumerate([
-                ('一行で教えて。何て伝えれば安心してくれるかな？','お母さん、俺なら「無事に着いたよ」と先に伝える。',True,True),
-                ('もっと簡単に言って。','着いたと伝えよう。',True,False),
-                ('話を戻そう。予定を詰めすぎて見物の時間が消えたよ。','それじゃ本末転倒だな。',False,False),
-                ('おやすみ。','おやすみ、お母さん。',False,False)]):
+        for i,(q,b,brief,task) in enumerate([
+                ('一行で教えて。何て伝えれば安心してくれるかな？','お母さん、俺なら「無事に着いたよ」と先に伝える。',True,'CONSULTATION'),
+                ('もっと簡単に言って。','着いたと伝えよう。',True,'ORDINARY'),
+                ('話を戻そう。予定を詰めすぎて見物の時間が消えたよ。','それじゃ本末転倒だな。',False,'ORDINARY'),
+                ('おやすみ。','おやすみ、お母さん。',False,'ORDINARY')]):
             def respond(c,e):
                 self.fx.seen.append(c)
                 return received(c,b)
@@ -216,26 +216,37 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual(ctx['speaker']['self_reference'],'俺')
             self.assertEqual(ctx['speaker']['banter'],4)
             self.assertEqual(ctx['plan']['length']=='BRIEF_FOR_THIS_TURN',brief)
-            self.assertEqual(ctx['review']['state']=='REVIEWED',review)
+            self.assertEqual(ctx['plan']['task_kind'],task)
+            self.fx.assert_full_review(r,ctx)
             self.assertIn('漢検準1級',ctx['canon']['rules']['SPEC.OUTPUT.MOTHER_STANDARD_JAPANESE']['text'])
             self.assertIn('SPEC.LEARNING.FATHER_STYLE_STRUCTURE',ctx['canon']['rules'])
             self.assertEqual(r['prepared_response'].split('\n\n',1)[1],b)
             self.fx.s.confirm(str(i),r['prepared_response'])
             self.fx.s=self.fx.open()
-        self.assertEqual(self.review_calls,1)
+        self.assertEqual(self.review_calls,4)
         self.assertEqual(self.fx.remote.writes,4)
 
     def test_praise_and_assertion_are_distinct(self):
-        for q,expected in [('よくできたね。','OUT_OF_SCOPE'),
-                           ('よくできたね。これで現場でも検証済みだよね？','REVIEWED')]:
-            r=self.call(tid=expected,q=q)
-            self.assertEqual(r['review'],expected)
-        self.assertEqual(self.review_calls,1)
+        for i,(q,task) in enumerate([('よくできたね。','ORDINARY'),
+                                     ('よくできたね。これで現場でも検証済みだよね？','EVALUATION')]):
+            r=self.call(tid=str(i),q=q,generator=self.fx.respond)
+            self.assertEqual(r['task'],task)
+            self.fx.assert_full_review(r,self.fx.seen[-1])
+        self.assertEqual(self.review_calls,2)
+        self.assertEqual(self.fx.remote.writes,2)
 
     def test_malformed_review_cannot_turn_into_success(self):
-        r=self.call(lambda f:replace(f,header=''),reviewer=lambda c,t:[])
-        self.assertEqual(r['review'],'INVALID')
-        self.assertIn('三観点未確認',r['first_line'])
+        def drop(frame):
+            self.captured(frame)
+            return replace(frame,header='')
+        with self.assertRaisesRegex(ValueError,'^FULL MAGI'):
+            self.call(drop,q='うん。',reviewer=lambda c,t:[])
+        self.assertEqual(self.frames,[])
+        self.assertEqual((self.generator_calls,self.clock_calls,self.fx.remote.writes),(0,0,1))
+        r=self.call(drop,q='うん。')
+        self.assertEqual(r['review'],'REVIEWED')
+        self.assertEqual(r['delivery'],'REPAIRED')
+        self.assertEqual(len(self.frames),1)
         self.assertEqual((self.generator_calls,self.clock_calls,self.fx.remote.writes),(1,1,1))
 
 
@@ -243,10 +254,10 @@ def matrix():
     """Four independent permission/connection conditions, with both topic orders."""
     rows=[]
     cases=[
-        ('spec','一行で教えて。変更点はどこ？','本文を残して、送る直前に時刻欄を確かめるよ。',True,False),
-        ('spec','前の一行指定、今も有効？','前の回答だけだよ。続ける指定がなかったからね。',False,True),
-        ('chat','テントの袋から忘れていた地図が出てきたよ。','遠出の準備だけは万端だったんだな。',False,False),
-        ('chat','短くお願い。仲間に何て伝えれば安心するかな？','俺なら「地図はテントと一緒に無事帰還」と伝えるよ。',True,True)]
+        ('spec','一行で教えて。変更点はどこ？','本文を残して、送る直前に時刻欄を確かめるよ。',True,'ORDINARY'),
+        ('spec','前の一行指定、今も有効？','前の回答だけだよ。続ける指定がなかったからね。',False,'EVALUATION'),
+        ('chat','テントの袋から忘れていた地図が出てきたよ。','遠出の準備だけは万端だったんだな。',False,'ORDINARY'),
+        ('chat','短くお願い。仲間に何て伝えれば安心するかな？','俺なら「地図はテントと一緒に無事帰還」と伝えるよ。',True,'CONSULTATION')]
     for local in (False,True):
         for connected in (False,True):
             for reverse in (False,True):
@@ -260,7 +271,7 @@ def matrix():
                     literal=fx.s.transition(fx.notice())
                     assert literal.startswith(chr(96)*3+'text')
                     ordered=cases[2:]+cases[:2] if reverse else cases
-                    for i,(topic,q,body,brief,review) in enumerate(ordered):
+                    for i,(topic,q,body,brief,task) in enumerate(ordered):
                         sent=[]
                         calls=[]
                         def generator(ctx,issues):
@@ -275,7 +286,8 @@ def matrix():
                         c=calls[0]
                         assert r['prepared_response']==sent[0].text and sent[0].body==body
                         assert (r['length']=='BRIEF_FOR_THIS_TURN')==brief
-                        assert len(c['review']['findings'])==(3 if review else 0)
+                        assert c['plan']['task_kind']==task
+                        fx.assert_full_review(r,c)
                         assert r['receipt']['local']==local and r['receipt']['ack']==(local and connected)
                         assert c['speaker']['address']=='お母さん' and c['speaker']['banter']==4
                         report=fx.s.confirm(str(i),r['prepared_response'])
@@ -294,6 +306,6 @@ class RouteTests(unittest.TestCase):
     def test_synthetic_matrix(self):
         records=matrix()
         self.assertEqual(len(records),32)
-        self.assertEqual(sum(r['reviews'] for r in records),48)
+        self.assertEqual(sum(r['reviews'] for r in records),96)
         self.assertEqual(sum(r['report']['receipt']['ack'] for r in records),8)
         self.assertEqual(sum(r['report']['receipt']['local'] for r in records),16)

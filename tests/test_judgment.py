@@ -7,6 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from peos_context_evidence import judgment_plan
+from compat_magi import compat_review
 from peos_division_core import DivisionRuntime, surface_violations
 from peos_speaker_context import render_platform
 from peos_style_policy import style_contract
@@ -66,7 +67,7 @@ class JudgmentTests(unittest.TestCase):
             self.assertEqual(boot['boot']['effect'],'BOOT_COMPLETE')
             for i,turn in enumerate(case['turns']):
                 play = '大喜利' in turn['input'] or case['id']=='REV323-8'
-                response = runtime.dispatch(str(i),turn['input'],[],lambda:turn['response'],brief_requested=play)
+                response = runtime.dispatch(str(i),turn['input'],[],lambda:turn['response'],brief_requested=play, review=compat_review)
                 self.assertEqual(response['work_result'],turn['response'])
                 self.assertEqual(response['decision_policy']['length'],'BRIEF_FOR_THIS_TURN' if play else 'LONG_REASONED_BY_DEFAULT')
                 self.assertFalse(response['live_model_quality_verified'])

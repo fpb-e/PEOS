@@ -1,6 +1,19 @@
 {
-  "primary": "downloads/PEOS_GITHUB_PACKAGE_rev0.333.zip",
+  "primary": "downloads/PEOS_GITHUB_PACKAGE_rev0.334.zip",
   "packages": [
+    {
+      "path": "downloads/PEOS_GITHUB_PACKAGE_rev0.334.zip",
+      "sha256": "11579624f23218ec648503d6d3eb1efc5e21de8b1ceb373bc544c5fea80b7185",
+      "bytes": 1215457,
+      "class": "PUBLIC_SPECIFICATION_PACKAGE",
+      "status": "ACCEPTED_REV334_OWNER_STANDING_AND_CURRENT_COMMAND",
+      "revision": "rev0.334",
+      "release_accepted": true,
+      "acceptance_record": "admin/REV0.334_OWNER_ACCEPTANCE.json",
+      "publication_state": "ASSET_COMMIT_CREATED",
+      "asset_commit": "f0f5610f7198f7b5e1a4e95966c8aeebbb6bae10",
+      "download_url": "https://raw.githubusercontent.com/fpb-e/PEOS/f0f5610f7198f7b5e1a4e95966c8aeebbb6bae10/downloads/PEOS_GITHUB_PACKAGE_rev0.334.zip"
+    },
     {
       "path": "downloads/PEOS_GITHUB_PACKAGE_rev0.318.zip",
       "sha256": "2d658c5cbf704ff14b74acceb0462b1e914240c39a80778136a9427548247c0c",

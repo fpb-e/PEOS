@@ -27,11 +27,12 @@ def installation_configuration(*, delivery, intent, selected_mode=None):
             'common_quality_reduced': False}
 
 
-def response_plan(*, task_kind='ANALYSIS', brief_requested=False,
+def response_plan(*, task_kind='ANALYSIS', brief_requested=False, full_magi=False,
                   relationship_state=None, namespace=None, coordinate=None, spans=(), audience='PRIVATE', claim=None):
-    if task_kind not in TASKS or type(brief_requested) is not bool:
+    if task_kind not in TASKS or type(brief_requested) is not bool or type(full_magi) is not bool:
         raise ValueError('typed task and turn-local brevity required')
     analytic = task_kind in ANALYTIC_TASKS
+    consider = full_magi or analytic
     context = None
     if relationship_state is not None:
         if not isinstance(namespace, str) or not namespace.strip():
@@ -45,8 +46,8 @@ def response_plan(*, task_kind='ANALYSIS', brief_requested=False,
             'length': length,
             'quality_floor': ['intent', 'relevant evidence', 'comparison', 'independent view',
                               'necessary dissent', 'proportionate uncertainty', 'explicit correction'],
-            'consider_before_conclusion': list(ROLES) if analytic else [],
-            'roles': deepcopy(ROLES) if analytic else {},
+            'consider_before_conclusion': list(ROLES) if consider else [],
+            'roles': deepcopy(ROLES) if consider else {},
             'fixed_word_minimum': None, 'fixed_option_count': None,
             'weights': None, 'thresholds': None,
             'display': 'MATERIAL_EFFECTS_IN_REASONED_PROSE',

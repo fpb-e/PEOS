@@ -63,7 +63,10 @@ class Storage:
 
 
 def evaluate(ctx,token):
-    return [dict(role=name,basis=['question'],effect='条件を確認',request=token) for name in ROLES]
+    effects = dict(MELCHIOR='今回の発言で確認できる事実に絞る。',
+                   BALTHASAR='依頼の範囲を超える操作を約束しない。',
+                   CASPER='相手の口調を尊重し、感情を決めつけない。')
+    return [dict(role=name,basis=['question'],effect=effects[name],request=token) for name in ROLES]
 
 
 def accepted(context,body):
@@ -109,6 +112,16 @@ class ScopedTests(unittest.TestCase):
     def confirmed(self,*args,**kw):
         t = self.turn(*args,**kw)
         return self.s.confirm(args[0],t['prepared_response'])
+
+    def assert_full_review(self, result, ctx):
+        self.assertEqual(result['review'],'REVIEWED')
+        self.assertEqual(ctx['review']['state'],'REVIEWED')
+        findings = ctx['review']['findings']
+        self.assertCountEqual([item['role'] for item in findings], ['MELCHIOR','BALTHASAR','CASPER'])
+        self.assertEqual(len({item['effect'] for item in findings}),3)
+        self.assertEqual(len({item['request'] for item in findings}),1)
+        self.assertEqual(result['input_sha256'],digest(ctx))
+        self.assertEqual(result['received_sha256'],digest(ctx))
 
     def test_three_routes_three_restarts(self):
         for route in ('early','switch','general'):
@@ -345,17 +358,52 @@ class ScopedTests(unittest.TestCase):
         for q,kind in [('「理由は？」','ORDINARY'),('おはよう','ORDINARY'),('相談したい','CONSULTATION'),
                        ('なぜ？','ANALYSIS'),('妥当かな','EVALUATION'),('ありがとう','ORDINARY')]:
             self.assertEqual(classify(q)[0],kind)
-        self.assertEqual(self.turn('c','またね')['review'],'OUT_OF_SCOPE')
+        result = self.turn('c','またね')
+        self.assertEqual(result['task'],'ORDINARY')
+        self.assert_full_review(result,self.seen[-1])
+
+    def test_full_chat_and_ack_use_current_review_in_both_coordinates(self):
+        tokens = set()
+        for coordinate in ('GENERAL','MOTHER'):
+            if coordinate == 'MOTHER':
+                self.s.transition(self.notice())
+            for question, task in [('今日は風が強いね。',None),('うん。','ACK')]:
+                with self.subTest(coordinate=coordinate, task=task):
+                    reviews = []
+                    def reviewer(ctx,token):
+                        reviews.append((ctx,token))
+                        return evaluate(ctx,token)
+                    tid = coordinate + '-' + (task or 'chat')
+                    result = self.turn(tid,question,task=task,reviewer=reviewer)
+                    self.assertEqual(len(reviews),1)
+                    request, token = reviews[0]
+                    self.assertEqual(token,digest(request))
+                    self.assertNotIn(token,tokens)
+                    tokens.add(token)
+                    ctx = self.seen[-1]
+                    self.assertEqual(ctx['speaker']['coordinate'],coordinate)
+                    self.assertEqual((request['question'],request['turn']),(question,ctx['turn']))
+                    self.assertEqual(ctx['plan']['task_kind'],task or 'ORDINARY')
+                    if task == 'ACK':
+                        self.assertEqual(result['length'],'BRIEF_FOR_THIS_TURN')
+                    self.assert_full_review(result,ctx)
+                    self.assertCountEqual(ctx['review']['findings'],evaluate(request,token))
+        self.assertEqual((len(self.seen),self.remote.writes),(4,4))
 
     def test_four_preprocess_review_conditions(self):
         for index,(pause,enabled) in enumerate([(True,False),(True,True),(False,False),(False,True)]):
             self.s = self.open('condition-'+str(index))
             self.s.install()
             self.s.control(self.s.resume()['version'],paused=pause)
-            result=self.turn(str(index),review_enabled=enabled)
-            self.assertEqual(result['review'],'REVIEWED' if enabled else 'DISABLED')
+            if not enabled:
+                with self.assertRaisesRegex(ValueError,'^FULL MAGI'):
+                    self.turn(str(index),review_enabled=False)
+                self.assertEqual(len(self.seen),index)
+            result=self.turn(str(index),review_enabled=True)
+            self.assert_full_review(result,self.seen[-1])
             self.assertEqual(result['receipt']['sync'],'PAUSED' if pause else 'VERIFIED')
             self.assertEqual(self.seen[-1]['history'],[])
+        self.assertEqual(len(self.seen),4)
         self.assertEqual(self.remote.writes,2)
 
     def test_full_and_selected_rules(self):
@@ -391,16 +439,31 @@ class ScopedTests(unittest.TestCase):
         self.assertEqual(self.turn()['review'],'REVIEWED')
         self.assertEqual(self.remote.writes,1)
 
-    def test_missing_review_is_explicit(self):
+    def test_full_review_failure_blocks_generation_and_allows_same_turn_retry(self):
         for i,reviewer in enumerate((None,lambda c,t:[],lambda c,t:1/0,
                                     lambda c,t:evaluate(c,'stale'),
                                     lambda c,t:evaluate(c,t)[:1]*3,
+                                    lambda c,t:evaluate(c,t)[:2],
+                                    lambda c,t:[dict(x,effect=' ') for x in evaluate(c,t)],
                                     lambda c,t:[dict(x,basis=['history:42']) for x in evaluate(c,t)])):
-            r=self.turn(str(i),reviewer=reviewer)
-            self.assertIn('三観点未確認',r['first_line'])
-            self.assertEqual(self.seen[-1]['review']['findings'],[])
-            self.assertIn(r['review'],('UNAVAILABLE','INVALID'))
-            self.assertEqual(self.remote.writes,i+1)
+            with self.subTest(case=i):
+                tid = str(i)
+                with self.assertRaisesRegex(ValueError,'^FULL MAGI'):
+                    self.turn(tid,reviewer=reviewer)
+                self.assertEqual(len(self.seen),i)
+                self.assertEqual(self.remote.writes,i+1)
+                saved = self.remote.saved.data
+                self.s = self.open()
+                result = self.turn(tid)
+                self.assertEqual(len(self.seen),i+1)
+                self.assert_full_review(result,self.seen[-1])
+                self.assertEqual(result['receipt']['sync'],'VERIFIED')
+                self.assertEqual(self.remote.writes,i+1)
+                self.assertEqual(self.remote.saved.data,saved)
+                with self.s.transaction(readonly=True) as db:
+                    count = db.execute('SELECT COUNT(*) FROM journal WHERE cid=? AND tid=?',
+                                       (self.s.cid,tid)).fetchone()[0]
+                self.assertEqual(count,1)
 
     def test_reviewer_delta_reaches_generator(self):
         def review(c,t):

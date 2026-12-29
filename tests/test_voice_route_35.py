@@ -10,6 +10,7 @@ from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'tests')]
+from compat_magi import compat_review
 from peos_division_core import DivisionRuntime
 from peos_generation import CHECKS, checked, received
 from peos_scoped_ledger import Binding, lines
@@ -88,7 +89,7 @@ class VoiceRoute(unittest.TestCase):
             return answer
 
         def normal(tid, text):
-            return rt.dispatch(tid, text, [], lambda: body(tid, text))
+            return rt.dispatch(tid, text, [], lambda: body(tid, text), review=compat_review)
 
         route = InputRouter(authorized=lambda: True, origin_for=self.origins.get,
                             ordinary=normal, voice_body=body, confirm_text=self.confirm)
@@ -108,7 +109,7 @@ class VoiceRoute(unittest.TestCase):
         runtime = DivisionRuntime(ROOT, coordinate=role, namespace=role,
             selected_mode='FULL', preprocessor=driver,
             authorized_scope=dict(namespace=role, clock=True, record=True, sync=True))
-        normal = Mock(side_effect=lambda t, s: runtime.dispatch(t, s, [], lambda: '本文'))
+        normal = Mock(side_effect=lambda t, s: runtime.dispatch(t, s, [], lambda: '本文', review=compat_review))
         return runtime, driver, store, self.bind(normal, self.confirm), normal
 
     def test_all_three_profiles_text_voice_transcript_text(self):

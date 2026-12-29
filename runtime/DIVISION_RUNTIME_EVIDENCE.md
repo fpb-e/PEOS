@@ -1,1 +1,3 @@
-See DIVISION_RUNTIME_EVIDENCE_rev0.333.md.
+# 完全版の実行確認
+
+現在の確認項目は [rev0.334 の処理票](DIVISION_RUNTIME_EVIDENCE_rev0.334.md) にまとめています。共通設定と、各ホストでの実行結果は別々に記録します。
