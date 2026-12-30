@@ -20,19 +20,20 @@ class CheckpointPolicyTests(unittest.TestCase):
             shutil.copytree(ROOT / part, self.tree / part)
 
     def test_unbound_baseline_is_rejected(self):
-        path = self.tree / 'admin/REV0.335_OWNER_ACCEPTANCE.json'
+        path = self.tree / 'admin/REV0.336_OWNER_ACCEPTANCE.json'
         data = json.loads(path.read_bytes())
         data['previous_public_archive_sha256'] = '0' * 64
         path.write_text(json.dumps(data))
         self.assertIn('OWNER_ACCEPTANCE_PREDECESSOR_DIFFERS', release_acceptance_errors(self.tree))
 
     def test_unsupported_claims_are_rejected_in_each_record(self):
-        for relative in ('admin/REV0.335_STATUS.json', 'admin/PEOS_REV0.335_PUBLIC_METADATA.json'):
+        for relative in ('admin/REV0.336_STATUS.json', 'admin/PEOS_REV0.336_PUBLIC_METADATA.json'):
             path = self.tree / relative
             backup = path.read_bytes()
             for key, value in (('warm_reuse', 'ANY_CACHE'), ('lightweight_pending', 'UNBOUND'),
                                ('integrated_ticket', 'ENABLED'), ('completion_notification', 'ENABLED'),
-                               ('latency_target_met', True), ('latency_target_met', 0)):
+                               ('initial_output_wait_ms', 1800), ('retry', 'RESEND'),
+                               ('compact_ledger', 'UNCHECKED'), ('latency_target_met', True), ('latency_target_met', 0)):
                 with self.subTest(file=relative, change=key, value=value):
                     data = json.loads(backup)
                     data['checkpoint_optimization'][key] = value

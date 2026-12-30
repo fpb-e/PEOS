@@ -1,9 +1,9 @@
 {
   "policy_id": "PEOS_PUBLIC_ONE_PREDECESSOR_V2",
-  "target_revision": "rev0.335",
+  "target_revision": "rev0.336",
   "retained_previous_version_count": 1,
   "retained_previous_versions": [
-    "rev0.334"
+    "rev0.335"
   ],
   "embedded_archives_allowed": false,
   "nested_history_allowed": false,
@@ -11,16 +11,16 @@
   "raw_user_inputs_preserved": false,
   "published_distribution_retention": "KEEP_ALREADY_PUBLISHED_ASSETS_AND_PINNED_URLS_SEPARATE_FROM_HISTORY",
   "snapshots": {
-    "rev0.334": {
-      "path": "history/rev0.334",
+    "rev0.335": {
+      "path": "history/rev0.335",
       "scope": "EXACT_PREVIOUSLY_PUBLIC_BYTES",
-      "source_archive_sha256": "11579624f23218ec648503d6d3eb1efc5e21de8b1ceb373bc544c5fea80b7185",
+      "source_archive_sha256": "8f2ceb2d2665961a809e109d5980cc0bdc93417e456aff450c61133a7cf5a331",
       "canons": {
-        "prompt/PEOS_CURRENT_DESIGNDOC_JP.md": "2c24c667fc8d249d4ab077bfd5c460d1da91c003c2828ae4efc825a47dc3556c",
-        "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md": "8798382845a645c626489f95931ce0b59fa1ef129d7059d9b53775b0bbe9dd5c",
-        "prompt/PEOS_CURRENT_PAPER_JP.md": "f1af2816bd972541bc327217de2fa5e840863287adb0deb68f738692eca371ad",
-        "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md": "4bdd0c00f5264db1976dde36dd1c39e7f9d0d0d6fd1d588b01e866f08895b435",
-        "prompt/PEOS_CURRENT_SPEC_JP.md": "de2aa11e758f9e8d45244102503fd3c52e1cfb5f1bd4fc292a26052c78197e03"
+        "prompt/PEOS_CURRENT_DESIGNDOC_JP.md": "76210fa8735c6d01cf39d1bf2fa898d408b40a350c5afc925fbef278aa33eace",
+        "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md": "90646ae890055d36a0201e9b38180424320c284eb1e918857a2d0033e032dbf5",
+        "prompt/PEOS_CURRENT_PAPER_JP.md": "07f754ccf4ada4c0318dadd4ab25e38420e0dc61154042e1c449c9843a20109f",
+        "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md": "36d28bc69eeda7776d8138269f4656cf9f90ea5657b4f6cf61ac4548d5fe1905",
+        "prompt/PEOS_CURRENT_SPEC_JP.md": "e13ddbd56ff3b614a375aeaf9e7e6c5af9b3238d428fba1c1d48c7bc2ef4a22a"
       }
     }
   }

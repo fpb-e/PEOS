@@ -1,0 +1,23 @@
+{
+  "revision": "rev0.336",
+  "current_canon": "rev0.336",
+  "accepted_baseline": "rev0.335",
+  "publication_kind": "PUBLIC_FIVE_CANONS_AND_REFERENCE_TESTS",
+  "asset_commit": "21c5ac6f1c21f7379359397436c9d85cd128b130",
+  "asset_blob": "9d61856c4e1955ce5711dfccdce297707918ff0b",
+  "download_url": "https://raw.githubusercontent.com/fpb-e/PEOS/21c5ac6f1c21f7379359397436c9d85cd128b130/downloads/PEOS_GITHUB_PACKAGE_rev0.336.zip",
+  "zip_sha256": "d8d1cf46998a4a780d8e295c4b0ee4412116065e16b1a11398a56f30de809c99",
+  "zip_bytes": 1280495,
+  "package_reference_tests": 957,
+  "download_verification": {
+    "method": "GITHUB_CONTENTS_AT_IMMUTABLE_COMMIT",
+    "exact_bytes_match_delivered_zip": true,
+    "crc_ok": true
+  },
+  "raw_private_source_published": false,
+  "live_model_acceptance": "NOT_PERFORMED",
+  "publication_request": "WITH_SPECIFICATION",
+  "repository_reference_tests": 963,
+  "repository_tests_result": "PASS",
+  "node_mailbox_tests": 8
+}

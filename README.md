@@ -1,29 +1,31 @@
-# PEOS（成生）rev0.335
+# PEOS（成生）rev0.336
 
-今回の変更は完全版の保存処理です。同じ発言の受付中に限り、照合済みの旧チェックポイントを再利用できます。軽量処理票を使うには、ホストであらかじめ専用の保存先を登録します。更新後は保存先から新しい版を取り直し、全バイトを照合します。
+完全版で処理が中断したとき、同じ発言を二度書き込まずに再開する手順を定めました。対応ホストでは処理中の予約を発言と一緒に保存し、チェックポイントには台帳をgzipで一つだけ格納します。保存した新版は別途取得し、展開した全バイトまで照合します。
 
-処理票の台帳統合と完了通知は[隔離試験](academic/PEOS_ACADEMIC_NOTE_rev0.335.md)の段階です。通常時も再起動直後も15秒台の目標には届いていません。
+[再開の仕様と導入条件](docs/REV0.336_SPECIFICATION_JP.md) · [台帳の参照実装](tools/peos_integrated_resume.py) · [起動と計測](tools/peos_resume_entry.py) · [検証方法](docs/REV0.336_VALIDATION.md)
 
-完全版では、通常の発言を本体・分体共通の `receive` で受け付けます。短い相づちも三役が検討し、生成側が所見を受け取ったか確認します。実行環境を作り直したときは、最初の発言で保存先と会話を照合してから再開します。
+認証と事前設定を済ませたホストで、単独の「PEOS起動」を新規登録または既存会話の復帰に使えます。通常再開では台帳の再取得後、同じ処理の出力を最初に2.8秒待ちます。時間を過ぎても入力を送り直しません。合成試験の結果と、実際の端末での所要時間は区別してください。公開コードを読み込んだだけでは保存先の登録や既存ホストの移行は行われません。
 
-[今回の仕様](docs/REV0.335_SPECIFICATION_JP.md) · [初回登録と復元](docs/FULL_RESTART_JP.md) · [作業先の移動](docs/FULL_PORTABLE_JP.md) · [Library 接続](docs/FULL_LIBRARY_JP.md) · [三役の検討](docs/FULL_MAGI_JP.md)
+完全版では、通常の発言を本体・分体共通の `receive` で受け付けます。短い相づちも三役が検討し、生成側が所見を受け取ったか確認します。
+
+[初回登録と復元](docs/FULL_RESTART_JP.md) · [作業先の移動](docs/FULL_PORTABLE_JP.md) · [Library 接続](docs/FULL_LIBRARY_JP.md) · [三役の検討](docs/FULL_MAGI_JP.md)
 
 PEOSは、判断の軸と会話の規則を五正本で管理する対話設定です。論説調で根拠と見解をつなぎ、独立して考え、必要な異論と自己訂正を保ちます。
 
-**[PEOS_GITHUB_PACKAGE_rev0.335.zip](https://raw.githubusercontent.com/fpb-e/PEOS/97df4721cd48299955910c2ab8c4648ad82ccd92/downloads/PEOS_GITHUB_PACKAGE_rev0.335.zip)**
+**[PEOS_GITHUB_PACKAGE_rev0.336.zip](https://raw.githubusercontent.com/fpb-e/PEOS/21c5ac6f1c21f7379359397436c9d85cd128b130/downloads/PEOS_GITHUB_PACKAGE_rev0.336.zip)**
 
 [配布ZIP置き場・チェックサム](https://github.com/fpb-e/PEOS/blob/main/downloads/README.md) · [インストールマニュアルへ](#インストールマニュアル)
 
 ## バージョンと正本
 
-所有者が正式採用した **現行正本rev0.335**（build PEOS_REV0.335_20261230）です。accepted baselineは **PEOS_GITHUB_PACKAGE_rev0.334.zip**、詳細参照は **rev0.335** です。完全版の機能設定を含みます。[採用記録](admin/REV0.335_OWNER_ACCEPTANCE.json)は所有者の明示指定を記録し、実モデル試験と実接続の実施状況は個別に管理します。
-旧CURRENTで巻き戻さず、rev0.280はbaselineに使いません。直前一世代rev0.334の五正本と採用記録を元バイトで保持します。公開済み配布ZIPの保管は別扱いです。
+所有者が正式採用した **現行正本rev0.336**（build PEOS_REV0.336_20261231）です。accepted baselineは **PEOS_GITHUB_PACKAGE_rev0.335.zip**、詳細参照は **rev0.336** です。完全版の機能設定を含みます。[採用記録](admin/REV0.336_OWNER_ACCEPTANCE.json)は所有者の明示指定を記録し、実モデル試験と実接続の実施状況は個別に管理します。
+旧CURRENTで巻き戻さず、rev0.280はbaselineに使いません。直前一世代rev0.335の五正本と採用記録を元バイトで保持します。公開済み配布ZIPの保管は別扱いです。
 
 所有者の仕様化命令は、[採番・正式採用の方針](docs/SPECIFICATION_RELEASE_POLICY.md)に従い、番号未指定なら次のリビジョンへ進めて正式正本として扱います。明示番号を優先し、同じ処理の再開では重ねて採番しません。
 
 ## 公開範囲
 
-五正本、参照コード、空の復元入口、契約、合成試験を収録します。個人の会話、画像、試験の原題、本人用の復元状態は配布対象から除きます。同梱履歴はhistory/rev0.334の一世代だけです。ZIP内にdownloads/や別のZIPを入れません。
+五正本、参照コード、空の復元入口、契約、合成試験を収録します。個人の会話、画像、試験の原題、本人用の復元状態は配布対象から除きます。同梱履歴はhistory/rev0.335の一世代だけです。ZIP内にdownloads/や別のZIPを入れません。
 
 ## 起動と共通設定
 
@@ -47,18 +49,18 @@ MAGIは **MELCHIOR（合理）・BALTHASAR（倫理）・CASPER（人間）** �
 
 初回から同期・再取得と三役の検討を並行し、生成側の受領までを確認します。利用者の台帳や実サービスへの接続設定は配布物に含まれません。接続状況は導入先で確認してください。
 
-[新規タブと同じ会話の再開](docs/REV0.335_SPECIFICATION_JP.md) · [参照実装](tools/peos_new_tab.py) · [合成試験](tests/test_new_tab.py) · [規則別の変更点](docs/REV0.335_INTEGRATION_REPORT.md)
+[新規タブと同じ会話の再開](docs/REV0.336_SPECIFICATION_JP.md) · [参照実装](tools/peos_new_tab.py) · [合成試験](tests/test_new_tab.py) · [規則別の変更点](docs/REV0.336_INTEGRATION_REPORT.md)
 
 ## 検証
 
 技術者向けの検証コマンドです。通常の導入では実行不要です。
 
 ```bash
-python -B tools/validate_rev0_335.py --json
+python -B tools/validate_rev0_336.py --json
 node --test tests/test_library_mailbox.js
 ```
 
-規則所有、全継承ID、要求対応、起動literal、公開境界、配布構成とチェックサム、時計・同期・関係分離を検証します。[独立した五正本試験の手順](docs/REV0.335_VALIDATION.md)に実モデル試験の条件をまとめています。独立環境でのモデル応答、実hostへの接続、別利用者の同期は未実施です。
+規則所有、全継承ID、要求対応、起動literal、公開境界、配布構成とチェックサム、時計・同期・関係分離を検証します。[独立した五正本試験の手順](docs/REV0.336_VALIDATION.md)に実モデル試験の条件をまとめています。独立環境でのモデル応答、実hostへの接続、別利用者の同期は未実施です。
 
 ## インストールマニュアル
 
@@ -66,13 +68,13 @@ node --test tests/test_library_mailbox.js
 
 ### 1. 配布ZIPを保存する
 
-[PEOS_GITHUB_PACKAGE_rev0.335.zip](https://raw.githubusercontent.com/fpb-e/PEOS/97df4721cd48299955910c2ab8c4648ad82ccd92/downloads/PEOS_GITHUB_PACKAGE_rev0.335.zip) を保存します。利用者が先に展開する必要はありません。
+[PEOS_GITHUB_PACKAGE_rev0.336.zip](https://raw.githubusercontent.com/fpb-e/PEOS/21c5ac6f1c21f7379359397436c9d85cd128b130/downloads/PEOS_GITHUB_PACKAGE_rev0.336.zip) を保存します。利用者が先に展開する必要はありません。
 
-このZIPの現行正本はrev0.335です。導入手順、入口のREINJECT_FIRST.txt、五正本を収録し、五正本は直下のprompt/から選びます。
+このZIPの現行正本はrev0.336です。導入手順、入口のREINJECT_FIRST.txt、五正本を収録し、五正本は直下のprompt/から選びます。
 
 ### 2. ZIPをそのまま添付する
 
-新しい会話又は利用するプロジェクトへ、保存した `PEOS_GITHUB_PACKAGE_rev0.335.zip` を追加します。
+新しい会話又は利用するプロジェクトへ、保存した `PEOS_GITHUB_PACKAGE_rev0.336.zip` を追加します。
 
 添付の完了だけでは、ZIP内の本文を読めたことは確認できません。次の取り込み指示で対象の五正本を選び、本文の読解を確認します。
 

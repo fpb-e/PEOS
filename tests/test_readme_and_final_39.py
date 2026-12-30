@@ -15,7 +15,7 @@ class CurrentDocs(unittest.TestCase):
             with self.subTest(name=doc.name):
                 self.assertNotRegex(doc.read_text(encoding='utf-8'),r'正本指示|上位(?:原本|参照|指定|正本)|fallback_(?:authority|project)')
         text=(root/'README.md').read_text(encoding='utf-8')
-        for token in ('rev0.335','rev0.334','旧CURRENT','rev0.280','インストールマニュアル'):
+        for token in ('rev0.336','rev0.335','旧CURRENT','rev0.280','インストールマニュアル'):
             self.assertIn(token,text)
 
     def test_confirmed_scope_prefix_drift_not_lost(self):
