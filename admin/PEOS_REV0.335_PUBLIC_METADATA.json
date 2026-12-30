@@ -1,12 +1,12 @@
 {
-  "revision": "rev0.334",
-  "target_revision": "rev0.334",
-  "candidate_id": "PEOS_REV0.334_20261230",
+  "revision": "rev0.335",
+  "target_revision": "rev0.335",
+  "candidate_id": "PEOS_REV0.335_20261230",
   "status": "ACCEPTED_BY_OWNER",
   "authority": {
-    "current_canon": "rev0.334",
-    "accepted_baseline": "PEOS_GITHUB_PACKAGE_rev0.333.zip",
-    "detailed_reference": "rev0.334",
+    "current_canon": "rev0.335",
+    "accepted_baseline": "PEOS_GITHUB_PACKAGE_rev0.334.zip",
+    "detailed_reference": "rev0.335",
     "authority_basis": "LATEST_EXPLICIT_FATHER_AUTHORITY",
     "rev0_280": [
       "REJECTED",
@@ -16,26 +16,26 @@
     ]
   },
   "total_rule_count": 444,
-  "source_requirements": 33,
+  "source_requirements": 25,
   "previous_unnumbered_candidate_id": "PEOS_NEXT_SPEC_20261103",
   "live_model_acceptance": "NOT_PERFORMED",
   "release_accepted": true,
   "revision_assignment_basis": "OWNER_STANDING_AND_CURRENT_SPECIFICATION_COMMAND",
-  "acceptance_record": "admin/REV0.334_OWNER_ACCEPTANCE.json",
+  "acceptance_record": "admin/REV0.335_OWNER_ACCEPTANCE.json",
   "release_acceptance_basis": "OWNER_STANDING_INSTRUCTION_AND_CURRENT_SPECIFICATION_COMMAND",
-  "previous_accepted_revision": "rev0.333",
-  "changed_existing_rules": 33,
-  "source_requirement_groups": 33,
+  "previous_accepted_revision": "rev0.334",
+  "changed_existing_rules": 25,
+  "source_requirement_groups": 25,
   "private_package_created": false,
   "github_publication_performed": true,
-  "static_tests": "926_REFERENCE_TESTS_PASS",
-  "package_tests": "926_REFERENCE_TESTS_PASS",
+  "static_tests": "928_REFERENCE_TESTS_PASS",
+  "package_tests": "928_REFERENCE_TESTS_PASS",
   "repository_download_validation": "REPOSITORY_ONLY_NOT_PART_OF_ZIP",
   "github_publication_requested": true,
   "repository_reference_tests": "SEE_PUBLICATION_RECORD",
   "standing_specification_policy": "admin/SPECIFICATION_RELEASE_POLICY.json",
   "revision_policy_reference_tests": "14_REFERENCE_TESTS_PASS",
-  "previous_candidate_id": "PEOS_REV0.333_20261229",
+  "previous_candidate_id": "PEOS_REV0.334_20261230",
   "in_session_examples": 0,
   "independent_blind_assessment": "NOT_EXECUTED",
   "validation_classes": {
@@ -52,5 +52,13 @@
   },
   "delivery_guarantee": "UNVERIFIED_ON_SIMULTANEOUS_ROLLBACK",
   "real_device_rehearsal": "NOT_RUN",
-  "publication_record": "admin/REV0.334_PUBLICATION.json"
+  "checkpoint_optimization": {
+    "scope": "FULL_AUTHENTICATED_HOST",
+    "warm_reuse": "SAME_RECEIVE_VERIFIED_ONLY",
+    "lightweight_pending": "PREBOUND_SEPARATE_TICKET",
+    "integrated_ticket": "EXPERIMENT_ONLY",
+    "completion_notification": "EXPERIMENT_ONLY",
+    "latency_target_met": false
+  },
+  "publication_record": "admin/REV0.335_PUBLICATION.json"
 }

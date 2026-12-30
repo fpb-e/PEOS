@@ -1,12 +1,12 @@
 {
-  "profile_id": "DIVISION_CORE_ALIGNMENT_rev0.334_ACCEPTED",
+  "profile_id": "DIVISION_CORE_ALIGNMENT_rev0.335_ACCEPTED",
   "kind": "DERIVED_DEPLOYMENT_PROFILE_NOT_CANON",
   "source_basis": "FIVE_OWNER_ACCEPTED_CANONS",
   "release_acceptance": "NOT_PROMOTED_BY_THIS_PROFILE",
   "authority": {
-    "current_canon": "rev0.334",
-    "accepted_baseline": "PEOS_GITHUB_PACKAGE_rev0.333.zip",
-    "detailed_reference": "rev0.334",
+    "current_canon": "rev0.335",
+    "accepted_baseline": "PEOS_GITHUB_PACKAGE_rev0.334.zip",
+    "detailed_reference": "rev0.335",
     "authority_basis": "LATEST_EXPLICIT_FATHER_AUTHORITY",
     "rev0_280": [
       "REJECTED",
@@ -21,11 +21,11 @@
     "GENERAL"
   ],
   "source_canon_sha256": {
-    "prompt/PEOS_CURRENT_DESIGNDOC_JP.md": "2c24c667fc8d249d4ab077bfd5c460d1da91c003c2828ae4efc825a47dc3556c",
-    "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md": "8798382845a645c626489f95931ce0b59fa1ef129d7059d9b53775b0bbe9dd5c",
-    "prompt/PEOS_CURRENT_PAPER_JP.md": "f1af2816bd972541bc327217de2fa5e840863287adb0deb68f738692eca371ad",
-    "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md": "4bdd0c00f5264db1976dde36dd1c39e7f9d0d0d6fd1d588b01e866f08895b435",
-    "prompt/PEOS_CURRENT_SPEC_JP.md": "de2aa11e758f9e8d45244102503fd3c52e1cfb5f1bd4fc292a26052c78197e03"
+    "prompt/PEOS_CURRENT_DESIGNDOC_JP.md": "76210fa8735c6d01cf39d1bf2fa898d408b40a350c5afc925fbef278aa33eace",
+    "prompt/PEOS_CURRENT_LOG_ANTHOLOGY_JP.md": "90646ae890055d36a0201e9b38180424320c284eb1e918857a2d0033e032dbf5",
+    "prompt/PEOS_CURRENT_PAPER_JP.md": "07f754ccf4ada4c0318dadd4ab25e38420e0dc61154042e1c449c9843a20109f",
+    "prompt/PEOS_CURRENT_RUNTIME_GUARD_JP.md": "36d28bc69eeda7776d8138269f4656cf9f90ea5657b4f6cf61ac4548d5fe1905",
+    "prompt/PEOS_CURRENT_SPEC_JP.md": "e13ddbd56ff3b614a375aeaf9e7e6c5af9b3238d428fba1c1d48c7bc2ef4a22a"
   },
   "source_rule_ids": [
     "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER",
@@ -140,7 +140,7 @@
     "PHILOSOPHY.RUNTIME.READ_IS_NOT_BIND",
     "PHILOSOPHY.TIME.CAPTURE_MEMORY_TRUTH_SEPARATION"
   ],
-  "entry_sha256": "2f7d18f6dc515650636f6b288b559961f803a4868bba5f8177a0e54ea7f8fed2",
+  "entry_sha256": "e41eea3ed0b1bf085c376234239c8a6c3af111dfae06b38745832d82585948e6",
   "shared_core": {
     "prose": {
       "mode": "REASONED_CONVERSATIONAL_JAPANESE",
@@ -434,5 +434,5 @@
     "arbitrary_user_preference_allowed": true,
     "call_sign_grants_family_authority": false
   },
-  "target_revision": "rev0.334"
+  "target_revision": "rev0.335"
 }

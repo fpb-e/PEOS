@@ -32,8 +32,10 @@ class LibraryCheckpoint:
         info = io.stat()
         _check(info.st_uid == os.geteuid() and stat.S_IMODE(info.st_mode) == 0o700,
                'private Library exchange required')
-        self.io, self.name = io, cache.name
+        self.io, self.cache, self.name = io, cache, cache.name
         self.directory = self.file_id = self.version = None
+        self.ticket = None
+        self.initial_pair = False
         self.failed = False
 
     def _request(self, op, payload=None, phase=None):
@@ -93,11 +95,39 @@ class LibraryCheckpoint:
         _check(type(result.get('bytes')) is int and len(data) == result['bytes']
                and _sha(data) == result.get('sha256') and (payload is None or payload == data),
                'Library checkpoint readback mismatch')
+        ticket = result.get('ticket')
+        if ticket is not None:
+            _check(type(ticket) is dict and set(ticket) == {'file_id','object_id','version','bytes'}
+                   and _identifier(ticket['file_id']) and _identifier(ticket['object_id'])
+                   and type(ticket['version']) is int and 0 <= ticket['version'] < 2**53
+                   and type(ticket['bytes']) is int and 0 < ticket['bytes'] < 4096,
+                   'invalid pending ticket reference')
+        if self.name.endswith('.pending'):
+            _check(ticket and ticket['file_id'] == fid and ticket['version'] == version
+                   and ticket['bytes'] == len(data), 'different pending ticket')
+        elif op == 'fetch':
+            self.initial_pair = result.get('initial_pair') is True
+            _check(ticket is None or ticket['file_id'] != fid, 'overlapping checkpoint and ticket')
+        else:
+            _check(ticket == self.ticket, 'ticket changed during checkpoint update')
+        self.ticket = ticket
         self.directory, self.file_id, self.version = directory, fid, version
         return data
 
     def fetch(self):
         return self._request('fetch')
+
+    def reserve(self, payload):
+        """Update only the bound intent. An uncertain ACK invalidates this lease."""
+        _check(not self.failed and self.ticket and len(payload) < 4096,
+               'invalid pending ticket write')
+        self.failed = True
+        provider = LibraryCheckpoint(self.io, self.cache.with_suffix('.pending'))
+        provider.directory = self.directory
+        provider.file_id = self.ticket['file_id']
+        provider.version = self.ticket['version']
+        provider._request('replace', payload, 'PENDING')
+        self.ticket = provider.ticket
 
     def save(self, payload, phase):
         _check(not self.failed and self.directory and (self.file_id is None) == (phase == 'READY'),
