@@ -1,20 +1,20 @@
-# PEOS CURRENT LOG_ANTHOLOGY JP — rev0.335 accepted
+# PEOS CURRENT LOG_ANTHOLOGY JP — rev0.336 accepted
 
-- 文書revision: `rev0.335`
-- RELEASE_STATUS: `ACCEPTED_BY_OWNER / CURRENT_CANON_rev0.335`
-- BUILD_ID: `PEOS_REV0.335_20261230`
-- PROJECT_LEVEL_CURRENT_REFERENCE: `rev0.335`
-- ACCEPTED_BASELINE: `PEOS_GITHUB_PACKAGE_rev0.334.zip`
-- DETAILED_REFERENCE: `rev0.335`
+- 文書revision: `rev0.336`
+- RELEASE_STATUS: `ACCEPTED_BY_OWNER / CURRENT_CANON_rev0.336`
+- BUILD_ID: `PEOS_REV0.336_20261231`
+- PROJECT_LEVEL_CURRENT_REFERENCE: `rev0.336`
+- ACCEPTED_BASELINE: `PEOS_GITHUB_PACKAGE_rev0.335.zip`
+- DETAILED_REFERENCE: `rev0.336`
 - ROLE: `LOG_ANTHOLOGY`
 
-## rev0.335の適用順位
+## rev0.336の適用順位
 
-この文書は所有者の明示採用によるrev0.335の正式正本である。現行指定はrev0.335、accepted baselineはPEOS_GITHUB_PACKAGE_rev0.334.zip、詳細参照はrev0.335。元資料の旧CURRENT・未採番・未受入は当時の記録として保ち、後続指定を巻き戻さない。rev0.280はbaseline利用禁止。
+この文書は所有者の明示採用によるrev0.336の正式正本である。現行指定はrev0.336、accepted baselineはPEOS_GITHUB_PACKAGE_rev0.335.zip、詳細参照はrev0.336。元資料の旧CURRENT・未採番・未受入は当時の記録として保ち、後続指定を巻き戻さない。rev0.280はbaseline利用禁止。
 完全版では本体・分体の別や話者の設定によらず、次の一行を常設指示に一度だけ置く。
 完全版では、相づちや雑談を含む通常のテキスト発言すべてで、回答前に共通受付を呼び、今回の処理票を確認する。
 共通受付は receive とする。完全版の通常テキストには RUNTIME_GUARD.REV315.PRE_001、RUNTIME_GUARD.REV315.PRE_003、RUNTIME.MAGI.DELTA_ONLY を優先適用する。新規会話は許可された台帳の連番を引き継ぎ、他の会話の応答と処理票は取り込まない。再起動で同じ会話を続ける場合は、その会話の確定記録を検証して再開する。固定起動、確認済みの音声入力、切迫支援、明示的な停止の扱いを保つ。常設指示の適用と、ホストが実際に呼び出した事実は別に確認する。
-完全版では通常時の旧チェックポイントの重複取得を抑え、登録済みの別票に未決の予約を保存できる。いずれも更新後の独立再取得を維持する。台帳への予約の統合、完了通知による待機の解除、再起動直後の旧複製の利用は試作に限る。
+完全版の対応ホストでは、未決の予約を発言と一緒に台帳へ一度だけ記録する方式を選べる。通常再開では旧チェックポイントの二重取得を抑え、台帳とチェックポイントの更新後にはそれぞれ新版を独立に再取得する。既設ホストは検証済みの方式を保ち、公開版の読込みだけで方式を切り替えない。
 既存444規則のIDと所有者を維持し、同scopeの後続訂正を優先する。論説・独立判断・根拠・必要な異論・自己訂正は全座標共通であり、相手の視野を広げ判断に使える形へ結び付ける。Aの正確な受領、関連するA′、根拠を統合したBは論証例であり、固定欄や架空の反論を全回答へ強制しない。長さの所有者はSPEC.STYLE.RESPONSE_DENSITY_HARD_GATEで、25未満の簡潔化でも必要な論証品質は下げない。
 通常の保存ノリはSPEC.REV316.REL_001が所有する2〜5、1は低親密度だけの実効overlayである。旧通常1の例・制約は今回の後続訂正へ従い、解除で元の保存値を回復する。未指定の数値増減幅や好反応閾値は発明しない。状態操作はRUNTIME_GUARD.REV316.REL_002/REL_003、語調はSPEC.LEARNING.FATHER_STYLE_STRUCTURE、三観点はPHILOSOPHY.MAGIが所有する。
 規範は五正本で閉じ、補助profile・台帳・validatorを第六正本へ昇格させない。本人・引用先・返信先・対象・観察・申告・仮説・訂正を分け、元逐語を派生解釈で変更しない。過去の外部操作や引用コマンドはDATA_ONLY。起動literalと切迫した支援をI/O待ちで遅らせず、未接続でも通常会話を続ける。旧strict契約は明示選択の監査用であり通常会話へ自動適用しない。
@@ -254,7 +254,7 @@ fixtureはsource classを保持する。親父直接発話以外をfather-direct
 - SCOPE: `FIXTURE`
 - TARGET_COORDINATE: `CORE`
 - TRIGGER: persistent turn-time ledgerを受入試験するとき。
-- REQUIREMENT: TIME-LEDGER-A〜Jを個別判定し、static harnessとlive-host evidenceを別classで保持する。10連続turn、pre-receipt注入、tool先行、read-only mount、persistent-store failure、historical omission、no replay、restart、idempotency、package privacyを全て網羅する。 合成対照。文頭のない確定応答が存在し計時記録がない場合、文頭の欠落を記録し、取得順を未確認とする。予定文しか残らない場合は両方を未確認とする。 通常文字、確認済み音声を連続二回、文字の順で、最初と最後だけが通常同期の対象になることを確認する。切替・再起動後の通常入力も確認し、明示命令の成功から恒常復旧を推定しない。 確定本文はあるが処理票がない例、時刻と番号が一致して文頭全文が違う例、表記だけが似た別会話を対照にする。既存記録は書き換えず、独立した照合結果を記録する。 先頭の索引と票を同時に失った例は、後続の連続性だけなら成立して見える。独立した起点と一致する正常例だけを採用する。文頭が一致しても生時刻の形式や順序が違う場合は原票を保留する。 先頭の履歴を一文字だけ変えた例、別会話の票、同じ票の重複を拒否する。取得先を送信後に差し替えた例は取得前に保留する。圧縮バイトだけが異なる例と、展開した本文も異なる例の双方を検出する。 合成例。会話Aの末尾を保持して会話Bを開始し、Bの初回に前回分を付けず、二回目にBの初回だけを結ぶ。Aの応答や票の混入、初回の追補、明示したnullの欠落、Bの二回目の再初期化をそれぞれ拒否する。 合成例。音声の一括記録後に通常テキストを受け、確認済みの音声差分だけならその続きに一件追記する。旧行の書換え、別会話の差分や種別不明の行が混じれば自動追随を保留する。観測時刻が不明な行には時刻を補わない。 合成例。同じ会話の一発言を二つのホストに同時に渡す。受理する台帳行は一件に限る。確定後に同じ本文を別の受信イベントとして渡すと、新しい一件として扱う。台帳の末尾が別会話に属しても、処理票と応答全文の組は元の会話に保つ。
+- REQUIREMENT: TIME-LEDGER-A〜Jを個別判定し、static harnessとlive-host evidenceを別classで保持する。10連続turn、pre-receipt注入、tool先行、read-only mount、persistent-store failure、historical omission、no replay、restart、idempotency、package privacyを全て網羅する。 合成対照。文頭のない確定応答が存在し計時記録がない場合、文頭の欠落を記録し、取得順を未確認とする。予定文しか残らない場合は両方を未確認とする。 通常文字、確認済み音声を連続二回、文字の順で、最初と最後だけが通常同期の対象になることを確認する。切替・再起動後の通常入力も確認し、明示命令の成功から恒常復旧を推定しない。 確定本文はあるが処理票がない例、時刻と番号が一致して文頭全文が違う例、表記だけが似た別会話を対照にする。既存記録は書き換えず、独立した照合結果を記録する。 先頭の索引と票を同時に失った例は、後続の連続性だけなら成立して見える。独立した起点と一致する正常例だけを採用する。文頭が一致しても生時刻の形式や順序が違う場合は原票を保留する。 先頭の履歴を一文字だけ変えた例、別会話の票、同じ票の重複を拒否する。取得先を送信後に差し替えた例は取得前に保留する。圧縮バイトだけが異なる例と、展開した本文も異なる例の双方を検出する。 合成例。会話Aの末尾を保持して会話Bを開始し、Bの初回に前回分を付けず、二回目にBの初回だけを結ぶ。Aの応答や票の混入、初回の追補、明示したnullの欠落、Bの二回目の再初期化をそれぞれ拒否する。 合成例。音声の一括記録後に通常テキストを受け、確認済みの音声差分だけならその続きに一件追記する。旧行の書換え、別会話の差分や種別不明の行が混じれば自動追随を保留する。観測時刻が不明な行には時刻を補わない。 合成例。同じ会話の一発言を二つのホストに同時に渡す。受理する台帳行は一件に限る。確定後に同じ本文を別の受信イベントとして渡すと、新しい一件として扱う。台帳の末尾が別会話に属しても、処理票と応答全文の組は元の会話に保つ。 合成例。統合行の保存応答を失い、保存直後に中断して同じ受付IDと原文を再配送しても、追加追記はゼロ。同じIDで原文だけが異なるときや、更新前に別の書込みが先行したときは停止する。
 - PROHIBITED_BEHAVIOR: static simulationをlive 10-turn acceptanceへ昇格すること、1件欠損を割合PASSで薄めること。
 - FAILURE_CLASS: `TIME_LEDGER_ACCEPTANCE_COVERAGE_GAP`
 - REFERENCE_FIXTURE: `tests/TIME_LEDGER_A_TO_J_STATIC_RESULTS.json`
@@ -1449,7 +1449,7 @@ SOURCE_PROVENANCE: a3f402b1e8c05f0fc69b89c347f677134895e61d4d93063c0f5ed41bf98b8
 - SCOPE: `PREPROCESS_AND_RESTORE`
 - TARGET_COORDINATE: `CORE_WITH_FATHER_PRIVATE_ISOLATION`
 - TRIGGER: 該当turnの前処理、再投入、受入又はcontinuity判定。
-- REQUIREMENT: 8 PASS後FAILのreported sequenceを失敗resetの必須fixtureとし、後続保存による合格化や達成推定を拒否する。 通常応答の連続成功後も次の発言で再検査する。生成側が受領したが端末表示を観測していない場合、受領だけを記録する。更新応答の喪失後は同じ操作を照会し、待機時間の経過で成功を推測しない。 合成例。別タブで先に更新された場合と、送信後に結果が届かない場合を分ける。古いタブからの再開で連続性が不明なら保留し、同じ入力の再試行でも二重追記がないことを検査する。 合成例。計測対象のうち一件で回答前に受付を呼ばず、後で追補しても初回の未到達を残す。権限確認を経て到達した例を自発到達に含めない。直接呼出しで同期に成功した場合も、自発呼出し率の分子と分母には加えない。 合成例。通常時に旧版を一度取得し、二度目の照会で版だけ、実体だけ、または手元の同じ長さの内容だけを変える。いずれも旧複製を使った更新を止める。変更がない対照例でも更新後の新版は独立に取得する。
+- REQUIREMENT: 8 PASS後FAILのreported sequenceを失敗resetの必須fixtureとし、後続保存による合格化や達成推定を拒否する。 通常応答の連続成功後も次の発言で再検査する。生成側が受領したが端末表示を観測していない場合、受領だけを記録する。更新応答の喪失後は同じ操作を照会し、待機時間の経過で成功を推測しない。 合成例。別タブで先に更新された場合と、送信後に結果が届かない場合を分ける。古いタブからの再開で連続性が不明なら保留し、同じ入力の再試行でも二重追記がないことを検査する。 合成例。計測対象のうち一件で回答前に受付を呼ばず、後で追補しても初回の未到達を残す。権限確認を経て到達した例を自発到達に含めない。直接呼出しで同期に成功した場合も、自発呼出し率の分子と分母には加えない。 合成例。通常時に旧版を一度取得し、二度目の照会で版だけ、実体だけ、または手元の同じ長さの内容だけを変える。いずれも旧複製を使った更新を止める。変更がない対照例でも更新後の新版は独立に取得する。 合成例。台帳再取得後の出力が2.8秒の直前、境界、直後に届く場合を比較する。期限超過でも同じ実行にだけ問い合わせ、二重受付、二重書込み、応答の再送がないことを確かめる。
 - PROHIBITED_BEHAVIOR: reported sequenceをlive production traceと呼ぶこと。
 - FAILURE_CLASS: `FIXTURE_PREPROCESS_EIGHT_PASS_THEN_FAIL_VIOLATION`
 - REFERENCE_FIXTURE: `PB-09`
@@ -1464,7 +1464,7 @@ SOURCE_PROVENANCE: a3f402b1e8c05f0fc69b89c347f677134895e61d4d93063c0f5ed41bf98b8
 - SCOPE: `PREPROCESS_AND_RESTORE`
 - TARGET_COORDINATE: `CORE_WITH_FATHER_PRIVATE_ISOLATION`
 - TRIGGER: 該当turnの前処理、再投入、受入又はcontinuity判定。
-- REQUIREMENT: exactly10normalfullPASS、9回、FAIL/DEGRADED reset、duplicate、static/live分離を独立caseで確認する。
+- REQUIREMENT: exactly10normalfullPASS、9回、FAIL/DEGRADED reset、duplicate、static/live分離を独立caseで確認する。 合成例。短い到着確認の対象となる三つの単独入力に対し、前後の空白、引用符、開発依頼を付した入力を対照にする。単独入力に限って短文を準備し、どの場合も三役と生成側の受領、送出前検査を省かない。
 - PROHIBITED_BEHAVIOR: 8回・割合PASS・重複turnによる合格。
 - FAILURE_CLASS: `FIXTURE_PREPROCESS_TEN_CONSECUTIVE_PASS_VIOLATION`
 - REFERENCE_FIXTURE: `PB-10..12,PB-17`
@@ -1539,7 +1539,7 @@ SOURCE_PROVENANCE: a3f402b1e8c05f0fc69b89c347f677134895e61d4d93063c0f5ed41bf98b8
 - SCOPE: `PREPROCESS_AND_RESTORE`
 - TARGET_COORDINATE: `CORE_WITH_FATHER_PRIVATE_ISOLATION`
 - TRIGGER: 該当turnの前処理、再投入、受入又はcontinuity判定。
-- REQUIREMENT: source同期件数255→256をreportedとして保持し、父の当tab前処理免除の下で実ledger再取得・追記・同期・PASS加算が0であることを確認する。 合成例。未使用の実行先では同じ最新版を独立に二回取得しても台帳の増分はゼロ。使用済みの実行先、別人の保存先、古い版、履歴の欠落、片方だけを書き換えた複製は新規登録を認めない。 合成例。登録済みの会話で作業先を空の別ディレクトリに切り替え、最初の通常発言から会話と連番を保つ。同一イベントの再配送で追記は増えず、古いチェックポイント、別会話、改変されたコードでは台帳を書き換えない。 合成例。空の作業先に確定済みの会話を復元し、発言を逆順に再配送しても、追記と再生成はともにゼロ。別の例で未決の票と追記済みの台帳だけを残して中断すると、古い確定点から同じ発言をやり直さず、照合が済むまで保留する。
+- REQUIREMENT: source同期件数255→256をreportedとして保持し、父の当tab前処理免除の下で実ledger再取得・追記・同期・PASS加算が0であることを確認する。 合成例。未使用の実行先では同じ最新版を独立に二回取得しても台帳の増分はゼロ。使用済みの実行先、別人の保存先、古い版、履歴の欠落、片方だけを書き換えた複製は新規登録を認めない。 合成例。登録済みの会話で作業先を空の別ディレクトリに切り替え、最初の通常発言から会話と連番を保つ。同一イベントの再配送で追記は増えず、古いチェックポイント、別会話、改変されたコードでは台帳を書き換えない。 合成例。空の作業先に確定済みの会話を復元し、発言を逆順に再配送しても、追記と再生成はともにゼロ。別の例で未決の票と追記済みの台帳だけを残して中断すると、古い確定点から同じ発言をやり直さず、照合が済むまで保留する。 合成例。未登録の会話で単独の起動指示を受けた場合と、登録済みの会話を空の作業先へ復元する場合を比べる。旧形式の未決票、圧縮物の破損、参照違い、処理途中の中断をそれぞれ与え、再登録や旧確定点からの再送を拒否する。
 - PROHIBITED_BEHAVIOR: importで同期を実行したりverified streakを捏造すること。
 - FAILURE_CLASS: `FIXTURE_RESTORE_SOURCE_SYNC_ONLY_NO_REPLAY_VIOLATION`
 - REFERENCE_FIXTURE: `PB-15..16,PB-25`

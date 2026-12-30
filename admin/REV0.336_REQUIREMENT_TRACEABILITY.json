@@ -1,0 +1,787 @@
+{
+  "build_id": "PEOS_REV0.336_20261231",
+  "target_revision": "rev0.336",
+  "requirement_count": 31,
+  "requirements": [
+    {
+      "id": "REV336-01",
+      "group": "R01",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "通常再開、空の作業先への復元、移行直後、再配送について、実運用と再現試験を分ける。環境起動待ち、復元だけの所要時間、準備開始からの全体時間を混同しない。比較対象と試験条件を残し、廃止した処理の待ちを新方式に足さない。",
+      "active_requirement_sha256": "7d7ee43a2ca370e909168269274da7c751cbe1909cfc5f532c8f906b6167f575"
+    },
+    {
+      "id": "REV336-02",
+      "group": "R02",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "独立した準備と版照会は並行し、受付のために三役の起動完了を待たない。処理の出力は実行ごとに識別する。準備通知の到着や出力待ちの満了だけでは段階を進めず、同じ実行の結果を確認する。",
+      "active_requirement_sha256": "0aa073c4ebfccfa1ba0cb4a858b8508bfca63f798d474407bf3bfa390088f479"
+    },
+    {
+      "id": "REV336-03",
+      "group": "R03",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.PREPROCESS.VERSION_PINNED_TRANSACTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "統合方式のチェックポイントでは台帳本体を単一のgzipに集約する。展開後の長さと全バイト、各参照の照合値、対象の会話と発言、元の予約、基点の版を検査する。旧形式は形式を識別して検証し、既存の確定記録を書き換えない。",
+      "active_requirement_sha256": "0480c47bfc27059ee61d5b5e3ae2af6f68d338b23385ab541c6f5f65d25dadaa"
+    },
+    {
+      "id": "REV336-04",
+      "group": "R04",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.RUNTIME.BINDING_STATE_MACHINE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "新規登録と復帰で保存方式を取り違えない。統合方式に移るときは直前の確定記録と台帳を照合し、旧方式に未決の操作があれば先にその結果を照会する。別票の欠落から方式を推定しない。",
+      "active_requirement_sha256": "cae6774c6bd360aa6fc00badb256686dd9a524529e483c8970a9b6551d2f815a"
+    },
+    {
+      "id": "REV336-05",
+      "group": "R05",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.TIME.COVERAGE_AUDITOR",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "通常再開の統合方式で直接呼出しが8回となる例では、一覧照会4回、台帳とチェックポイントの保存各1回、独立再取得各1回を区別する。復帰時の追加取得、再照会、開発用の通信は別集計し、実数と合計を併記する。例の回数を合否基準や実測の代用にしない。",
+      "active_requirement_sha256": "7216590765a854a9611b28b9bbb121e4129bd6491d1e6c2a29dcd024e00ebd05"
+    },
+    {
+      "id": "REV336-06",
+      "group": "R06",
+      "owner": "DESIGNDOC",
+      "rule_id": "DESIGN.TIME.VERSIONED_APPEND_IDEMPOTENCY_MODEL",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "統合方式では会話、受付ID、依頼原文との対応、基点の版、次の連番を一つの予約に結び、台帳の版を条件に一度だけ追記する。確定済みの入力を再配送されても応答を再送しない。",
+      "active_requirement_sha256": "1ae43c27b708c86cd415ed4b2f979b9fe41df88302366d209b646914521be6df"
+    },
+    {
+      "id": "REV336-07",
+      "group": "R07",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.PREPROCESS.EIGHT_PASS_THEN_FAIL",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "合成例。台帳再取得後の出力が2.8秒の直前、境界、直後に届く場合を比較する。期限超過でも同じ実行にだけ問い合わせ、二重受付、二重書込み、応答の再送がないことを確かめる。",
+      "active_requirement_sha256": "fc4ed5922c7fa7ea0e3f67d2b1ce29b8234256f2ff8c3f9645ec9f75ed66ecc5"
+    },
+    {
+      "id": "REV336-08",
+      "group": "R08",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.PREPROCESS.TEN_CONSECUTIVE_PASS",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "合成例。短い到着確認の対象となる三つの単独入力に対し、前後の空白、引用符、開発依頼を付した入力を対照にする。単独入力に限って短文を準備し、どの場合も三役と生成側の受領、送出前検査を省かない。",
+      "active_requirement_sha256": "95a3aa30b1f67e07543d49a01554cb956703fd315ca2136d0b797ea055df42dd"
+    },
+    {
+      "id": "REV336-09",
+      "group": "R09",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.RESTORE.SOURCE_SYNC_ONLY_NO_REPLAY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "合成例。未登録の会話で単独の起動指示を受けた場合と、登録済みの会話を空の作業先へ復元する場合を比べる。旧形式の未決票、圧縮物の破損、参照違い、処理途中の中断をそれぞれ与え、再登録や旧確定点からの再送を拒否する。",
+      "active_requirement_sha256": "d286d6493425690e0a8980dc14be5621590b8654a83d31daee11b30da4c6f320"
+    },
+    {
+      "id": "REV336-10",
+      "group": "R10",
+      "owner": "LOG_ANTHOLOGY",
+      "rule_id": "FIXTURE.TIME.LEDGER_A_TO_J",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "合成例。統合行の保存応答を失い、保存直後に中断して同じ受付IDと原文を再配送しても、追加追記はゼロ。同じIDで原文だけが異なるときや、更新前に別の書込みが先行したときは停止する。",
+      "active_requirement_sha256": "73711e98ebd7cff19f53472bf7ac8b78082991f68e3e77b351af9f3cde7e209a"
+    },
+    {
+      "id": "REV336-11",
+      "group": "R11",
+      "owner": "PAPER",
+      "rule_id": "PHILOSOPHY.PREPROCESS.NEAR_PASS_IS_FAIL",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "短くなった工程と、利用者が結果を受け取るまでの時間を区別する。部分的な短縮、単発の計測、模擬環境の結果から通常時の改善や端末への到達を断定しない。",
+      "active_requirement_sha256": "02bcc699a7f06c2121c215461eb2ecfabdd9bcc386757e9b5cf6f16b81aed888"
+    },
+    {
+      "id": "REV336-12",
+      "group": "R12",
+      "owner": "PAPER",
+      "rule_id": "PHILOSOPHY.RUNTIME.READ_IS_NOT_BIND",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "台帳への予約の統合は対応するホストが選択できる。公開版の規則や合成試験だけでは、既設ホストの選択や移行は成立しない。完了通知だけによる待機解除や再起動直後の旧複製利用は試作の範囲に留める。",
+      "active_requirement_sha256": "33333988cbd3f317585ff0cc6cacd9a5afd10bb5083cda243bbc8c0f24708930"
+    },
+    {
+      "id": "REV336-13",
+      "group": "R13",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.BINDING.POSITIVE_EVIDENCE_BOOT_GATE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "登録機能を有効にした完全版では、本人と会話を認証し五正本を適用した上で、本人による現在の単独テキスト「PEOS起動」を未登録タブの登録と同期再開の指定として扱う。既存会話は再登録しない。引用、複合依頼、音声の記録依頼から登録を始めない。固定起動文を待たせず、起動自体では通常の台帳追記を行わない。",
+      "active_requirement_sha256": "052db0c5223cffbfa3ca62a1ba1381832d69f9e59f072a51c32fd4d746b4e496"
+    },
+    {
+      "id": "REV336-14",
+      "group": "R14",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.LOG.HISTORICAL_TIME_FIELD_OMISSION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "音声の通話開始分と字幕の相対時刻から秒単位の受付実測を作らない。通常テキストの受付観測と、前処理後に本文へ表示する時刻を別に保存する。",
+      "active_requirement_sha256": "1a697a169f0919fb3f96dcbb09a3b10a63f00c82a6a3449093998d7c66e1f25e"
+    },
+    {
+      "id": "REV336-15",
+      "group": "R15",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.LOG.SOURCE_GAP_NO_SUMMARY_SUBSTITUTION",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "送出記録だけで可視の最終応答を補完しない。同じ会話の後続資料に原文があり、処理票、台帳番号、発言ID、受付ID、送出用原文との対応を確認したときだけ追補する。原資料を維持し、追補前後の件数と差分を残す。",
+      "active_requirement_sha256": "37f6d132d40d5795c1ad4547317d5c52576e7b76d68293bd5468261459136795"
+    },
+    {
+      "id": "REV336-16",
+      "group": "R16",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.MAGI.DELTA_ONLY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "台帳保存と並行して下書きを用意しても、下書きだけで合議の所見や受領を代替しない。合流時に依頼や前提が変われば下書きを破棄し、現在の入力に対する三役の所見と生成側の受領を確認する。",
+      "active_requirement_sha256": "ed06f5384a7727b52d34fcb8a931d83124844f639a7b8a21acdda851c0ccc4cd"
+    },
+    {
+      "id": "REV336-17",
+      "group": "R17",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.PREPROCESS.ENTRY_ATOMIC_CAPTURE_COMMIT",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "再起動後は検証済みの入口を一度呼び、ホストの取得、版とハッシュの検査、展開、共通受付までを同じ呼出しで進める。独立した準備だけを並行し、未検証のコードを実行しない。中断した発言には元の受付IDと原文を使い、旧入口と新入口に重ねて渡さない。",
+      "active_requirement_sha256": "122844d3efe90f5fdc86c3c718c853683a865fd188021e546ec8d6ef77c14fc4"
+    },
+    {
+      "id": "REV336-18",
+      "group": "R18",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.PREPROCESS.NEW_FILE_ID_READBACK",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "統合方式でも台帳とチェックポイントは各保存後に独立して再取得する。チェックポイント内のgzip本体は展開上限、CRC、終端、余剰データを検査し、圧縮物と展開した内容の双方を全バイト照合する。参照先、長さ、照合値、原文、連番、予約のいずれかが一致しなければ確定しない。",
+      "active_requirement_sha256": "51c915d43a6390e025d7ced01adc8f5903031a45216e2486c919c006b5b656d4"
+    },
+    {
+      "id": "REV336-19",
+      "group": "R19",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.PREPROCESS.PRE_FINAL_BARRIER",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "到着確認の短文を先に用意できるのは、通常の単独入力が「とりあえず入力」「時間計測用入力」「確認用」のいずれかに完全一致する場合に限る。引用、割込み、追加指示、開発依頼、既存の下書きがある場合は対象外。短文も台帳照合、三役の合議、生成側受領、前処理末尾の採時、独立した送出前検査を経て確定する。",
+      "active_requirement_sha256": "fe517e97fe7d4cd7e007553e76f1a75830bf60e953c59faa782e389a00554668"
+    },
+    {
+      "id": "REV336-20",
+      "group": "R20",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.TIME.LEDGER_IDEMPOTENT_VERSIONED_APPEND",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "統合方式の通常再開では、同一会話の予約を今回の発言とともに台帳行に含め、保存直前の版を照合して一度だけ条件付きで更新する。別票へ重ねて保存しない。保存応答の喪失や直後の中断では、元の処理を照会し、保存先と版、受付ID、依頼原文、連番、予約、確定点の一致を検査する。結果不明なら保留し、確定済みなら追記、再生成、再送をしない。",
+      "active_requirement_sha256": "b84246e99bcfc011afb44f5f47475810b055548b6825c0c1379ccd234078b38d"
+    },
+    {
+      "id": "REV336-21",
+      "group": "R21",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME.TIME.PER_TURN_REARM",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "準備開始、共通受付、三役の合議開始、台帳の保存と独立再取得、所見の採用、生成側受領、外側での取得、本文提出、チェックポイントの保存・再取得・照合完了について、観測時刻と同じ単調時計での差を保存する。並行区間は和集合を取り、端末表示は観測できた場合だけ記録する。",
+      "active_requirement_sha256": "a250786b899a23f8c3f9c22964cdd309b50f5706a9813a81ce4c18c66296dc78"
+    },
+    {
+      "id": "REV336-22",
+      "group": "R22",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME_GUARD.REV315.PRE_001",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "統合方式の通常再開では、台帳再取得後の最初の出力待ちを2.8秒とし、早く届けば直ちに処理する。期限を過ぎたら同じ実行の出力だけを再照会する。受付、入力、書込み、確定済み応答を送り直さない。実行を特定できなければ保留する。",
+      "active_requirement_sha256": "624163ff08f3ad945752c39e946a56e870738d4d3da62c4c25a8e8f2f101fa22"
+    },
+    {
+      "id": "REV336-23",
+      "group": "R23",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME_GUARD.REV315.PRE_003",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "通常再開の統合方式では、登録済みの会話と保存先を照合し、前回確定点に対応する台帳の履歴とその後の差分を検証する。未決の行と旧形式の別票の扱いを分ける。旧形式からの移行時は対応する確定点を検証し、未決のまま切り替えない。",
+      "active_requirement_sha256": "effe988bfbba001292f0586a18bf1466f9d1ae359dcd12495c2fdc071a0c0009"
+    },
+    {
+      "id": "REV336-24",
+      "group": "R24",
+      "owner": "RUNTIME_GUARD",
+      "rule_id": "RUNTIME_GUARD.REV315.PUB_001",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "公開版での統合方式は選択条件、参照実装、合成試験を示す。個別ホストの登録内容や保管物を持ち込まず、利用先での導入や自動実行を宣言しない。",
+      "active_requirement_sha256": "62a15a310ad72b4500f551c93029ccbc0a19d7f8c8bebbf6c5ad91888b1317c2"
+    },
+    {
+      "id": "REV336-25",
+      "group": "R25",
+      "owner": "SPEC",
+      "rule_id": "SPEC.AUTHORITY.PRECEDENCE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "現行正本と詳細参照を rev0.336、承認済みの基準版を rev0.335 とする。",
+      "active_requirement_sha256": "109a9daa4ec8d38a53ccd7f858372cf107a11459361d21baca1a6d2e3ed7501c"
+    },
+    {
+      "id": "REV336-26",
+      "group": "R26",
+      "owner": "SPEC",
+      "rule_id": "SPEC.DEGRADATION.RESTART_FAIL_CLOSED",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "復帰時に同じ受付IDで原文が異なる場合、保存版が競合する場合、必須の参照が欠けた場合は停止する。旧形式の保留票や確定記録は当時の版で照合し、現行の資料で欠落を補わない。",
+      "active_requirement_sha256": "4d9f66a183a93d18092f20666c8512d87d9f8854ae9af37fc0696b3fd0090f55"
+    },
+    {
+      "id": "REV336-27",
+      "group": "R27",
+      "owner": "SPEC",
+      "rule_id": "SPEC.RELEASE.RC_NOT_OPERATIVE",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "所有者の仕様化命令と継続指示に基づき rev0.336 を正式採用する。ホストへの導入、公開、マージは別に確認する。",
+      "active_requirement_sha256": "5f72b3b3dcccede568afd8c6d06cbb367cff37c599ac44c30409bccb7798e98a"
+    },
+    {
+      "id": "REV336-28",
+      "group": "R28",
+      "owner": "SPEC",
+      "rule_id": "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "直前の正式正本 rev0.335 から rev0.336 へ一度だけ進め、再開や再試行で重ねて採番しない。",
+      "active_requirement_sha256": "1a22a6393f559f466623fba7a579bb65a4b1f3f61d14cf87195e71653188869f"
+    },
+    {
+      "id": "REV336-29",
+      "group": "R29",
+      "owner": "SPEC",
+      "rule_id": "SPEC.TIME.LEDGER_COVERAGE_TYPED_AUDIT",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "共通受付より前の準備開始から生成側の内部受領までを計測し、共通受付からの区間も残す。旧版の取得、版照会、保存、独立再取得、結果検知を分け、重なる待ちは一度だけ計上する。外側での結果取得、本文提出、確定点の最終照合、端末表示は別の時点として扱う。",
+      "active_requirement_sha256": "469e8730e7186c382d5142e0b374a41ad95b2bb731b12eda865c02b1f60bbcd6"
+    },
+    {
+      "id": "REV336-30",
+      "group": "R30",
+      "owner": "SPEC",
+      "rule_id": "SPEC.TIME.PERSISTENT_TURN_LEDGER_CONTRACT",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "台帳統合を明示的に選択し、条件付き更新と独立再取得を使えるホストでは、未決の予約と発言を台帳の同じ一行に記録する。通常再開で従来の別票は更新しない。予約を含む行だけでは応答の確定を示さない。",
+      "active_requirement_sha256": "7146b8498e8a5d4485740380b1756be2fbfd23af351433f00498180711917be7"
+    },
+    {
+      "id": "REV336-31",
+      "group": "R31",
+      "owner": "SPEC",
+      "rule_id": "SPEC.TIME.PER_TURN_TRANSACTION_ATOMICITY",
+      "disposition": "CLARIFY_EXISTING_RULE",
+      "source_class": "GENERALIZED_OWNER_SPECIFIED_REQUIREMENT",
+      "requirement_summary": "統合方式の一回の条件付き更新は台帳行とその予約に及ぶ。応答を検査して会話別チェックポイントを確定する操作は別に行う。両者の間で中断しても、保存済みの行を再追記しない。",
+      "active_requirement_sha256": "24e36344afb2a415024f6684506bb7b13e5e5f272c31ecb503759de71315fa9b"
+    }
+  ],
+  "source_requirement_group_count": 31,
+  "source_requirement_groups": [
+    {
+      "id": "R01",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "通常再開、空の作業先への復元、移行直後、再配送について、実運用と再現試験を分ける。環境起動待ち、復元だけの所要時間、準備開始からの全体時間を混同しない。比較対象と試験条件を残し、廃止した処理の待ちを新方式に足さない。",
+      "existing_rule_ids": [
+        "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.ACCEPTANCE.LIVE_EVIDENCE_LEDGER",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R02",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "独立した準備と版照会は並行し、受付のために三役の起動完了を待たない。処理の出力は実行ごとに識別する。準備通知の到着や出力待ちの満了だけでは段階を進めず、同じ実行の結果を確認する。",
+      "existing_rule_ids": [
+        "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.PREPROCESS.EXTERNAL_ORCHESTRATOR_BOUNDARY",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R03",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "統合方式のチェックポイントでは台帳本体を単一のgzipに集約する。展開後の長さと全バイト、各参照の照合値、対象の会話と発言、元の予約、基点の版を検査する。旧形式は形式を識別して検証し、既存の確定記録を書き換えない。",
+      "existing_rule_ids": [
+        "DESIGN.PREPROCESS.VERSION_PINNED_TRANSACTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.PREPROCESS.VERSION_PINNED_TRANSACTION",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R04",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "新規登録と復帰で保存方式を取り違えない。統合方式に移るときは直前の確定記録と台帳を照合し、旧方式に未決の操作があれば先にその結果を照会する。別票の欠落から方式を推定しない。",
+      "existing_rule_ids": [
+        "DESIGN.RUNTIME.BINDING_STATE_MACHINE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.RUNTIME.BINDING_STATE_MACHINE",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R05",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "通常再開の統合方式で直接呼出しが8回となる例では、一覧照会4回、台帳とチェックポイントの保存各1回、独立再取得各1回を区別する。復帰時の追加取得、再照会、開発用の通信は別集計し、実数と合計を併記する。例の回数を合否基準や実測の代用にしない。",
+      "existing_rule_ids": [
+        "DESIGN.TIME.COVERAGE_AUDITOR"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.TIME.COVERAGE_AUDITOR",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R06",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "統合方式では会話、受付ID、依頼原文との対応、基点の版、次の連番を一つの予約に結び、台帳の版を条件に一度だけ追記する。確定済みの入力を再配送されても応答を再送しない。",
+      "existing_rule_ids": [
+        "DESIGN.TIME.VERSIONED_APPEND_IDEMPOTENCY_MODEL"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "DESIGN.TIME.VERSIONED_APPEND_IDEMPOTENCY_MODEL",
+          "owner": "DESIGNDOC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R07",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "合成例。台帳再取得後の出力が2.8秒の直前、境界、直後に届く場合を比較する。期限超過でも同じ実行にだけ問い合わせ、二重受付、二重書込み、応答の再送がないことを確かめる。",
+      "existing_rule_ids": [
+        "FIXTURE.PREPROCESS.EIGHT_PASS_THEN_FAIL"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.PREPROCESS.EIGHT_PASS_THEN_FAIL",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R08",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "合成例。短い到着確認の対象となる三つの単独入力に対し、前後の空白、引用符、開発依頼を付した入力を対照にする。単独入力に限って短文を準備し、どの場合も三役と生成側の受領、送出前検査を省かない。",
+      "existing_rule_ids": [
+        "FIXTURE.PREPROCESS.TEN_CONSECUTIVE_PASS"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.PREPROCESS.TEN_CONSECUTIVE_PASS",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R09",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "合成例。未登録の会話で単独の起動指示を受けた場合と、登録済みの会話を空の作業先へ復元する場合を比べる。旧形式の未決票、圧縮物の破損、参照違い、処理途中の中断をそれぞれ与え、再登録や旧確定点からの再送を拒否する。",
+      "existing_rule_ids": [
+        "FIXTURE.RESTORE.SOURCE_SYNC_ONLY_NO_REPLAY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.RESTORE.SOURCE_SYNC_ONLY_NO_REPLAY",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R10",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "合成例。統合行の保存応答を失い、保存直後に中断して同じ受付IDと原文を再配送しても、追加追記はゼロ。同じIDで原文だけが異なるときや、更新前に別の書込みが先行したときは停止する。",
+      "existing_rule_ids": [
+        "FIXTURE.TIME.LEDGER_A_TO_J"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "FIXTURE.TIME.LEDGER_A_TO_J",
+          "owner": "LOG_ANTHOLOGY"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R11",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "短くなった工程と、利用者が結果を受け取るまでの時間を区別する。部分的な短縮、単発の計測、模擬環境の結果から通常時の改善や端末への到達を断定しない。",
+      "existing_rule_ids": [
+        "PHILOSOPHY.PREPROCESS.NEAR_PASS_IS_FAIL"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "PHILOSOPHY.PREPROCESS.NEAR_PASS_IS_FAIL",
+          "owner": "PAPER"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R12",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "台帳への予約の統合は対応するホストが選択できる。公開版の規則や合成試験だけでは、既設ホストの選択や移行は成立しない。完了通知だけによる待機解除や再起動直後の旧複製利用は試作の範囲に留める。",
+      "existing_rule_ids": [
+        "PHILOSOPHY.RUNTIME.READ_IS_NOT_BIND"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "PHILOSOPHY.RUNTIME.READ_IS_NOT_BIND",
+          "owner": "PAPER"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R13",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "登録機能を有効にした完全版では、本人と会話を認証し五正本を適用した上で、本人による現在の単独テキスト「PEOS起動」を未登録タブの登録と同期再開の指定として扱う。既存会話は再登録しない。引用、複合依頼、音声の記録依頼から登録を始めない。固定起動文を待たせず、起動自体では通常の台帳追記を行わない。",
+      "existing_rule_ids": [
+        "RUNTIME.BINDING.POSITIVE_EVIDENCE_BOOT_GATE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.BINDING.POSITIVE_EVIDENCE_BOOT_GATE",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R14",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "音声の通話開始分と字幕の相対時刻から秒単位の受付実測を作らない。通常テキストの受付観測と、前処理後に本文へ表示する時刻を別に保存する。",
+      "existing_rule_ids": [
+        "RUNTIME.LOG.HISTORICAL_TIME_FIELD_OMISSION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.LOG.HISTORICAL_TIME_FIELD_OMISSION",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R15",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "送出記録だけで可視の最終応答を補完しない。同じ会話の後続資料に原文があり、処理票、台帳番号、発言ID、受付ID、送出用原文との対応を確認したときだけ追補する。原資料を維持し、追補前後の件数と差分を残す。",
+      "existing_rule_ids": [
+        "RUNTIME.LOG.SOURCE_GAP_NO_SUMMARY_SUBSTITUTION"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.LOG.SOURCE_GAP_NO_SUMMARY_SUBSTITUTION",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R16",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "台帳保存と並行して下書きを用意しても、下書きだけで合議の所見や受領を代替しない。合流時に依頼や前提が変われば下書きを破棄し、現在の入力に対する三役の所見と生成側の受領を確認する。",
+      "existing_rule_ids": [
+        "RUNTIME.MAGI.DELTA_ONLY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.MAGI.DELTA_ONLY",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R17",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "再起動後は検証済みの入口を一度呼び、ホストの取得、版とハッシュの検査、展開、共通受付までを同じ呼出しで進める。独立した準備だけを並行し、未検証のコードを実行しない。中断した発言には元の受付IDと原文を使い、旧入口と新入口に重ねて渡さない。",
+      "existing_rule_ids": [
+        "RUNTIME.PREPROCESS.ENTRY_ATOMIC_CAPTURE_COMMIT"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.PREPROCESS.ENTRY_ATOMIC_CAPTURE_COMMIT",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R18",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "統合方式でも台帳とチェックポイントは各保存後に独立して再取得する。チェックポイント内のgzip本体は展開上限、CRC、終端、余剰データを検査し、圧縮物と展開した内容の双方を全バイト照合する。参照先、長さ、照合値、原文、連番、予約のいずれかが一致しなければ確定しない。",
+      "existing_rule_ids": [
+        "RUNTIME.PREPROCESS.NEW_FILE_ID_READBACK"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.PREPROCESS.NEW_FILE_ID_READBACK",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R19",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "到着確認の短文を先に用意できるのは、通常の単独入力が「とりあえず入力」「時間計測用入力」「確認用」のいずれかに完全一致する場合に限る。引用、割込み、追加指示、開発依頼、既存の下書きがある場合は対象外。短文も台帳照合、三役の合議、生成側受領、前処理末尾の採時、独立した送出前検査を経て確定する。",
+      "existing_rule_ids": [
+        "RUNTIME.PREPROCESS.PRE_FINAL_BARRIER"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.PREPROCESS.PRE_FINAL_BARRIER",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R20",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "統合方式の通常再開では、同一会話の予約を今回の発言とともに台帳行に含め、保存直前の版を照合して一度だけ条件付きで更新する。別票へ重ねて保存しない。保存応答の喪失や直後の中断では、元の処理を照会し、保存先と版、受付ID、依頼原文、連番、予約、確定点の一致を検査する。結果不明なら保留し、確定済みなら追記、再生成、再送をしない。",
+      "existing_rule_ids": [
+        "RUNTIME.TIME.LEDGER_IDEMPOTENT_VERSIONED_APPEND"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.TIME.LEDGER_IDEMPOTENT_VERSIONED_APPEND",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R21",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "準備開始、共通受付、三役の合議開始、台帳の保存と独立再取得、所見の採用、生成側受領、外側での取得、本文提出、チェックポイントの保存・再取得・照合完了について、観測時刻と同じ単調時計での差を保存する。並行区間は和集合を取り、端末表示は観測できた場合だけ記録する。",
+      "existing_rule_ids": [
+        "RUNTIME.TIME.PER_TURN_REARM"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME.TIME.PER_TURN_REARM",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R22",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "統合方式の通常再開では、台帳再取得後の最初の出力待ちを2.8秒とし、早く届けば直ちに処理する。期限を過ぎたら同じ実行の出力だけを再照会する。受付、入力、書込み、確定済み応答を送り直さない。実行を特定できなければ保留する。",
+      "existing_rule_ids": [
+        "RUNTIME_GUARD.REV315.PRE_001"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME_GUARD.REV315.PRE_001",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R23",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "通常再開の統合方式では、登録済みの会話と保存先を照合し、前回確定点に対応する台帳の履歴とその後の差分を検証する。未決の行と旧形式の別票の扱いを分ける。旧形式からの移行時は対応する確定点を検証し、未決のまま切り替えない。",
+      "existing_rule_ids": [
+        "RUNTIME_GUARD.REV315.PRE_003"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME_GUARD.REV315.PRE_003",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R24",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "公開版での統合方式は選択条件、参照実装、合成試験を示す。個別ホストの登録内容や保管物を持ち込まず、利用先での導入や自動実行を宣言しない。",
+      "existing_rule_ids": [
+        "RUNTIME_GUARD.REV315.PUB_001"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "RUNTIME_GUARD.REV315.PUB_001",
+          "owner": "RUNTIME_GUARD"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R25",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "現行正本と詳細参照を rev0.336、承認済みの基準版を rev0.335 とする。",
+      "existing_rule_ids": [
+        "SPEC.AUTHORITY.PRECEDENCE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.AUTHORITY.PRECEDENCE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R26",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "復帰時に同じ受付IDで原文が異なる場合、保存版が競合する場合、必須の参照が欠けた場合は停止する。旧形式の保留票や確定記録は当時の版で照合し、現行の資料で欠落を補わない。",
+      "existing_rule_ids": [
+        "SPEC.DEGRADATION.RESTART_FAIL_CLOSED"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.DEGRADATION.RESTART_FAIL_CLOSED",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R27",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "所有者の仕様化命令と継続指示に基づき rev0.336 を正式採用する。ホストへの導入、公開、マージは別に確認する。",
+      "existing_rule_ids": [
+        "SPEC.RELEASE.RC_NOT_OPERATIVE"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.RELEASE.RC_NOT_OPERATIVE",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R28",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "直前の正式正本 rev0.335 から rev0.336 へ一度だけ進め、再開や再試行で重ねて採番しない。",
+      "existing_rule_ids": [
+        "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.REVISION.AUTO_INCREMENT_AUTHORITY",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R29",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "共通受付より前の準備開始から生成側の内部受領までを計測し、共通受付からの区間も残す。旧版の取得、版照会、保存、独立再取得、結果検知を分け、重なる待ちは一度だけ計上する。外側での結果取得、本文提出、確定点の最終照合、端末表示は別の時点として扱う。",
+      "existing_rule_ids": [
+        "SPEC.TIME.LEDGER_COVERAGE_TYPED_AUDIT"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.TIME.LEDGER_COVERAGE_TYPED_AUDIT",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R30",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "台帳統合を明示的に選択し、条件付き更新と独立再取得を使えるホストでは、未決の予約と発言を台帳の同じ一行に記録する。通常再開で従来の別票は更新しない。予約を含む行だけでは応答の確定を示さない。",
+      "existing_rule_ids": [
+        "SPEC.TIME.PERSISTENT_TURN_LEDGER_CONTRACT"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.TIME.PERSISTENT_TURN_LEDGER_CONTRACT",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    },
+    {
+      "id": "R31",
+      "classification": "GENERALIZED_CURRENT_OWNER_REQUIREMENT",
+      "requirement": "統合方式の一回の条件付き更新は台帳行とその予約に及ぶ。応答を検査して会話別チェックポイントを確定する操作は別に行う。両者の間で中断しても、保存済みの行を再追記しない。",
+      "existing_rule_ids": [
+        "SPEC.TIME.PER_TURN_TRANSACTION_ATOMICITY"
+      ],
+      "existing_rule_bindings": [
+        {
+          "rule_id": "SPEC.TIME.PER_TURN_TRANSACTION_ATOMICITY",
+          "owner": "SPEC"
+        }
+      ],
+      "replay_cases": []
+    }
+  ],
+  "private_source_bindings_in_public": false,
+  "new_private_facts_in_public": false
+}
