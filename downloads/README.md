@@ -2,21 +2,6 @@
 
 **[rev0.335 公開ZIPをダウンロード](https://raw.githubusercontent.com/fpb-e/PEOS/97df4721cd48299955910c2ab8c4648ad82ccd92/downloads/PEOS_GITHUB_PACKAGE_rev0.335.zip)**
 
-## rev0.335 の変更と検証
-
-通常の受付で、同一の旧チェックポイントを再検査する場合に限り、確認済みのコピーを一度利用できます。別票を使うときはホストに保存先を事前登録します。更新した新版は独立に取得して全バイトを確認します。処理票の台帳統合と完了通知は試作の段階です。
-
-配布版は444規則のうち25件を改訂しました。ZIP内に五正本と参照実装、試験、直前一世代の正本と採用記録を収録しています。この配布更新ではリポジトリ直下の展開ソースはrev0.334のままです。版を混在させず、rev0.335のZIPを別の空の場所に展開し、展開先直下で確認してください。
-
-```sh
-python3 -B tools/validate_rev0_335.py --json
-node --test tests/test_library_mailbox.js
-```
-
-配布物でPython 928件、Node.js 8件が通過しました。モデルの独立試験や各利用者の実環境での接続は検証範囲に含みません。
-
-## 保存版一覧
-
 | 版 | ダウンロード | サイズ |
 |---|---|---|
 | rev0.335（現行正本） | [PEOS_GITHUB_PACKAGE_rev0.335.zip](https://raw.githubusercontent.com/fpb-e/PEOS/97df4721cd48299955910c2ab8c4648ad82ccd92/downloads/PEOS_GITHUB_PACKAGE_rev0.335.zip) | 1,244,549 bytes |

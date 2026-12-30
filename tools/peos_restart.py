@@ -179,6 +179,14 @@ class Vault:
         if cached:
             _check(_read(self._file) == data, 'Library checkpoint cache conflict')
         self._decode(data)
+        # A distinct ticket version without a matching completed snapshot
+        # is a durable stop, including after the entire work tree was lost.
+        if lib.initial_pair:
+            _check(lib.ticket and 'ticket' not in self._head
+                   and self._head['phase'] in ('READY', 'COMMITTED'),
+                   'ticket activation requires a settled checkpoint')
+        else:
+            _check(self._head.get('ticket') == lib.ticket, 'unresolved or changed pending ticket')
         self._bind_library()
         if not cached:
             _publish(self._file, data, replace=False)
@@ -197,6 +205,8 @@ class Vault:
         if not os.path.lexists(self._file):
             return
         self._decode(_read(self._file))
+        _check(self._library or 'ticket' not in self._head,
+               'ticket-bound checkpoint requires a Library host')
 
     def _decode(self, data):
         try:
@@ -274,6 +284,16 @@ class Vault:
             h = dict(schema=1, slot=self.slot, generation=prev['generation']+1 if prev else 1,
                      phase=phase, event=event, request=request, meta=meta, seen=seen,
                      files={k:_sha(b) for k,b in blobs.items()})
+            if self._library and self._library.ticket:
+                if phase == 'PENDING':
+                    _check(blobs == self._bytes, 'pending state differs from settled checkpoint')
+                    self._reserve(h)
+                    return self.head
+                # Both RELEASED and the subsequent host observation may advance
+                # the snapshot. Bind to the exact ticket, never a version offset.
+                _check(prev.get('ticket') == self._library.ticket and
+                       phase in ('RELEASED','COMMITTED'), 'missing pending ticket')
+                h['ticket'] = deepcopy(self._library.ticket)
             data = io.BytesIO()
             with zipfile.ZipFile(data, 'w', zipfile.ZIP_DEFLATED, compresslevel=4) as z:
                 z.writestr('head', _pack(h))
@@ -296,6 +316,22 @@ class Vault:
             return self.head
         except OSError as exc:
             raise Hold('checkpoint persistence failed') from exc
+
+    def _reserve(self, head):
+        """Retain the settled files. Only this lease may see the pending head."""
+        lib = self._library
+        _check(_sha(_read(self._file)) == self._token, 'changed checkpoint before ticket')
+        intent = dict(schema='DIVISION_INTENT_1', slot=self.slot, phase='PENDING',
+                      event_sha256=_sha(_pack(head['event'])),
+                      request_sha256=_sha(_pack(head['request'])),
+                      meta_sha256=_sha(_pack(head['meta'])), generation=head['generation'],
+                      checkpoint_id=lib.file_id, checkpoint_version=lib.version,
+                      checkpoint_sha256=self._token)
+        lib.reserve(_pack(intent))
+        self._bind_library()
+        _check(_sha(_read(self._file)) == self._token, 'changed checkpoint during ticket')
+        self._head = deepcopy(dict(head, ticket=lib.ticket))
+        lib.failed = False
 
     def restore(self, base_dir):
         self.require_idle()

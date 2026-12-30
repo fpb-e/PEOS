@@ -1,8 +1,8 @@
 {
   "authority": {
-    "current_canon": "rev0.334",
-    "accepted_baseline": "PEOS_GITHUB_PACKAGE_rev0.333.zip",
-    "detailed_reference": "rev0.334",
+    "current_canon": "rev0.335",
+    "accepted_baseline": "PEOS_GITHUB_PACKAGE_rev0.334.zip",
+    "detailed_reference": "rev0.335",
     "authority_basis": "LATEST_EXPLICIT_FATHER_AUTHORITY",
     "rev0_280": [
       "REJECTED",
@@ -44,29 +44,29 @@
     }
   },
   "private_continuity": "NOT_DISTRIBUTED",
-  "profile": "PUBLIC_EMPTY_RESTORE_rev0.334_ACCEPTED",
+  "profile": "PUBLIC_EMPTY_RESTORE_rev0.335_ACCEPTED",
   "publication_scope": "NO_RAW_CONVERSATIONS_OR_IMAGES",
   "replay_actions": [],
   "runtime_ready": false,
   "source_sync_receipt": null,
   "verified_live_streak": null,
-  "candidate_revision": "rev0.334",
+  "candidate_revision": "rev0.335",
   "candidate_accepted": true,
-  "candidate_id": "PEOS_REV0.334_20261230",
-  "target_revision": "rev0.334",
+  "candidate_id": "PEOS_REV0.335_20261230",
+  "target_revision": "rev0.335",
   "fullmode_requirement_status": "ADOPTED_FOR_IMPLEMENTATION",
   "feature_selection": "USER_SELECTION_REQUIRED",
   "release_accepted": true,
-  "acceptance_record": "admin/REV0.334_OWNER_ACCEPTANCE.json",
+  "acceptance_record": "admin/REV0.335_OWNER_ACCEPTANCE.json",
   "release_acceptance_basis": "OWNER_STANDING_INSTRUCTION_AND_CURRENT_SPECIFICATION_COMMAND",
   "status": "ACCEPTED_BY_OWNER",
   "relationship_state": null,
   "revision_assignment_basis": "OWNER_STANDING_AND_CURRENT_SPECIFICATION_COMMAND",
-  "previous_accepted_revision": "rev0.333",
+  "previous_accepted_revision": "rev0.334",
   "github_publication_performed": true,
   "github_publication_requested": true,
   "private_package_created": false,
   "in_session_examples": 0,
   "independent_blind_assessment": "NOT_EXECUTED",
-  "publication_record": "admin/REV0.334_PUBLICATION.json"
+  "publication_record": "admin/REV0.335_PUBLICATION.json"
 }
