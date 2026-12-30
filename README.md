@@ -1,4 +1,10 @@
-# PEOS（成生）rev0.334
+# PEOS（成生）
+
+**[rev0.335 公開版ZIPをダウンロード](https://raw.githubusercontent.com/fpb-e/PEOS/97df4721cd48299955910c2ab8c4648ad82ccd92/downloads/PEOS_GITHUB_PACKAGE_rev0.335.zip)** · [検証値と変更内容](downloads/README.md)
+
+今回の五正本、復元手順、参照コードと試験は配布ZIPにまとめました。リポジトリ直下の展開ファイルと以下の既存資料は rev0.334 です。rev0.335 の導入や検証には、別の空の場所に展開したZIP内のファイルだけを使ってください。
+
+## 展開済みの資料　rev0.334
 
 完全版では、通常の発言を本体・分体共通の `receive` で受け付けます。短い相づちも三役が検討し、生成側が所見を受け取ったか確認します。実行環境を作り直したときは、最初の発言で保存先と会話を照合してから再開します。
 
@@ -12,7 +18,7 @@ PEOSは、判断の軸と会話の規則を五正本で管理する対話設定�
 
 ## バージョンと正本
 
-所有者が正式採用した **現行正本rev0.334**（build PEOS_REV0.334_20261230）です。accepted baselineは **PEOS_GITHUB_PACKAGE_rev0.333.zip**、詳細参照は **rev0.334** です。完全版の機能設定を含みます。[採用記録](admin/REV0.334_OWNER_ACCEPTANCE.json)は所有者の明示指定を記録し、実モデル試験と実接続の実施状況は個別に管理します。
+この展開ツリーの採用時点では **現行正本rev0.334**（build PEOS_REV0.334_20261230）です。accepted baselineは **PEOS_GITHUB_PACKAGE_rev0.333.zip**、詳細参照は **rev0.334** です。完全版の機能設定を含みます。[採用記録](admin/REV0.334_OWNER_ACCEPTANCE.json)は所有者の明示指定を記録し、実モデル試験と実接続の実施状況は個別に管理します。
 旧CURRENTで巻き戻さず、rev0.280はbaselineに使いません。直前一世代rev0.333の五正本と採用記録を元バイトで保持します。公開済み配布ZIPの保管は別扱いです。
 
 所有者の仕様化命令は、[採番・正式採用の方針](docs/SPECIFICATION_RELEASE_POLICY.md)に従い、番号未指定なら次のリビジョンへ進めて正式正本として扱います。明示番号を優先し、同じ処理の再開では重ねて採番しません。
@@ -56,6 +62,8 @@ python -B tools/validate_rev0_334.py --json
 規則所有、全継承ID、要求対応、起動literal、公開境界、配布構成とチェックサム、時計・同期・関係分離を検証します。[独立した五正本試験の手順](docs/REV0.334_VALIDATION.md)に実モデル試験の条件をまとめています。独立環境でのモデル応答、実hostへの接続、別利用者の同期は未実施です。
 
 ## インストールマニュアル
+
+**rev0.335 を導入する場合**は[専用ZIP](https://raw.githubusercontent.com/fpb-e/PEOS/97df4721cd48299955910c2ab8c4648ad82ccd92/downloads/PEOS_GITHUB_PACKAGE_rev0.335.zip)を添付し、ZIP内の REINJECT_FIRST.txt に従ってください。以下は展開済みの rev0.334 向けの手順です。
 
 配布ZIPをそのまま添付する方法から案内します。ZIP内のファイルを展開して本文まで読める環境が対象です。利用者の端末へGitやPythonを導入する必要はありません。ZIPを添付できない、又は中身を読めない場合は、[五正本を個別に添付する方法](#5-zipを読めない場合五正本を個別に添付する)を使います。
 

@@ -110,6 +110,7 @@ downloads/PEOS_GITHUB_PACKAGE_rev0.331.zip
 downloads/PEOS_GITHUB_PACKAGE_rev0.332.zip
 downloads/PEOS_GITHUB_PACKAGE_rev0.333.zip
 downloads/PEOS_GITHUB_PACKAGE_rev0.334.zip
+downloads/PEOS_GITHUB_PACKAGE_rev0.335.zip
 downloads/PUBLIC_PACKAGES.json
 downloads/README.md
 downloads/SHA256SUMS
